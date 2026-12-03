@@ -12,6 +12,11 @@ adaptadas ao versionamento de plugins Moodle (`YYYYMMDDXX`).
   ainda não iniciada, método de inscrição desactivado, falta de capacidade,
   grupo, isenção ou papel de docente/gestor nos inquéritos gerais.
 - Confirmação antes de «Tornar opcional» em massa.
+- Novo indicador «Estudantes únicos» no painel: número de estudantes que
+  responderam a pelo menos um inquérito, contados uma só vez. O indicador
+  «Respondidos» continua a contar uma resposta por estudante e por inquérito
+  (ambos têm explicação ao passar o rato). Os 8 indicadores ficam em duas
+  linhas de quatro.
 - O nome da actividade passa a «SIGAQ Survey» / «Inquérito SIGAQ», para não se
   confundir com a actividade «Inquérito» do núcleo do Moodle.
 - Removido o botão de reinício da OPcache do PHP na página de diagnóstico; o

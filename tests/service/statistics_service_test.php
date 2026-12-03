@@ -232,4 +232,35 @@ final class statistics_service_test extends advanced_testcase {
         $this->assertEquals(2, $distribution['a']);
         $this->assertEquals(1, $distribution['b']);
     }
+
+    /**
+     * count_unique_respondents() counts each student once across surveys
+     * and ignores deleted accounts.
+     */
+    public function test_count_unique_respondents_counts_each_student_once(): void {
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course();
+        $first = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $second = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $removed = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $generator = $this->getDataGenerator()->get_plugin_generator('mod_satisfactionsurvey');
+        $surveya = $generator->create_instance(['course' => $course->id, 'name' => 'A']);
+        $surveyb = $generator->create_instance(['course' => $course->id, 'name' => 'B']);
+        $generator->create_likert_question($surveya->id);
+        $generator->create_likert_question($surveyb->id);
+
+        $generator->create_response($surveya->id, (int) $first->id);
+        $generator->create_response($surveyb->id, (int) $first->id);
+        $generator->create_response($surveya->id, (int) $second->id);
+        $generator->create_response($surveyb->id, (int) $removed->id);
+        delete_user($removed);
+
+        $repository = new survey_repository();
+        $surveys = [$repository->get_by_id($surveya->id), $repository->get_by_id($surveyb->id)];
+        $service = new statistics_service();
+
+        $this->assertSame(2, $service->count_unique_respondents($surveys));
+        // Responses stay counted per survey, the deleted account included.
+        $this->assertSame(4, array_sum($service->get_completed_counts($surveys)));
+    }
 }

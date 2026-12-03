@@ -411,6 +411,40 @@ class statistics_service {
     }
 
     /**
+     * Count distinct students who completed at least one of the surveys.
+     *
+     * Each student counts once, however many of the surveys they answered.
+     * Completion rows record who answered without linking to the answers,
+     * so anonymous surveys are included too. Deleted accounts are ignored.
+     *
+     * @param survey[] $surveys Surveys in the current filtered view.
+     * @return int Number of distinct respondents.
+     */
+    public function count_unique_respondents(array $surveys): int {
+        global $DB;
+
+        $ids = array_values(array_unique(array_map(
+            static fn(survey $survey): int => (int) $survey->id,
+            $surveys
+        )));
+        $users = [];
+        foreach (array_chunk($ids, 5000) as $chunk) {
+            [$insql, $params] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED, 'uniq');
+            $userids = $DB->get_fieldset_sql(
+                "SELECT DISTINCT c.userid
+                   FROM {satisfactionsurvey_completed} c
+                   JOIN {user} u ON u.id = c.userid AND u.deleted = 0
+                  WHERE c.surveyid $insql",
+                $params
+            );
+            foreach ($userids as $userid) {
+                $users[(int) $userid] = true;
+            }
+        }
+        return count($users);
+    }
+
+    /**
      * Completion totals for a survey set, loaded in one grouped query and
      * retained for the rest of the request.
      *
@@ -641,6 +675,7 @@ class statistics_service {
                 }
             }
         }
+        $uniquerespondents = $this->count_unique_respondents($surveys);
         $blocked = count($blockedusers);
         $unblocked = count(array_diff_key($blockinvited, $blockedusers));
         $participation = $invitedtotal > 0
@@ -662,7 +697,12 @@ class statistics_service {
              'value' => (string) $pendingtotal],
             ['icon' => 'fa-circle-check', 'colorclass' => 'success',
              'label' => get_string('kpi_responded', 'mod_satisfactionsurvey'),
-             'value' => (string) $completedtotal],
+             'value' => (string) $completedtotal,
+             'hint' => get_string('kpi_responded_hint', 'mod_satisfactionsurvey')],
+            ['icon' => 'fa-user-check', 'colorclass' => 'info',
+             'label' => get_string('kpi_uniquerespondents', 'mod_satisfactionsurvey'),
+             'value' => (string) $uniquerespondents,
+             'hint' => get_string('kpi_uniquerespondents_hint', 'mod_satisfactionsurvey')],
             ['icon' => 'fa-lock', 'colorclass' => 'danger',
              'label' => get_string('kpi_blocked', 'mod_satisfactionsurvey'),
              'value' => (string) $blocked],

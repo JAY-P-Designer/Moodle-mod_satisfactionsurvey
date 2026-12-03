@@ -23,10 +23,10 @@
 
     Example context (json):
     { "icon": "fa-clipboard-list", "label": "Total surveys",
-      "value": "42", "colorclass": "primary" }
+      "value": "42", "colorclass": "primary", "hint": "Optional tooltip" }
 }}
 <div class="col">
-    <div class="ss-stat-card ss-stat-{{colorclass}}{{#featured}} ss-stat-featured{{/featured}}">
+    <div class="ss-stat-card ss-stat-{{colorclass}}{{#featured}} ss-stat-featured{{/featured}}"{{#hint}} title="{{hint}}"{{/hint}}>
         <span class="ss-stat-icon">
             <i class="fa {{icon}}" aria-hidden="true"></i>
         </span>
