@@ -144,6 +144,22 @@ class mod_satisfactionsurvey_generator extends testing_module_generator {
     }
 
     /**
+     * Create a question from a Behat "the following ... exist" table row.
+     *
+     * @param array $record Row data with surveyid, name and optional qtype/required.
+     * @return question The stored question.
+     */
+    public function create_behat_question(array $record): question {
+        $surveyid = (int) $record['surveyid'];
+        unset($record['surveyid']);
+        $record['qtype'] = (string) ($record['qtype'] ?? question_type::LIKERT);
+        if (isset($record['required'])) {
+            $record['required'] = (int) $record['required'];
+        }
+        return $this->create_question($surveyid, $record);
+    }
+
+    /**
      * Create a valid final response, filling omitted answers automatically.
      *
      * @param int $surveyid Survey id.

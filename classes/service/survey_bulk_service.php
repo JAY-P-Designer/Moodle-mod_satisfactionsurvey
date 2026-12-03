@@ -435,7 +435,6 @@ class survey_bulk_service {
      *
      * @param int[] $surveyids Explicit selection.
      * @param array<string, int> $dates opendate, blockdate and/or closedate.
-     * @param array $dates Dates.
      * @return int Number of changed surveys.
      */
     public function set_dates(array $surveyids, array $dates): int {

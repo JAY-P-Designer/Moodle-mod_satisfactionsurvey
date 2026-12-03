@@ -28,7 +28,7 @@ Feature: Build survey questions dynamically
   @javascript
   Scenario: Add a scale question from the palette
     When I follow "Question builder"
-    And I click on "Scale 1-5" "button" in the "Question types" "section"
+    And I click on "Scale 1-5" "button" in the "[data-region='question-palette']" "css_element"
     Then I should see "Save changes" exactly "1" time
     And I should see "Cancel" exactly "1" time
     And I set the following fields to these values:

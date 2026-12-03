@@ -47,7 +47,7 @@ class behat_mod_satisfactionsurvey extends behat_base {
      */
     public function satisfaction_survey_has_status(string $activityname, string $status): void {
         global $DB;
-        $name = $this->unescape_double_quotes($activityname);
+        $name = $activityname;
         $survey = $DB->get_record('satisfactionsurvey', ['name' => $name], '*', MUST_EXIST);
         $now = time();
 

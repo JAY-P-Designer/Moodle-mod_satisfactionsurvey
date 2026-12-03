@@ -19,7 +19,7 @@ Feature: Create a Satisfaction Survey activity
   Scenario: A teacher adds a Satisfaction Survey to a course
     Given I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
-    When I add a "SIGAQ Survey" to section "1" and I fill the form with:
+    When I add a "satisfactionsurvey" activity to course "Course 1" section "1" and I fill the form with:
       | Name                | End of term survey       |
       | Description         | Tell us how the term was |
       | Curricular unit      | Algorithms I              |

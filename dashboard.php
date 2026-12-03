@@ -685,7 +685,6 @@ if ($isajax) {
 
 $PAGE->requires->strings_for_js(
     [
-        'live_updatednow', 'live_updatedsecondsago', 'live_updatedminutesago',
         'a11y_close', 'action_cancel', 'action_send', 'selectedsurveyscount',
         'reminder_modal_title', 'reminder_modal_subject', 'reminder_modal_body',
         'reminder_modal_hint', 'reminder_modal_pending',
