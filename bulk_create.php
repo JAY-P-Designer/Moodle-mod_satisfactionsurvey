@@ -62,13 +62,19 @@ $PAGE->requires->strings_for_js([
     'bulk_untitledquestion', 'bulk_needatleastonequestion', 'bulk_csvtemplatecontent',
     'bulk_gifttemplatecontent', 'bulk_csvfilename', 'bulk_giftfilename',
 ], 'mod_satisfactionsurvey');
-$PAGE->requires->js_call_amd(
-    'mod_satisfactionsurvey/bulk_create',
-    'init',
-    [$form->get_semester_parent_map(), $form->get_department_parent_map()]
-);
+// Category maps grow with the site, so they travel in a JSON script element
+// rather than as js_call_amd() arguments (limited to 1024 characters).
+$PAGE->requires->js_call_amd('mod_satisfactionsurvey/bulk_create', 'init');
 
 echo $OUTPUT->header();
+echo html_writer::tag(
+    'script',
+    json_encode([
+        'semesterparents' => (object) $form->get_semester_parent_map(),
+        'departmentparents' => (object) $form->get_department_parent_map(),
+    ], JSON_HEX_TAG | JSON_HEX_AMP),
+    ['type' => 'application/json', 'data-region' => 'bulk-create-maps']
+);
 echo html_writer::start_tag('div', ['class' => 'card shadow-sm mb-4']);
 echo html_writer::start_tag('div', ['class' => 'card-header ' . ($singlemode
     ? 'bg-primary' : 'bg-success') . ' bg-opacity-10 border-0']);

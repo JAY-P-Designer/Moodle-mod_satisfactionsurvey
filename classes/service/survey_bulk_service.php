@@ -434,7 +434,7 @@ class survey_bulk_service {
      * A zero explicitly removes a date. Identical repeats produce no writes.
      *
      * @param int[] $surveyids Explicit selection.
-     * @param array<string, int> $dates opendate, blockdate and/or closedate.
+     * @param int[] $dates opendate, blockdate and/or closedate.
      * @return int Number of changed surveys.
      */
     public function set_dates(array $surveyids, array $dates): int {

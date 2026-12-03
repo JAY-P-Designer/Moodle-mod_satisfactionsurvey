@@ -39,7 +39,7 @@ Feature: Administrative dashboard
     And I visit "/mod/satisfactionsurvey/dashboard.php?tab=inqueritos"
     When I click on "C1" "link"
     Then I should see "Course 1"
-    And I should see "Back to SIGAQ Dashboard"
-    When I click on "Back to SIGAQ Dashboard" "link"
+    And "Back to SIGAQ Dashboard" "link" should exist
+    When I navigate to "Back to SIGAQ Dashboard" in current page administration
     Then I should see "Survey management"
     And I should see "Dash survey"

@@ -171,18 +171,18 @@ define([
         el.style.pointerEvents = 'none';
         el.style.opacity = '.6';
         if ('disabled' in el) {
- el.disabled = true;
-}
+            el.disabled = true;
+        }
         const icon = el.querySelector('i.fa');
         if (icon) {
- icon.className = 'fa fa-spinner fa-spin';
-}
+            icon.className = 'fa fa-spinner fa-spin';
+        }
         return () => {
             el.style.pointerEvents = '';
             el.style.opacity = '';
             if ('disabled' in el) {
- el.disabled = wasDisabled;
-}
+                el.disabled = wasDisabled;
+            }
             el.innerHTML = original;
         };
     };
@@ -195,8 +195,8 @@ define([
                 const target = parseFloat(raw.replace(/[^\d.-]/g, ''));
                 const suffix = raw.replace(/^-?[\d.,]+/, '');
                 if (isNaN(target) || target === 0) {
- return;
-}
+                    return;
+                }
                 const duration = 700;
                 const start = performance.now();
                 const step = (now) => {
@@ -204,10 +204,10 @@ define([
                     const eased = 1 - Math.pow(1 - progress, 3);
                     el.textContent = Math.round(target * eased) + suffix;
                     if (progress < 1) {
- window.requestAnimationFrame(step);
-} else {
- el.textContent = raw;
-}
+                        window.requestAnimationFrame(step);
+                    } else {
+                        el.textContent = raw;
+                    }
                 };
                 window.requestAnimationFrame(step);
             });
@@ -218,10 +218,10 @@ define([
         const url = new URL(window.location.href);
         url.search = params.toString();
         if (tab && tab !== 'painel') {
- url.searchParams.set('tab', tab);
-} else {
- url.searchParams.delete('tab');
-}
+            url.searchParams.set('tab', tab);
+        } else {
+            url.searchParams.delete('tab');
+        }
         window.history[replace ? 'replaceState' : 'pushState'](
             {ssTab: tab, ssParams: url.searchParams.toString()}, '', url);
     };
@@ -235,8 +235,8 @@ define([
         region.querySelectorAll('a[href*="/mod/satisfactionsurvey/notification_settings.php"]')
             .forEach(link => {
                 if (link.dataset.returnBound === '1') {
- return;
-}
+                    return;
+                }
                 link.dataset.returnBound = '1';
                 link.addEventListener('click', () => {
                     const target = new URL(link.href, window.location.origin);
@@ -261,8 +261,8 @@ define([
      */
     const resolveDashboardNodes = (region) => {
         if (!region) {
- return {shell: null, content: null};
-}
+            return {shell: null, content: null};
+        }
         const shell = region.matches('[data-region="dashboard"]')
             ? region
             : region.closest('[data-region="dashboard"]');
@@ -304,16 +304,16 @@ define([
      */
     const restoreContentState = (contentRegion, state) => {
         if (!state) {
- return;
-}
+            return;
+        }
 
         if (state.sort) {
             const header = contentRegion.querySelector('th[data-sort="' + state.sort + '"]');
             if (header) {
                 header.click();
                 if (state.sortDirection === 'desc') {
- header.click();
-}
+                    header.click();
+                }
             }
         }
 
@@ -333,8 +333,8 @@ define([
         });
         const firstCheckbox = contentRegion.querySelector('[data-role="survey-checkbox"]');
         if (firstCheckbox) {
- firstCheckbox.dispatchEvent(new Event('change', {bubbles: true}));
-}
+            firstCheckbox.dispatchEvent(new Event('change', {bubbles: true}));
+        }
 
         window.requestAnimationFrame(() => {
             window.scrollTo({left: state.scrollX, top: state.scrollY, behavior: 'auto'});
@@ -344,16 +344,16 @@ define([
     const refreshContent = (region, canmanage, params, skipUrlSync) => {
         const {shell, content: contentRegion} = resolveDashboardNodes(region);
         if (!shell || !contentRegion) {
- return Promise.reject(new Error('Dashboard content region not found'));
-}
+            return Promise.reject(new Error('Dashboard content region not found'));
+        }
         const contentState = captureContentState(contentRegion);
         const requestSequence = ++refreshSequence;
         const activeNav = shell.querySelector('[data-tab].active');
         const activeTab = activeNav ? activeNav.dataset.tab : null;
         const fetchParams = new URLSearchParams(params);
         if (activeTab) {
- fetchParams.set('tab', activeTab);
-}
+            fetchParams.set('tab', activeTab);
+        }
         fetchParams.set('ajax', '1');
         // GET, not POST: dashboard.php's own filter_form is explicitly
         // documented as GET-only ("Uses GET so filtered views produce
@@ -373,8 +373,8 @@ define([
         })
             .then(r => {
                 if (!r.ok) {
- throw new Error('HTTP ' + r.status);
-}
+                    throw new Error('HTTP ' + r.status);
+                }
                 return r.text();
             })
             .then(html => {
@@ -382,15 +382,15 @@ define([
                 // this request was in flight, never let an older response
                 // overwrite the newer state.
                 if (requestSequence !== refreshSequence) {
- return;
-}
+                    return;
+                }
                 const chartMatch = html.match(
                     /<script type="application\/json" data-region="ajax-chart-data">([\s\S]*?)<\/script>/);
                 let chartDefs = [];
                 if (chartMatch) {
                     try {
- chartDefs = JSON.parse(chartMatch[1]);
-} catch (e) {}
+                        chartDefs = JSON.parse(chartMatch[1]);
+                    } catch (e) {}
                     html = html.replace(chartMatch[0], '');
                 }
                 contentRegion.innerHTML = html;
@@ -401,8 +401,8 @@ define([
                 wireContent(contentRegion, chartDefs, canmanage);
                 restoreContentState(contentRegion, contentState);
                 if (!skipUrlSync) {
- syncUrl(params, activeTab, false);
-}
+                    syncUrl(params, activeTab, false);
+                }
             });
     };
 
@@ -418,8 +418,8 @@ define([
      */
     const flashRows = (contentRegion, ids) => {
         if (!ids || !ids.length) {
- return;
-}
+            return;
+        }
         if (!document.getElementById('ss_flash_styles')) {
             const style = document.createElement('style');
             style.id = 'ss_flash_styles';
@@ -462,8 +462,8 @@ define([
             })
                 .then(r => {
                     if (!r.ok) {
- throw new Error('HTTP ' + r.status);
-}
+                        throw new Error('HTTP ' + r.status);
+                    }
                     return r.json();
                 })
                 .then(result => {
@@ -474,13 +474,13 @@ define([
                             .then(() => {
                                 const content = resolveDashboardNodes(region).content;
                                 if (content && Number.isFinite(surveyid)) {
- flashRows(content, [surveyid]);
-}
+                                    flashRows(content, [surveyid]);
+                                }
                             });
                     } else {
                         if (restore) {
- restore();
-}
+                            restore();
+                        }
                     }
                     return null;
                 })
@@ -488,13 +488,13 @@ define([
                     Log.error('mod_satisfactionsurvey action failed:', err);
                     showToast('error', String(err));
                     if (restore) {
- restore();
-}
+                        restore();
+                    }
                 });
         };
         if (!confirmkey) {
- execute(); return;
-}
+            execute(); return;
+        }
         confirmAction(confirmkey, execute);
     };
 
@@ -556,8 +556,8 @@ define([
             })
                 .then(r => {
                     if (!r.ok) {
- throw new Error('HTTP ' + r.status);
-}
+                        throw new Error('HTTP ' + r.status);
+                    }
                     return r.json();
                 })
                 .then(result => {
@@ -567,8 +567,8 @@ define([
                             .then(() => {
                                 const content = resolveDashboardNodes(region).content;
                                 if (content) {
- flashRows(content, surveyids);
-}
+                                    flashRows(content, surveyids);
+                                }
                             });
                     } else if (restore) {
                         restore();
@@ -579,14 +579,14 @@ define([
                     Log.error('mod_satisfactionsurvey action failed:', err);
                     showToast('error', String(err));
                     if (restore) {
- restore();
-}
+                        restore();
+                    }
                 });
         };
 
         if (!confirmkey) {
- execute(); return;
-}
+            execute(); return;
+        }
         confirmAction(confirmkey, execute);
     };
 
@@ -611,8 +611,8 @@ define([
                 args: {surveyid},
             }])[0].then(result => {
                 if (!result.count) {
- return Str.get_string('manage_noquestionsyet', 'mod_satisfactionsurvey');
-}
+                    return Str.get_string('manage_noquestionsyet', 'mod_satisfactionsurvey');
+                }
                 return '<table class="table table-sm mb-0"><tbody>'
                     + result.questions.map(q =>
                         '<tr><td>' + q.name
@@ -795,12 +795,12 @@ define([
             document.body.appendChild(overlay);
 
             const close = () => {
- overlay.remove();
-};
+                overlay.remove();
+            };
             overlay.addEventListener('click', e => {
- if (e.target === overlay) {
- close();
-}
+                if (e.target === overlay) {
+                close();
+            }
 });
             box.querySelectorAll('[data-close-modal]').forEach(btn =>
                 btn.addEventListener('click', close));
@@ -826,9 +826,9 @@ define([
                         body:        reminderBody.toString(),
                     })
                         .then(r => {
- if (!r.ok) {
- throw new Error('HTTP ' + r.status);
-} return r.json();
+                            if (!r.ok) {
+                            throw new Error('HTTP ' + r.status);
+                        } return r.json();
 })
                         .then(result => {
                             showToast(result.success ? 'success' : 'error', result.message);
@@ -838,8 +838,8 @@ define([
                                         const content = resolveDashboardNodes(region).content;
                                         const surveyid = parseInt(actionUrl.searchParams.get('surveyid'), 10);
                                         if (content && Number.isFinite(surveyid)) {
- flashRows(content, [surveyid]);
-}
+                                            flashRows(content, [surveyid]);
+                                        }
                                     });
                             }
                             return null;
@@ -862,9 +862,9 @@ define([
                         body:        reminderBody.toString(),
                     })
                         .then(r => {
- if (!r.ok) {
- throw new Error('HTTP ' + r.status);
-} return r.json();
+                            if (!r.ok) {
+                            throw new Error('HTTP ' + r.status);
+                        } return r.json();
 })
                         .then(result => {
                             showToast(result.success ? 'success' : 'error', result.message);
@@ -873,8 +873,8 @@ define([
                                     .then(() => {
                                         const content = resolveDashboardNodes(region).content;
                                         if (content) {
- flashRows(content, ids);
-}
+                                            flashRows(content, ids);
+                                        }
                                     });
                             }
                             return null;
@@ -918,19 +918,19 @@ define([
 
         region.querySelectorAll('[data-action="quickedit"]').forEach(link =>
             link.addEventListener('click', e => {
- e.preventDefault(); openQuickEdit(link, region, canmanage);
-}));
+                e.preventDefault(); openQuickEdit(link, region, canmanage);
+            }));
         region.querySelectorAll('[data-action="duplicate"]').forEach(link =>
             link.addEventListener('click', e => {
- e.preventDefault(); openDuplicate(link, region, canmanage);
-}));
+                e.preventDefault(); openDuplicate(link, region, canmanage);
+            }));
 
         // Checkbox selection.
         const toolbar = region.querySelector('[data-region="bulk-toolbar"]');
         const table = region.querySelector('[data-region="survey-datatable"]');
         if (!toolbar || !table) {
- return;
-}
+            return;
+        }
 
         const countEl = toolbar.querySelector('[data-region="selected-count"]');
         const selectAll = table.querySelector('[data-role="select-all"]');
@@ -939,8 +939,8 @@ define([
             const ids = getSelectedIds(region);
             toolbar.classList.toggle('d-none', ids.length === 0);
             if (countEl) {
- countEl.textContent = String(ids.length);
-}
+                countEl.textContent = String(ids.length);
+            }
             // Keep all bulk surveyids fields in sync.
             toolbar.querySelectorAll('[data-field="surveyids"]').forEach(f => {
                 f.value = ids.join(',');
@@ -949,8 +949,8 @@ define([
 
         table.addEventListener('change', e => {
             if (e.target.matches('[data-role="survey-checkbox"]')) {
- refreshSelection();
-}
+                refreshSelection();
+            }
         });
         if (selectAll) {
             selectAll.addEventListener('change', () => {
@@ -958,8 +958,8 @@ define([
                     .forEach(cb => {
                         const row = cb.closest('tr');
                         if (!row || row.style.display !== 'none') {
- cb.checked = selectAll.checked;
-}
+                            cb.checked = selectAll.checked;
+                        }
                     });
                 refreshSelection();
             });
@@ -971,8 +971,8 @@ define([
             datesButton.addEventListener('click', () => {
                 const ids = getSelectedIds(region);
                 if (!ids.length) {
- return;
-}
+                    return;
+                }
                 Promise.all([
                     Str.get_string('bulk_dates_title', 'mod_satisfactionsurvey'),
                     Str.get_string('bulk_dates_apply', 'mod_satisfactionsurvey'),
@@ -990,8 +990,8 @@ define([
                             .then(() => {
                                 const content = resolveDashboardNodes(region).content;
                                 if (content) {
- flashRows(content, ids);
-}
+                                    flashRows(content, ids);
+                                }
                             }).catch(Notification.exception);
                     });
                     return form.show();
@@ -1006,8 +1006,8 @@ define([
                 e.preventDefault();
                 const ids = getSelectedIds(region);
                 if (!ids.length) {
- return;
-}
+                    return;
+                }
                 const deltadays = e.submitter?.value || 0;
                 runBulkAction(region, canmanage, 'bulkshift', ids, {deltadays}, null, e.submitter);
             });
@@ -1033,8 +1033,8 @@ define([
                 e.preventDefault();
                 const ids = getSelectedIds(region);
                 if (!ids.length) {
- return;
-}
+                    return;
+                }
                 const action = btn.dataset.bulkAction;
 
                 // Bulk resend: open modal with editable subject/body.
@@ -1058,8 +1058,8 @@ define([
         const noMatch = region.querySelector('[data-region="no-match"]');
         const countBadge = region.querySelector('[data-region="visible-count"]');
         if (!input || !table) {
- return;
-}
+            return;
+        }
 
         const apply = () => {
             const term = input.value.trim().toLowerCase();
@@ -1070,8 +1070,8 @@ define([
                 const match = term === '' || hay.includes(term);
                 row.style.display = match ? '' : 'none';
                 if (match) {
- visible++;
-}
+                    visible++;
+                }
             });
             if (cardsContainer) {
                 cardsContainer.querySelectorAll('[data-card]').forEach(card => {
@@ -1081,11 +1081,11 @@ define([
                 });
             }
             if (noMatch) {
- noMatch.classList.toggle('d-none', visible > 0);
-}
+                noMatch.classList.toggle('d-none', visible > 0);
+            }
             if (countBadge) {
- countBadge.textContent = String(visible);
-}
+                countBadge.textContent = String(visible);
+            }
         };
         input.addEventListener('input', apply);
     };
@@ -1094,8 +1094,8 @@ define([
     const initSortableColumns = (region) => {
         const table = region.querySelector('[data-region="survey-datatable"]');
         if (!table) {
- return;
-}
+            return;
+        }
         const tbody = table.querySelector('tbody');
         let currentSort = null,
 ascending = true;
@@ -1114,14 +1114,14 @@ ascending = true;
                     header.setAttribute('aria-sort', 'none');
                     const indicator = header.querySelector('[data-role="sort-indicator"]');
                     if (indicator) {
- delete indicator.dataset.direction;
-}
+                        delete indicator.dataset.direction;
+                    }
                 });
                 th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
                 const icon = th.querySelector('[data-role="sort-indicator"]');
                 if (icon) {
- icon.dataset.direction = ascending ? 'ascending' : 'descending';
-}
+                    icon.dataset.direction = ascending ? 'ascending' : 'descending';
+                }
                 const colIndex = Array.from(th.parentNode.children).indexOf(th);
                 Array.from(tbody.querySelectorAll('tr[data-row]'))
                     .sort((a, b) => {
@@ -1144,14 +1144,14 @@ ascending = true;
         const tableRegion = region.querySelector('[data-region="survey-table"]');
         const container = region.querySelector('[data-region="cards-container"]');
         if (!tableRegion || !container) {
- return Promise.resolve();
-}
+            return Promise.resolve();
+        }
         let rows = [];
         try {
- rows = JSON.parse(tableRegion.dataset.rows || '[]');
-} catch (e) {
- return Promise.resolve();
-}
+            rows = JSON.parse(tableRegion.dataset.rows || '[]');
+        } catch (e) {
+            return Promise.resolve();
+        }
         return Promise.all([
             Str.get_string('ind_responses', 'mod_satisfactionsurvey'),
             Str.get_string('manage_previewasstudent', 'mod_satisfactionsurvey'),
@@ -1221,8 +1221,8 @@ ascending = true;
         const tableView = region.querySelector('[data-region="table-view"]');
         const cardsView = region.querySelector('[data-region="cards-view"]');
         if (!buttons.length || !tableView || !cardsView) {
- return;
-}
+            return;
+        }
         let cardsBuilt = false;
         buttons.forEach(button => {
             button.addEventListener('click', () => {
@@ -1249,16 +1249,16 @@ ascending = true;
         const button = region.querySelector('[data-action="export-csv"]');
         const table = region.querySelector('[data-region="survey-datatable"]');
         if (!button || !table) {
- return;
-}
+            return;
+        }
         button.addEventListener('click', () => {
             const headers = Array.from(table.querySelectorAll('thead th'))
                 .map(th => th.textContent.trim()).filter(t => t !== '');
             const lines = [headers.join(',')];
             table.querySelectorAll('tbody tr[data-row]').forEach(row => {
                 if (row.style.display === 'none') {
- return;
-}
+                    return;
+                }
                 const cells = Array.from(row.children)
                     .filter(c => !c.querySelector('input[type="checkbox"]'))
                     .map(c => '"' + c.textContent.trim().replace(/"/g, '""').replace(/\s+/g, ' ') + '"');
@@ -1278,8 +1278,8 @@ ascending = true;
     const initOverviewPrint = (region) => {
         const button = region.querySelector('[data-action="print-dashboard"]');
         if (!button) {
- return;
-}
+            return;
+        }
         button.addEventListener('click', () => {
             // Give Chart.js one layout pass before the browser captures the
             // canvases for printing or "Save as PDF".
@@ -1296,12 +1296,12 @@ ascending = true;
         const shell = region.closest('[data-region="dashboard"]');
         const tablist = shell?.querySelector('.nav[role="tablist"]');
         if (!tablist) {
- return;
-}
+            return;
+        }
         const buttons = [...tablist.querySelectorAll('[data-analytics-tab]')];
         if (!buttons.length) {
- return;
-}
+            return;
+        }
 
         const setActive = (target, remember = true) => {
             const content = shell.querySelector('[data-region="ss-content"]');
@@ -1343,14 +1343,14 @@ ascending = true;
             });
         } else {
             buttons.forEach(button => {
- button.hidden = false;
-});
+                button.hidden = false;
+            });
         }
 
         buttons.forEach(button => {
             if (button.dataset.analyticsBound === '1') {
- return;
-}
+                return;
+            }
             button.dataset.analyticsBound = '1';
             button.addEventListener('click', () => setActive(button.dataset.analyticsTab));
         });
@@ -1359,8 +1359,8 @@ ascending = true;
             tablist.addEventListener('keydown', event => {
                 if (!event.target.matches('[data-analytics-tab]')
                         || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
- return;
-}
+                            return;
+                        }
                 event.preventDefault();
                 const visibleButtons = buttons.filter(button => !button.hidden);
                 const current = Math.max(0, visibleButtons.indexOf(document.activeElement));
@@ -1389,8 +1389,8 @@ ascending = true;
         const explorer = region.querySelector('[data-region="comparison-explorer"]');
         const source = explorer?.querySelector('[data-region="comparison-data"]');
         if (!explorer || !source) {
- return;
-}
+            return;
+        }
 
         let data;
         try {
@@ -1420,8 +1420,8 @@ ascending = true;
             const button = viewButtons.find(item => item.dataset.comparisonView === target)
                 || viewButtons[0];
             if (!button) {
- return;
-}
+                return;
+            }
             const active = button.dataset.comparisonView;
             viewButtons.forEach(item => {
                 const selected = item === button;
@@ -1449,8 +1449,8 @@ ascending = true;
         const viewTablist = explorer.querySelector('.ss-comparison-view-tabs');
         viewTablist?.addEventListener('keydown', event => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
- return;
-}
+                return;
+            }
             event.preventDefault();
             const current = Math.max(0, viewButtons.indexOf(document.activeElement));
             const next = event.key === 'Home' ? 0 : (event.key === 'End' ? viewButtons.length - 1
@@ -1470,8 +1470,8 @@ ascending = true;
 
         if (!dimensionSelect || !metricSelect || !sortSelect || !limitSelect
                 || !canvas || !tbody) {
- return;
-}
+                    return;
+                }
 
         const metricByKey = (key) => metrics.find(metric => metric.key === key);
         const valueFor = (item, metric) => item?.values?.[metric.key];
@@ -1479,8 +1479,8 @@ ascending = true;
             && Number.isFinite(Number(value));
         const formatValue = (value, metric) => {
             if (!metric || !isNumeric(value)) {
- return 'N/A';
-}
+                return 'N/A';
+            }
             const decimals = Number(metric.decimals || 0);
             return new Intl.NumberFormat(undefined, {
                 minimumFractionDigits: decimals,
@@ -1492,8 +1492,8 @@ ascending = true;
             const valueNode = explorer.querySelector('[data-value="comparison-' + name + '"]');
             const labelNode = explorer.querySelector('[data-label="comparison-' + name + '"]');
             if (valueNode) {
- valueNode.textContent = formatValue(value, metric);
-}
+                valueNode.textContent = formatValue(value, metric);
+            }
             if (labelNode && item) {
                 labelNode.textContent = item.label;
                 labelNode.title = item.label;
@@ -1505,8 +1505,8 @@ ascending = true;
                 || dimensions[0];
             const metric = metricByKey(metricSelect.value) || metrics[0];
             if (!dimension || !metric) {
- return;
-}
+                return;
+            }
 
             let items = (dimension.items || []).filter(item =>
                 isNumeric(valueFor(item, metric)));
@@ -1552,11 +1552,11 @@ ascending = true;
             const title = explorer.querySelector('[data-region="comparison-title"]');
             const caption = explorer.querySelector('[data-region="comparison-caption"]');
             if (title) {
- title.textContent = metric.label;
-}
+                title.textContent = metric.label;
+            }
             if (caption) {
- caption.textContent = dimension.label + ' · ' + visible.length;
-}
+                caption.textContent = dimension.label + ' · ' + visible.length;
+            }
 
             const values = visible.map(item => Number(valueFor(item, metric)));
             const backgrounds = values.map(value => value === bestValue
@@ -1630,8 +1630,8 @@ ascending = true;
             n.classList.toggle('active', isactive);
             n.setAttribute('aria-selected', isactive ? 'true' : 'false');
             if (n.dataset.analyticsTab) {
- n.tabIndex = isactive ? 0 : -1;
-}
+                n.tabIndex = isactive ? 0 : -1;
+            }
         });
         const targetPanel = region.querySelector('[data-panel="' + target + '"]');
         if (targetPanel) {
@@ -1657,14 +1657,14 @@ ascending = true;
                 if (previous !== target) {
                     const contentRegion = region.querySelector('[data-region="ss-content"]');
                     if (contentRegion) {
- contentRegion.setAttribute('aria-busy', 'true');
-}
+                        contentRegion.setAttribute('aria-busy', 'true');
+                    }
                     refreshContent(region, canmanage, params, true)
                         .catch(Notification.exception)
                         .finally(() => {
                             if (contentRegion) {
- contentRegion.removeAttribute('aria-busy');
-}
+                                contentRegion.removeAttribute('aria-busy');
+                            }
                         });
                 }
             });
@@ -1675,8 +1675,8 @@ ascending = true;
     const initQuestionsPreview = (region) => {
         region.querySelectorAll('[data-action="previewquestions"]').forEach(link =>
             link.addEventListener('click', e => {
- e.preventDefault(); previewQuestions(link);
-}));
+                e.preventDefault(); previewQuestions(link);
+            }));
     };
 
     // ── Wire content region ──────────────────────────────────────────────────
@@ -1684,8 +1684,8 @@ ascending = true;
         (chartDefs || []).forEach(def => {
             const canvas = contentRegion.querySelector('#' + def.canvasid);
             if (canvas) {
- Charts.create(canvas, def.charttype, JSON.parse(def.labels), JSON.parse(def.datasets));
-}
+                Charts.create(canvas, def.charttype, JSON.parse(def.labels), JSON.parse(def.datasets));
+            }
         });
         animateKpis(contentRegion);
         initLiveSearch(contentRegion);
@@ -1709,8 +1709,8 @@ ascending = true;
                 btn.addEventListener('click', () => {
                     const target = shell.querySelector('[data-tab="' + btn.dataset.tabJump + '"]');
                     if (target) {
- target.click();
-}
+                        target.click();
+                    }
                 }));
         }
 
@@ -1737,8 +1737,8 @@ ascending = true;
     const initFilterBarAjax = (region, canmanage) => {
         const form = region.querySelector('[data-form="filterbar"]');
         if (!form) {
- return;
-}
+            return;
+        }
         form.addEventListener('submit', e => {
             e.preventDefault();
             const params = new URLSearchParams(new FormData(form));
@@ -1818,8 +1818,8 @@ ascending = true;
             const region = document.querySelector('[data-region="dashboard"]');
             const contentRegion = region?.querySelector('[data-region="ss-content"]');
             if (!region || !contentRegion) {
- return;
-}
+                return;
+            }
             const canmanage = Boolean(config?.canmanage);
 
             initTabs(region, canmanage);
@@ -1827,7 +1827,16 @@ ascending = true;
             // Filter bar is wired inside wireContent() now (see its
             // docblock) - called once here for the initial page load, and
             // again after every AJAX refresh, so it never goes stale.
-            wireContent(contentRegion, config?.charts || [], canmanage);
+            let charts = [];
+            const chartData = document.querySelector('script[data-region="initial-chart-data"]');
+            if (chartData) {
+                try {
+                    charts = JSON.parse(chartData.textContent || '[]');
+                } catch (e) {
+                    Log.error('mod_satisfactionsurvey: invalid chart data', e);
+                }
+            }
+            wireContent(contentRegion, charts, canmanage);
 
             // Manual refresh button: a plain AJAX re-fetch, with no
             // background polling and no ticking clock - removed on
@@ -1845,8 +1854,8 @@ ascending = true;
 
             const initialTab = new URLSearchParams(window.location.search).get('tab');
             if (initialTab && initialTab !== 'painel') {
- activateTab(region, initialTab);
-}
+                activateTab(region, initialTab);
+            }
             syncUrl(currentParams(), initialTab || 'painel', true);
 
             window.addEventListener('popstate', () => {

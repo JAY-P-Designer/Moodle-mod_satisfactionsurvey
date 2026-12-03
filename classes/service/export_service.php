@@ -210,7 +210,7 @@ class export_service {
      *
      * @param array $questions Ordered survey questions.
      * @param \mod_satisfactionsurvey\entity\response $response Response.
-     * @param array<int, string> $teacherlabels Teacher names keyed by userid.
+     * @param string[] $teacherlabels Teacher names keyed by userid.
      * @return array{names: string, modes: string, details: string,
      *               questions: string, selections: array[]}
      */
@@ -281,7 +281,7 @@ class export_service {
      *
      * @param \mod_satisfactionsurvey\entity\question $question The question.
      * @param string|null $value Raw stored value.
-     * @param array<int, string> $teacherlabels Pre-resolved teacher labels.
+     * @param string[] $teacherlabels Pre-resolved teacher labels.
      * @return string
      */
     private function format_answer_value(

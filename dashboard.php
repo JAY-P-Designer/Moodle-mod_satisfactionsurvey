@@ -691,13 +691,22 @@ $PAGE->requires->strings_for_js(
     ],
     'mod_satisfactionsurvey'
 );
+// Chart definitions can be large, so they travel in a JSON script element
+// rather than as js_call_amd() arguments (limited to 1024 characters).
 $PAGE->requires->js_call_amd('mod_satisfactionsurvey/dashboard', 'init', [[
-    'charts' => array_merge($analyticscharts, $charts, $trendchart ? [$trendchart] : []),
     'canmanage' => $canmanage,
     'bulkshifturl' => (new moodle_url('/mod/satisfactionsurvey/manage_actions.php'))->out(false),
     'sesskey' => sesskey(),
 ]]);
 
 echo $OUTPUT->header();
+echo html_writer::tag(
+    'script',
+    json_encode(
+        array_merge($analyticscharts, $charts, $trendchart ? [$trendchart] : []),
+        JSON_HEX_TAG | JSON_HEX_AMP
+    ),
+    ['type' => 'application/json', 'data-region' => 'initial-chart-data']
+);
 echo $renderer->render($page);
 echo $OUTPUT->footer();

@@ -106,7 +106,8 @@ define(['core/str', 'core/notification'], function(Str, Notification) {
                     submitButtons.forEach((button) => {
                         button.disabled = true;
                     });
-                    Str.get_string('surveyclosednow', 'mod_satisfactionsurvey')
+                    // Native Promise: jQuery promises have no finally().
+                    Promise.resolve(Str.get_string('surveyclosednow', 'mod_satisfactionsurvey'))
                         .then((message) => {
                             Notification.addNotification({type: 'warning', message: message});
                             return null;

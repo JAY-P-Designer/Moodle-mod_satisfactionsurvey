@@ -28,7 +28,7 @@ Feature: Build survey questions dynamically
   @javascript
   Scenario: Add a scale question from the palette
     When I follow "Question builder"
-    And I click on "Scale 1-5" "button" in the "[data-region='question-palette']" "css_element"
+    And I click on "Short text" "button" in the "[data-region='question-palette']" "css_element"
     Then I should see "Save changes" exactly "1" time
     And I should see "Cancel" exactly "1" time
     And I set the following fields to these values:
@@ -43,7 +43,7 @@ Feature: Build survey questions dynamically
       | qtype  | likert              |
       | name   | Pace of the course |
     When I follow "Question builder"
-    And I click on "Duplicate" "icon" in the "Pace of the course" "list_item"
+    And I click on "Duplicate" "button" in the "Pace of the course" "list_item"
     Then I should see "Pace of the course (copy)"
 
   @javascript
@@ -53,6 +53,6 @@ Feature: Build survey questions dynamically
       | qtype  | shorttext          |
       | name   | Any final remarks? |
     When I follow "Question builder"
-    And I click on "Delete" "icon" in the "Any final remarks?" "list_item"
+    And I click on "Delete" "button" in the "Any final remarks?" "list_item"
     And I click on "Delete" "button" in the "Confirm" "dialogue"
     Then I should not see "Any final remarks?"

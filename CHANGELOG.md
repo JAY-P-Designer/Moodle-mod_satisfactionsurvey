@@ -37,6 +37,14 @@ adaptadas ao versionamento de plugins Moodle (`YYYYMMDDXX`).
   - O bloqueio em páginas sem login de disciplina usa agora o hook
     `before_http_headers` do Moodle em vez da função antiga em lib.php, que
     gerava avisos de programador.
+  - O aviso automático de inquéritos pendentes volta a reaparecer depois de
+    «Responder mais tarde»: um erro de JavaScript (`finally` numa promessa
+    jQuery) parava a verificação periódica após a primeira vez.
+  - A página volta a recarregar quando o inquérito fecha durante a contagem
+    decrescente (mesmo erro de `finally`).
+  - Os dados dos gráficos do painel e os mapas da criação em massa passam a
+    ser enviados num elemento JSON da página em vez de argumentos de
+    JavaScript, evitando avisos de programador em sites grandes.
 - Testes PHPUnit actualizados: 201 testes passam em PostgreSQL.
 
 ## [1.0.8] - 2026-12-01 (build 2026120100)

@@ -22,7 +22,6 @@ Feature: Create a Satisfaction Survey activity
     When I add a "satisfactionsurvey" activity to course "Course 1" section "1" and I fill the form with:
       | Name                | End of term survey       |
       | Description         | Tell us how the term was |
-      | Curricular unit      | Algorithms I              |
       | Response required   | 1                         |
       | Single response     | 1                         |
       | Anonymous responses | 1                         |

@@ -18,8 +18,8 @@ define([], function() {
     const initPreviews = (root) => {
         root.querySelectorAll('[data-message-preview]').forEach(preview => {
             if (preview.dataset.previewReady) {
- return;
-}
+                return;
+            }
             preview.dataset.previewReady = '1';
             const form = root.closest('form');
             const update = () => {
@@ -55,8 +55,8 @@ define([], function() {
         const panels = root.querySelectorAll('[data-msg-panel]');
         const selected = tabs.find(tab => tab.dataset.msgTab === tabkey) || tabs[0];
         if (!selected) {
- return;
-}
+            return;
+        }
 
         tabs.forEach(tab => {
             const active = tab === selected;
@@ -72,24 +72,24 @@ define([], function() {
 
         const hidden = root.closest('form')?.querySelector('input[name="activetab"]');
         if (hidden) {
- hidden.value = selected.dataset.msgTab;
-}
+            hidden.value = selected.dataset.msgTab;
+        }
 
         const url = new URL(window.location.href);
         url.searchParams.set('activetab', selected.dataset.msgTab);
         window.history.replaceState(window.history.state, '', url);
 
         if (moveFocus) {
- selected.focus();
-}
+            selected.focus();
+        }
     };
 
     return {
         init: (initialtab) => {
             const root = document.querySelector('.ss-msgsettings-workspace');
             if (!root) {
- return;
-}
+                return;
+            }
 
             const tabs = Array.from(root.querySelectorAll('[data-msg-tab]'));
             tabs.forEach((tab, index) => {

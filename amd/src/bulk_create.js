@@ -67,11 +67,11 @@ define(['core/str', 'core/notification'], function(Str, Notification) {
                 key, component: 'mod_satisfactionsurvey',
             }))).then((values) => {
                 STRING_KEYS.forEach((key, index) => {
- strings[key] = values[index];
-});
+                    strings[key] = values[index];
+                });
                 QTYPES.forEach((type) => {
- QTYPE_LABELS[type] = str('qtype_' + type);
-});
+                    QTYPE_LABELS[type] = str('qtype_' + type);
+                });
             });
         }
         return stringPromise;
@@ -540,8 +540,8 @@ define(['core/str', 'core/notification'], function(Str, Notification) {
         container.dataset.initialised = '1';
         let rawJsonDirty = false;
         hiddenField.addEventListener('input', () => {
- rawJsonDirty = true;
-});
+            rawJsonDirty = true;
+        });
 
         const errorEl = document.createElement('div');
         errorEl.className = 'alert alert-danger';
@@ -556,8 +556,8 @@ define(['core/str', 'core/notification'], function(Str, Notification) {
             errorEl.scrollIntoView({behavior: 'smooth', block: 'center'});
         };
         const clearError = () => {
- errorEl.hidden = true;
-};
+            errorEl.hidden = true;
+        };
 
         let rows = [];
         let nextId = 1;
@@ -950,16 +950,25 @@ define(['core/str', 'core/notification'], function(Str, Notification) {
         parseCsv,
 
         /**
-         * Wire the form.
-         *
-         * @param {Object} semesterparents Map of semesterid (string) -> periodid (int).
-         * @param {Object} departmentparents Map of departmentid (string) -> semesterid (int).
+         * Wire the form. The semester and department parent maps are read
+         * from the page's JSON script element (data-region="bulk-create-maps").
          */
-        init: (semesterparents, departmentparents) => loadStrings().then(() => {
+        init: () => loadStrings().then(() => {
             initQuestionBuilder();
 
-            semesterparents = semesterparents || {};
-            departmentparents = departmentparents || {};
+            let maps = {};
+            const mapsNode = document.querySelector('script[data-region="bulk-create-maps"]');
+            if (mapsNode) {
+                try {
+                    maps = JSON.parse(mapsNode.textContent || '{}');
+                } catch (e) {
+                    maps = {};
+                }
+            }
+            // Map of semesterid (string) -> periodid (int).
+            const semesterparents = maps.semesterparents || {};
+            // Map of departmentid (string) -> semesterid (int).
+            const departmentparents = maps.departmentparents || {};
 
             const periodSelect = document.getElementById('id_periodid');
             const semesterSelect = document.getElementById('id_semesterid');

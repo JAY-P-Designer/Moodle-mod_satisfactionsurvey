@@ -46,7 +46,9 @@ define([
                 return;
             }
             requestInFlight = true;
-            Repository.getPendingSurveys()
+            // Moodle web service calls return jQuery promises, which have no
+            // finally(). Wrapping in a native Promise keeps the poller alive.
+            Promise.resolve(Repository.getPendingSurveys())
                 .then((result) => {
                     if (!result.count || !result.showpopup) {
                         return null;

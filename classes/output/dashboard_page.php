@@ -42,74 +42,69 @@ class dashboard_page implements renderable, templatable {
      * @param array[] $surveyrows Survey table rows for the management table.
      * @param bool $canmanage Whether the viewer has at least one management action.
      * @param string $bulkcreateurl URL of the bulk-creation page.
+     * @param string $bulkactionurl Bulk action-dispatch endpoint URL (manage_actions.php).
+     * @param array $coursebreakdown Per-course survey count + average participation.
+     * @param array $analyticscharts Analytics section chart definitions (status distribution, top
+     *     courses, response timeline).
+     * @param string $auditlogurl Global audit log page URL.
+     * @param string $permissionsurl Moodle core permissions page URL for this context.
+     * @param bool $canviewaudit Whether the viewer is a site administrator allowed to see the
+     *     application audit trail. Kept separate from $canmanage because dashboard managers must
+     *     never inherit audit access.
+     * @param array $attentionitems List of up to 3 surveys most needing the admin's attention
+     *     right now (blocking, closing soon, or low participation), each {score, name, coursename,
+     *     reason, urgent, viewurl} - see dashboard.php's survey loop for how each entry's
+     *     score/reason is computed. Replaces the previous blended "overall satisfaction index",
+     *     which made little sense on a dashboard whose whole premise is per-discipline evaluation
+     *     rather than one site-wide average.
+     * @param string $executivesummary One-line human-readable executive summary of the currently
+     *     filtered view, shown above the KPI grid - see dashboard.php for how it is composed.
+     * @param ?array $trendchart Featured trend chart definition (the response timeline, promoted
+     *     out of the lower analytics grid), or null if there is no response data yet to chart.
+     * @param string $notificationsettingsurl URL of the notification_settings.php page.
      * @param string $singlecreateurl URL of the single-course creation page.
+     * @param bool $issiteadmin Whether the viewer is a primary site administrator.
+     * @param string $activetab Panel rendered for this request.
+     * @param bool $canexportoverview Whether at least one filtered survey can be exported.
+     * @param string $overviewexcelurl Consolidated Excel URL for the filtered overview.
      * @param array $comparisondata Interactive comparison dimensions/metrics.
-     * @param string $bulkactionurl Bulkactionurl.
-     * @param array $coursebreakdown Coursebreakdown.
-     * @param array $analyticscharts Analyticscharts.
-     * @param string $auditlogurl Auditlogurl.
-     * @param string $permissionsurl Permissionsurl.
-     * @param bool $canviewaudit Canviewaudit.
-     * @param array $attentionitems Attentionitems.
-     * @param string $executivesummary Executivesummary.
-     * @param ?array $trendchart Trendchart.
-     * @param string $notificationsettingsurl Notificationsettingsurl.
-     * @param bool $issiteadmin Issiteadmin.
-     * @param string $activetab Activetab.
-     * @param bool $canexportoverview Canexportoverview.
-     * @param string $overviewexcelurl Overviewexcelurl.
-     * @param array $selectedsurveydata Selectedsurveydata.
-     * @param array $actionpermissions Actionpermissions.
+     * @param array $selectedsurveydata Selected survey online report shortcuts and summary.
+     * @param array $actionpermissions Granular dashboard action permissions.
      */
     public function __construct(
         /** @var array[] KPI cards. */
         private readonly array $kpis,
-        /** @var string Filter form HTML. */
+        /** @var string Pre-rendered filter form HTML. */
         private readonly string $filterhtml,
-        /** @var array[] Comparison chart definitions: canvasid, title, charttype. */
+        /** @var array[] Comparison chart definitions. */
         private readonly array $charts = [],
-        /** @var array[] Survey management table rows. */
+        /** @var array[] Survey table rows for the management table. */
         private readonly array $surveyrows = [],
-        /** @var bool Management capability. */
+        /** @var bool Whether the viewer has at least one management action. */
         private readonly bool $canmanage = false,
-        /** @var string Bulk-creation page URL. */
+        /** @var string URL of the bulk-creation page. */
         private readonly string $bulkcreateurl = '',
-        /** @var string Bulk action-dispatch endpoint URL (manage_actions.php). */
+        /** @var string Bulk action-dispatch endpoint URL. */
         private readonly string $bulkactionurl = '',
-        /** @var array[] Per-course survey count + average participation. */
+        /** @var array Per-course survey count + average participation. */
         private readonly array $coursebreakdown = [],
-        /** @var array[] Analytics section chart definitions (status
-         *  distribution, top courses, response timeline). */
+        /** @var array Analytics section chart definitions. */
         private readonly array $analyticscharts = [],
         /** @var string Global audit log page URL. */
         private readonly string $auditlogurl = '',
         /** @var string Moodle core permissions page URL for this context. */
         private readonly string $permissionsurl = '',
-        /** @var bool Whether the viewer is a site administrator allowed to
-         *  see the application audit trail. Kept separate from $canmanage
-         *  because dashboard managers must never inherit audit access. */
+        /** @var bool Whether the viewer may see the application audit trail. */
         private readonly bool $canviewaudit = false,
-        /** @var array List of up to 3 surveys most needing the admin's
-         *  attention right now (blocking, closing soon, or low
-         *  participation), each {score, name, coursename, reason,
-         *  urgent, viewurl} - see dashboard.php's survey loop for how
-         *  each entry's score/reason is computed. Replaces the previous
-         *  blended "overall satisfaction index", which made little sense
-         *  on a dashboard whose whole premise is per-discipline
-         *  evaluation rather than one site-wide average. */
+        /** @var array Up to three surveys that most need attention. */
         private readonly array $attentionitems = [],
-        /** @var string One-line human-readable executive summary of the
-         *  currently filtered view, shown above the KPI grid - see
-         *  dashboard.php for how it is composed. */
+        /** @var string One-line executive summary of the filtered view. */
         private readonly string $executivesummary = '',
-        /** @var array|null Featured trend chart definition (the response
-         *  timeline, promoted out of the lower analytics grid), or null
-         *  if there is no response data yet to chart. */
+        /** @var ?array Featured trend chart definition. */
         private readonly ?array $trendchart = null,
-        /** @var string URL of the notification_settings.php page. */
+        /** @var string URL of the notification settings page. */
         private readonly string $notificationsettingsurl = '',
-        /** @var string Single-course creation page URL. Kept last because
-         *  dashboard.php constructs this renderable positionally. */
+        /** @var string URL of the single-course creation page. */
         private readonly string $singlecreateurl = '',
         /** @var bool Whether the viewer is a primary site administrator. */
         private readonly bool $issiteadmin = false,
@@ -119,11 +114,11 @@ class dashboard_page implements renderable, templatable {
         private readonly bool $canexportoverview = false,
         /** @var string Consolidated Excel URL for the filtered overview. */
         private readonly string $overviewexcelurl = '',
-        /** @var array Interactive comparison dimensions and metrics. */
+        /** @var array Interactive comparison dimensions/metrics. */
         private readonly array $comparisondata = [],
         /** @var array Selected survey online report shortcuts and summary. */
         private readonly array $selectedsurveydata = [],
-        /** @var array<string, bool> Granular dashboard action permissions. */
+        /** @var array Granular dashboard action permissions. */
         private readonly array $actionpermissions = [],
     ) {
     }

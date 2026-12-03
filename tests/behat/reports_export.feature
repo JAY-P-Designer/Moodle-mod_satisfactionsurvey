@@ -33,7 +33,7 @@ Feature: Survey reports and exports
     And I log out
     And I log in as "teacher1"
     When I am on the "Report survey" "satisfactionsurvey activity" page
-    And I follow "Reports"
+    And I navigate to "Reports" in current page administration
     Then I should see "Participation"
     And ".mod-satisfactionsurvey-reports [data-region=\"chart-card\"]" "css_element" should exist
 
@@ -41,5 +41,5 @@ Feature: Survey reports and exports
   Scenario: A teacher exports the report as CSV
     Given I log in as "teacher1"
     And I am on the "Report survey" "satisfactionsurvey activity" page
-    And I follow "Reports"
+    And I navigate to "Reports" in current page administration
     Then following "CSV" should download between "1" and "5000000" bytes
