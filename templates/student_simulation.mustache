@@ -1,0 +1,43 @@
+{{! Read-only student account state; answer data is never part of this context. }}
+<div class="ss-student-simulation">
+    <a class="btn btn-outline-secondary mb-3" href="{{dashboardurl}}">{{#str}}simulation_backtodashboard, mod_satisfactionsurvey{{/str}}</a>
+    <p>{{#str}}simulation_intro, mod_satisfactionsurvey{{/str}}</p>
+    {{#usersearch}}{{> mod_satisfactionsurvey/user_search}}{{/usersearch}}
+
+    {{#selected}}
+    <section class="ss-simulation-result">
+        <h2>{{studentname}}{{#idnumber}} <small>({{idnumber}})</small>{{/idnumber}}</h2>
+        <p class="text-muted">{{#str}}simulation_checked, mod_satisfactionsurvey{{/str}} {{checkedat}}</p>
+        <dl class="ss-simulation-summary">
+            <div><dt>{{#str}}simulation_pending, mod_satisfactionsurvey{{/str}}</dt><dd>{{count}}</dd></div>
+            <div><dt>{{#str}}simulation_completed, mod_satisfactionsurvey{{/str}}</dt><dd>{{done}} / {{total}}</dd></div>
+            <div><dt>{{#str}}simulation_popup, mod_satisfactionsurvey{{/str}}</dt><dd>{{#showpopup}}{{#str}}yes, core{{/str}}{{/showpopup}}{{^showpopup}}{{#str}}no, core{{/str}}{{/showpopup}}</dd></div>
+            <div><dt>{{#str}}simulation_siteblock, mod_satisfactionsurvey{{/str}}</dt><dd>{{#siteblocked}}{{#str}}yes, core{{/str}}{{/siteblocked}}{{^siteblocked}}{{#str}}no, core{{/str}}{{/siteblocked}}</dd></div>
+        </dl>
+        {{#hasblockedcourses}}
+        <h3>{{#str}}simulation_blocked_courses, mod_satisfactionsurvey{{/str}}</h3>
+        <ul>{{#courses}}<li>{{name}}</li>{{/courses}}</ul>
+        {{/hasblockedcourses}}
+        {{#haspending}}
+        <div class="ss-simulation-message"><strong>{{popuptitle}}</strong><p>{{popupbody}}</p>
+            {{^showpopup}}<small>{{#str}}simulation_snoozed, mod_satisfactionsurvey{{/str}}</small>{{/showpopup}}
+        </div>
+        <div class="table-responsive"><table class="table">
+            <caption>{{#str}}simulation_table, mod_satisfactionsurvey{{/str}}</caption>
+            <thead><tr><th scope="col">{{#str}}surveyname, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}course, core{{/str}}</th><th scope="col">{{#str}}deadline, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}simulation_blocking, mod_satisfactionsurvey{{/str}}</th></tr></thead>
+            <tbody>{{#rows}}<tr><th scope="row">{{name}}</th><td>{{destination}}</td><td>{{deadline}}</td><td>{{#blocking}}{{#str}}yes, core{{/str}}{{/blocking}}{{^blocking}}{{#str}}no, core{{/str}}{{/blocking}}</td></tr>{{/rows}}</tbody>
+        </table></div>
+        {{/haspending}}
+        {{^haspending}}<p>{{#str}}simulation_no_pending, mod_satisfactionsurvey{{/str}}</p>{{/haspending}}
+        {{#hasblocking}}<div class="ss-simulation-message ss-simulation-blocked"><strong>{{blockingtitle}}</strong><p>{{blockingnotice}}</p></div>{{/hasblocking}}
+        {{#hasexcluded}}
+        <h3 class="mt-4">{{#str}}simulation_excluded_title, mod_satisfactionsurvey{{/str}}</h3>
+        <p class="text-muted">{{#str}}simulation_excluded_intro, mod_satisfactionsurvey{{/str}}</p>
+        <div class="table-responsive"><table class="table">
+            <thead><tr><th scope="col">{{#str}}surveyname, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}course, core{{/str}}</th><th scope="col">{{#str}}simulation_reason, mod_satisfactionsurvey{{/str}}</th></tr></thead>
+            <tbody>{{#excluded}}<tr><th scope="row">{{name}}</th><td>{{destination}}</td><td>{{#isok}}<span class="text-success">{{reason}}</span>{{/isok}}{{^isok}}<span class="text-danger">{{reason}}</span>{{/isok}}</td></tr>{{/excluded}}</tbody>
+        </table></div>
+        {{/hasexcluded}}
+    </section>
+    {{/selected}}
+</div>

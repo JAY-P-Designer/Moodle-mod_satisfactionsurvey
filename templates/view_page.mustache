@@ -1,0 +1,125 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_satisfactionsurvey/view_page
+
+    Survey view page: formatted description, privacy notices and teacher toolbar. Moodle's native
+    activity header already displays the survey name, so this template does
+    not repeat it. The
+    response form below contains the questions. Public opening/deadline dates
+    are displayed here and accompany the unavailable notice.
+
+    Example context (json):
+    {
+        "courseunit": "Algorithms I",
+        "teachername": "Ana Silva",
+        "statuslabel": "Open", "statusclass": "success",
+        "anonymous": true, "showheadercard": true,
+        "showanonymousdraftnotice": false, "mandatory": true,
+        "hasdates": true, "openlabel": "Opened:",
+        "opendate": "1 Sep 2026", "closedate": "30 Sep 2026",
+        "questioncount": 8, "canmanage": false, "completed": false,
+        "editurl": "#", "reportsurl": "#", "pendingurl": "#",
+        "showcompletednotice": false, "shownotacceptingnotice": false,
+        "shownoquestions": false
+    }
+}}
+<div class="mod-satisfactionsurvey-view ss-view-wrap{{#canmanage}} ss-view-manager{{/canmanage}}">
+    {{#description}}
+    <div class="ss-survey-description" id="intro">
+        <div class="no-overflow">{{{description}}}</div>
+    </div>
+    {{/description}}
+    {{^shownotacceptingnotice}}
+    {{#hasdates}}<div class="mb-3">{{> mod_satisfactionsurvey/activity_dates}}</div>{{/hasdates}}
+    {{/shownotacceptingnotice}}
+    {{#showheadercard}}
+    <div class="ss-view-card ss-view-card-minimal">
+        <div class="ss-view-topbar"></div>
+        {{#anonymous}}
+        <div class="ss-view-body">
+            <div class="alert alert-info ss-anonymous-banner mb-0" role="note">
+                <span class="ss-anonymous-icon" aria-hidden="true">
+                    <i class="fa fa-shield"></i>
+                </span>
+                <div class="ss-anonymous-copy">
+                    <strong>{{#str}}anonymousnotice_title, mod_satisfactionsurvey{{/str}}</strong>
+                    <span>{{#str}}anonymousnotice_body, mod_satisfactionsurvey{{/str}}</span>
+                </div>
+            </div>
+            {{#showanonymousdraftnotice}}
+            <div class="alert alert-warning ss-anonymous-draft mb-0" role="note">
+                <i class="fa fa-floppy-disk" aria-hidden="true"></i>
+                <span>{{#str}}anonymousdraftnotice, mod_satisfactionsurvey{{/str}}</span>
+            </div>
+            {{/showanonymousdraftnotice}}
+        </div>
+        {{/anonymous}}
+        {{#showmanagerfooter}}
+        <div class="ss-view-footer">
+            {{#showdashboardreturn}}
+            <a class="ss-view-btn ss-view-btn-ghost" href="{{dashboardurl}}">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>{{#str}}report_backtosurveys, mod_satisfactionsurvey{{/str}}
+            </a>
+            {{/showdashboardreturn}}
+            {{#canmanage}}
+            <a class="ss-view-btn ss-view-btn-primary" href="{{editurl}}">
+                <i class="fa fa-pen-to-square" aria-hidden="true"></i>{{#str}}questionbuilder, mod_satisfactionsurvey{{/str}}
+            </a>
+            <a class="ss-view-btn ss-view-btn-ghost" href="{{reportsurl}}">
+                <i class="fa fa-chart-column" aria-hidden="true"></i>{{#str}}reports, mod_satisfactionsurvey{{/str}}
+            </a>
+            {{/canmanage}}
+            {{#canpreview}}
+            <a class="ss-view-btn ss-view-btn-ghost" href="{{previewurl}}">
+                <i class="fa fa-glasses" aria-hidden="true"></i>{{#str}}manage_previewasstudent, mod_satisfactionsurvey{{/str}}
+            </a>
+            {{/canpreview}}
+            {{#canmanage}}
+            <span class="ss-view-qcount">
+                {{questioncount}} {{#str}}questions, mod_satisfactionsurvey{{/str}}
+            </span>
+            {{/canmanage}}
+        </div>
+        {{/showmanagerfooter}}
+    </div>
+    {{/showheadercard}}
+
+    {{#showcompletednotice}}
+    <div class="alert alert-success ss-completed-notice" role="alert">
+        <span class="ss-completed-icon"><i class="fa fa-circle-check" aria-hidden="true"></i></span>
+        <div class="ss-completed-copy">
+            <strong class="ss-completed-title">{{#str}}notice_completed, mod_satisfactionsurvey{{/str}}</strong>
+            <a class="ss-completed-link" href="{{pendingurl}}"><i class="fa fa-list-check" aria-hidden="true"></i>{{#str}}viewpending, mod_satisfactionsurvey{{/str}}</a>
+        </div>
+    </div>
+    {{/showcompletednotice}}
+
+    {{#shownotacceptingnotice}}
+    <div class="alert alert-warning" role="alert">
+        <div><i class="fa fa-clock me-2" aria-hidden="true"></i>{{#str}}notice_notaccepting, mod_satisfactionsurvey{{/str}}</div>
+        {{#hasdates}}<div class="mt-2">{{> mod_satisfactionsurvey/activity_dates}}</div>{{/hasdates}}
+        {{^hasdates}}<div class="mt-2">{{#str}}notice_nodates, mod_satisfactionsurvey{{/str}}</div>{{/hasdates}}
+    </div>
+    {{/shownotacceptingnotice}}
+
+    {{#shownoquestions}}
+    <div class="alert alert-info" role="alert">
+        <i class="fa fa-circle-info me-2" aria-hidden="true"></i>{{#str}}noquestionsyet, mod_satisfactionsurvey{{/str}}
+    </div>
+    {{/shownoquestions}}
+</div>

@@ -1,0 +1,109 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_satisfactionsurvey/filter_bar
+
+    Hand-built dashboard filter bar (deliberately not a rendered
+    moodleform - see filter_form.php's class docblock for why). Submitted
+    via AJAX by amd/src/dashboard.js when available, falling back to a
+    plain GET page reload if JavaScript is unavailable (the form has no
+    "novalidate"/JS-only requirement - every field works with a normal
+    submit too).
+
+    Example context (json):
+    {
+        "actionurl": "/mod/satisfactionsurvey/dashboard.php",
+        "reseturl": "/mod/satisfactionsurvey/dashboard.php?resetfilters=1&amp;sesskey=abc123",
+        "tab": "painel",
+        "categories": [{ "value": 0, "label": "All", "selected": true }],
+        "courses": [{ "value": 0, "label": "All", "selected": true }],
+        "surveys": [{ "value": 0, "label": "All", "selected": true }],
+        "units": [{ "value": "", "label": "All", "selected": true }],
+        "teachers": [{ "value": 0, "label": "All", "selected": true }],
+        "years": [{ "value": 0, "label": "All", "selected": true }],
+        "statuses": [{ "value": -1, "label": "All", "selected": true }],
+        "datefrom": "", "dateto": ""
+    }
+}}
+<form class="ss-filterbar" method="get" action="{{actionurl}}" data-form="filterbar">
+    <input type="hidden" name="applyfilters" value="1">
+    <input type="hidden" name="tab" value="{{tab}}">
+
+    {{! Cascading filter, level 1: Período de execução (top-level category). }}
+    <div class="ss-filterbar-field">
+        <label for="ss_periodid">{{#str}}periodid, mod_satisfactionsurvey{{/str}}</label>
+        <select id="ss_periodid" name="periodid" data-cascade-trigger="1">
+            {{#periods}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/periods}}
+        </select>
+    </div>
+    {{! Cascading filter, level 2: Categoria/subcategoria - scoped to the ──
+        selected período above (populated server-side after each submit;
+        changing this field also auto-submits so the discipline list below
+        re-scopes immediately, without waiting for "Aplicar filtros"). }}
+    <div class="ss-filterbar-field">
+        <label for="ss_categoryid">{{#str}}categoryid, mod_satisfactionsurvey{{/str}}</label>
+        <select id="ss_categoryid" name="categoryid" data-cascade-trigger="1">
+            {{#categories}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/categories}}
+        </select>
+    </div>
+    {{! Cascading filter, level 3: Disciplina - scoped to whichever of
+        período/categoria above is set. }}
+    <div class="ss-filterbar-field">
+        <label for="ss_courseid">{{#str}}discipline, mod_satisfactionsurvey{{/str}}</label>
+        <select id="ss_courseid" name="courseid" data-cascade-trigger="1">
+            {{#courses}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/courses}}
+        </select>
+    </div>
+    <div class="ss-filterbar-field ss-filterbar-field-wide">
+        <label for="ss_surveyid">{{#str}}filter_survey, mod_satisfactionsurvey{{/str}}</label>
+        <select id="ss_surveyid" name="surveyid" data-cascade-trigger="1">
+            {{#surveys}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/surveys}}
+        </select>
+    </div>
+    <div class="ss-filterbar-field">
+        <label for="ss_teacherid">{{#str}}teacherid, mod_satisfactionsurvey{{/str}}</label>
+        <select id="ss_teacherid" name="teacherid" data-cascade-trigger="1">
+            {{#teachers}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/teachers}}
+        </select>
+    </div>
+    <div class="ss-filterbar-field">
+        <label for="ss_status">{{#str}}status, mod_satisfactionsurvey{{/str}}</label>
+        <select id="ss_status" name="status" data-cascade-trigger="1">
+            {{#statuses}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/statuses}}
+        </select>
+    </div>
+    <div class="ss-filterbar-field">
+        <label for="ss_datefrom">{{#str}}datefrom, mod_satisfactionsurvey{{/str}}</label>
+        <input type="date" id="ss_datefrom" name="datefrom" value="{{datefrom}}" data-cascade-trigger="1">
+    </div>
+    <div class="ss-filterbar-field">
+        <label for="ss_dateto">{{#str}}dateto, mod_satisfactionsurvey{{/str}}</label>
+        <input type="date" id="ss_dateto" name="dateto" value="{{dateto}}" data-cascade-trigger="1">
+    </div>
+
+    {{! "Aplicar filtros" removed - every field above already auto-submits
+        on change via data-cascade-trigger, so a manual apply step is no
+        longer needed. "Limpar" stays as the one remaining action, now
+        wired for AJAX (see initResetFiltersAjax in dashboard.js) instead
+        of the plain link navigation it used to be - the href is kept as
+        a no-JS fallback only. }}
+    <div class="ss-filterbar-actions">
+        <a href="{{reseturl}}" class="ss-btn ss-btn-outline" data-action="reset-filters">
+            <i class="fa fa-eraser me-1" aria-hidden="true"></i>{{#str}}reset{{/str}}
+        </a>
+    </div>
+</form>

@@ -1,0 +1,36 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/progress_bar
+
+    Pending progress: "3 of 8 completed - 37%", redesigned with a
+    pill-shaped percentage badge and a thicker, smoother bar instead of
+    the previous striped Bootstrap progress bar.
+
+    Example context (json):
+    { "done": 3, "total": 8, "percent": 37, "label": "3 of 8 completed" }
+}}
+<div class="ss-progress">
+    <div class="ss-progress-head">
+        <span class="ss-progress-label">{{label}}</span>
+        <span class="ss-progress-pct">{{percent}}%</span>
+    </div>
+    <div class="ss-progress-track" role="progressbar" aria-label="{{label}}"
+         aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100">
+        <div class="ss-progress-fill" style="width: {{percent}}%;"></div>
+    </div>
+</div>

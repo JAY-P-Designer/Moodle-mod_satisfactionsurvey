@@ -1,0 +1,46 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+}}
+{{!
+    @template mod_satisfactionsurvey/question/teacher
+
+    Dynamic teacher preview. A sole teacher is automatic; multiple teachers
+    retain the teacher/modality controls.
+}}
+<fieldset class="mod-satisfactionsurvey-question q-teacher mb-3" data-questionid="{{id}}">
+    {{> mod_satisfactionsurvey/question/header }}
+    {{#singleteacher}}
+    <div class="ss-teacher-auto">
+        <span class="ss-teacher-auto-icon" aria-hidden="true">
+            <i class="fa fa-user"></i>
+        </span>
+        <div class="ss-teacher-auto-copy">
+            <strong class="ss-teacher-auto-name">{{name}}</strong>
+            <div class="ss-teacher-auto-note">{{note}}</div>
+        </div>
+    </div>
+    {{/singleteacher}}
+    {{#teacherrows}}
+    <div class="d-flex flex-wrap gap-2 mb-2">
+        <label class="visually-hidden" for="{{teacherfield}}">
+            {{teacherlabel}}
+        </label>
+        <select class="form-select" name="{{teacherfield}}" id="{{teacherfield}}">
+            <option value="">{{#str}}teacherchoose, mod_satisfactionsurvey{{/str}}</option>
+            {{#teacheroptions}}<option value="{{value}}">{{label}}</option>{{/teacheroptions}}
+        </select>
+        <label class="visually-hidden" for="{{modefield}}">
+            {{modelabel}}
+        </label>
+        <select class="form-select" name="{{modefield}}" id="{{modefield}}">
+            <option value="">{{#str}}teachermodalitychoose, mod_satisfactionsurvey{{/str}}</option>
+            {{#modalityoptions}}<option value="{{value}}">{{label}}</option>{{/modalityoptions}}
+        </select>
+    </div>
+    {{/teacherrows}}
+</fieldset>

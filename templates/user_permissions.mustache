@@ -1,0 +1,27 @@
+{{! Individual native Moodle capability restrictions. }}
+<div class="ss-student-simulation ss-user-permissions">
+    <a href="{{backurl}}" class="btn btn-outline-secondary mb-3">{{#str}}managepermissions, mod_satisfactionsurvey{{/str}}</a>
+    <p>{{#str}}permissions_individual_intro, mod_satisfactionsurvey{{/str}}</p>
+    {{#usersearch}}{{> mod_satisfactionsurvey/user_search}}{{/usersearch}}
+    {{#selected}}
+    <h2>{{studentname}}</h2>
+    {{#canrestrict}}
+    <form method="post" action="{{actionurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="userid" value="{{userid}}">
+        <input type="hidden" name="q" value="{{query}}">
+        <input type="hidden" name="saveindividual" value="1">
+        <div class="table-responsive"><table class="table">
+            <thead><tr><th scope="col">{{#str}}permissions_capability, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}permissions_effective, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}permissions_remove_individual, mod_satisfactionsurvey{{/str}}</th></tr></thead>
+            <tbody>{{#rows}}<tr>
+                <th scope="row">{{label}}</th>
+                <td><span class="ss-user-effective-label">{{#str}}permissions_effective, mod_satisfactionsurvey{{/str}}: </span>{{#effective}}{{#str}}yes, core{{/str}}{{/effective}}{{^effective}}{{#str}}no, core{{/str}}{{/effective}}</td>
+                <td><label class="ss-user-permission-toggle"><input type="checkbox" name="denied[]" value="{{name}}" aria-label="{{#str}}permissions_remove_individual, mod_satisfactionsurvey{{/str}}: {{label}}" {{#denied}}checked{{/denied}}> {{#str}}permissions_remove_short, mod_satisfactionsurvey{{/str}}</label></td>
+            </tr>{{/rows}}</tbody>
+        </table></div>
+        <button type="submit" class="btn btn-primary">{{#str}}savechanges, core{{/str}}</button>
+    </form>
+    {{/canrestrict}}
+    {{^canrestrict}}<p>{{#str}}permissions_individual_admin, mod_satisfactionsurvey{{/str}}</p>{{/canrestrict}}
+    {{/selected}}
+</div>

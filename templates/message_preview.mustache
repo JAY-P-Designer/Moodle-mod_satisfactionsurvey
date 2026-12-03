@@ -1,0 +1,46 @@
+{{! Live message preview. All administrator text is assigned as textContent by AMD. }}
+<section class="ss-msg-preview" data-message-preview>
+    <h3>{{#str}}preview_title, mod_satisfactionsurvey{{/str}}</h3>
+    <p class="text-muted">{{#str}}preview_hint, mod_satisfactionsurvey{{/str}}</p>
+    <div class="ss-msg-preview-variables">
+        {{#variables}}
+        <label for="{{id}}">{{label}}
+            <input id="{{id}}" type="text" class="form-control" maxlength="250"
+                value="{{value}}" data-preview-variable="{{key}}">
+        </label>
+        {{/variables}}
+    </div>
+    <div class="ss-msg-preview-grid" aria-live="polite" aria-atomic="false">
+        <article class="ss-msg-preview-card">
+            <h4>{{#str}}preview_web, mod_satisfactionsurvey{{/str}}</h4>
+            {{#rows}}
+            <div class="ss-msg-preview-line{{#isbody}} ss-msg-preview-body{{/isbody}}">
+                <small>{{label}}</small>
+                <div data-preview-field="{{key}}" data-preview-default="{{default}}"></div>
+            </div>
+            {{/rows}}
+        </article>
+        <article class="ss-msg-preview-card ss-msg-preview-app">
+            <h4>{{#str}}preview_app, mod_satisfactionsurvey{{/str}}</h4>
+            {{#rows}}
+            <div class="ss-msg-preview-line{{#isbody}} ss-msg-preview-body{{/isbody}}">
+                <small>{{label}}</small>
+                <div data-preview-field="{{key}}" data-preview-default="{{default}}"></div>
+            </div>
+            {{/rows}}
+        </article>
+        {{#haspush}}
+        <article class="ss-msg-preview-card ss-msg-preview-push">
+            <h4>{{#str}}preview_push, mod_satisfactionsurvey{{/str}}</h4>
+            {{#rows}}
+            <div class="ss-msg-preview-line{{#isbody}} ss-msg-preview-body{{/isbody}}">
+                <small>{{label}}</small>
+                <div data-preview-field="{{key}}" data-preview-default="{{default}}"
+                    {{#isbody}}data-preview-limit="240"{{/isbody}}></div>
+            </div>
+            {{/rows}}
+            <p class="text-muted"><small>{{#str}}preview_push_hint, mod_satisfactionsurvey{{/str}}</small></p>
+        </article>
+        {{/haspush}}
+    </div>
+</section>

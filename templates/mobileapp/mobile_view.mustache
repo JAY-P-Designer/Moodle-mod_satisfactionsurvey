@@ -1,0 +1,214 @@
+{{!
+    Native Moodle App response form.
+    Alternate Mustache delimiters preserve Angular interpolation expressions.
+}}
+{{=<% %>=}}
+<div class="satisfactionsurvey-mobile">
+    <%^shownotavailable%>
+        <%#hasdates%>
+            <div class="ion-padding">
+                <%#opendate%><p><strong><% openlabel %></strong> <% opendate %></p><%/opendate%>
+                <%#closedate%><p><strong><% closelabel %></strong> <% closedate %></p><%/closedate%>
+            </div>
+        <%/hasdates%>
+    <%/shownotavailable%>
+    <%#intro%>
+        <core-course-module-description [description]="CONTENT_OTHERDATA.intro"
+            component="mod_satisfactionsurvey" [componentId]="CONTENT_OTHERDATA.cmid">
+        </core-course-module-description>
+    <%/intro%>
+
+    <%#showform%>
+        <div class="ss-mobile-heading">
+            <ion-icon name="clipboard-outline" aria-hidden="true"></ion-icon>
+            <div>
+                <h2><% name %></h2>
+                <%#anonymous%><p>{{ 'plugin.mod_satisfactionsurvey.anonymous' | translate }}</p><%/anonymous%>
+            </div>
+        </div>
+
+        <%#questions%>
+            <%#sectionname%><h3 class="ss-mobile-section"><% sectionname %></h3><%/sectionname%>
+            <ion-card class="ss-mobile-question">
+                <ion-card-header>
+                    <ion-card-subtitle>
+                        <%#required%>{{ 'plugin.mod_satisfactionsurvey.mobile_required' | translate }}<%/required%>
+                        <%^required%>{{ 'plugin.mod_satisfactionsurvey.mobile_optional' | translate }}<%/required%>
+                    </ion-card-subtitle>
+                    <ion-card-title><span class="ss-mobile-number"><% number %>.</span> <% name %></ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    <%#descriptionkey%>
+                        <core-format-text [text]="CONTENT_OTHERDATA.<% descriptionkey %>"
+                            component="mod_satisfactionsurvey"
+                            [componentId]="CONTENT_OTHERDATA.cmid"></core-format-text>
+                    <%/descriptionkey%>
+                    <%#helptext%><p class="ss-mobile-help"><% helptext %></p><%/helptext%>
+
+                    <%#isradio%>
+                        <%#minlabel%><p class="ss-mobile-scale-label"><% minlabel %></p><%/minlabel%>
+                        <ion-radio-group [(ngModel)]="CONTENT_OTHERDATA.<% modelkey %>"
+                            (ngModelChange)="syncSurveyAnswers()">
+                            <%#options%>
+                                <ion-item lines="full">
+                                    <ion-radio slot="start" value="<% value %>"></ion-radio>
+                                    <ion-label class="ion-text-wrap"><% label %></ion-label>
+                                </ion-item>
+                            <%/options%>
+                        </ion-radio-group>
+                        <%#maxlabel%><p class="ss-mobile-scale-label ss-mobile-scale-label-end"><% maxlabel %></p><%/maxlabel%>
+                    <%/isradio%>
+
+                    <%#isdropdown%>
+                        <ion-item lines="full">
+                            <ion-select label="{{ 'plugin.mod_satisfactionsurvey.mobile_selectanswer' | translate }}"
+                                labelPlacement="stacked" interface="action-sheet"
+                                [(ngModel)]="CONTENT_OTHERDATA.<% modelkey %>"
+                                (ngModelChange)="syncSurveyAnswers()">
+                                <%#options%><ion-select-option value="<% value %>"><% label %></ion-select-option><%/options%>
+                            </ion-select>
+                        </ion-item>
+                    <%/isdropdown%>
+
+                    <%#ismultichoice%>
+                        <ion-item lines="full">
+                            <ion-select label="{{ 'plugin.mod_satisfactionsurvey.mobile_selectanswer' | translate }}"
+                                labelPlacement="stacked" interface="alert" [multiple]="true"
+                                [(ngModel)]="CONTENT_OTHERDATA.<% modelkey %>"
+                                (ngModelChange)="syncSurveyAnswers()">
+                                <%#options%><ion-select-option value="<% value %>"><% label %></ion-select-option><%/options%>
+                            </ion-select>
+                        </ion-item>
+                    <%/ismultichoice%>
+
+                    <%#isshorttext%>
+                        <ion-item lines="full">
+                            <ion-input type="text" maxlength="<% maxlength %>" placeholder="<% placeholder %>"
+                                [(ngModel)]="CONTENT_OTHERDATA.<% modelkey %>"
+                                (ngModelChange)="syncSurveyAnswers()">
+                            </ion-input>
+                        </ion-item>
+                    <%/isshorttext%>
+
+                    <%#islongtext%>
+                        <ion-item lines="full">
+                            <ion-textarea autoGrow="true" rows="5" maxlength="<% maxlength %>"
+                                placeholder="<% placeholder %>"
+                                [(ngModel)]="CONTENT_OTHERDATA.<% modelkey %>"
+                                (ngModelChange)="syncSurveyAnswers()">
+                            </ion-textarea>
+                        </ion-item>
+                    <%/islongtext%>
+
+                    <%#isnumeric%>
+                        <ion-item lines="full">
+                            <ion-input type="number" min="<% min %>" max="<% max %>" step="<% step %>"
+                                placeholder="<% placeholder %>"
+                                [(ngModel)]="CONTENT_OTHERDATA.<% modelkey %>"
+                                (ngModelChange)="syncSurveyAnswers()">
+                            </ion-input>
+                        </ion-item>
+                    <%/isnumeric%>
+
+                    <%#isteacher%>
+                        <%#teacherempty%>
+                            <ion-item color="warning" lines="none">
+                                <ion-icon name="warning-outline" slot="start" aria-hidden="true"></ion-icon>
+                                <ion-label class="ion-text-wrap">{{ 'plugin.mod_satisfactionsurvey.teachernone' | translate }}</ion-label>
+                            </ion-item>
+                            <%#supportcontacts%>
+                                <ion-button expand="block" fill="outline" href="<% url %>">
+                                    <% label %>: <% value %>
+                                </ion-button>
+                            <%/supportcontacts%>
+                        <%/teacherempty%>
+                        <%#teachersingle%>
+                            <ion-item color="light" lines="none">
+                                <ion-icon name="person-circle-outline" slot="start" aria-hidden="true"></ion-icon>
+                                <ion-label class="ion-text-wrap">
+                                    <strong><% teachername %></strong>
+                                    <p>{{ 'plugin.mod_satisfactionsurvey.teacherautoselected' | translate }}</p>
+                                </ion-label>
+                            </ion-item>
+                        <%/teachersingle%>
+                        <%#teachermultiple%>
+                            <%#teacherrows%>
+                                <div class="ss-mobile-teacher-row">
+                                    <p class="ss-mobile-row-title"><% number %></p>
+                                    <ion-item lines="full">
+                                        <ion-select label="{{ 'plugin.mod_satisfactionsurvey.teacherchoose' | translate }}"
+                                            labelPlacement="stacked" interface="action-sheet"
+                                            [(ngModel)]="CONTENT_OTHERDATA.<% teacherkey %>"
+                                            (ngModelChange)="syncSurveyAnswers()">
+                                            <%#teacheroptions%>
+                                                <ion-select-option [value]="<% value %>"><% label %></ion-select-option>
+                                            <%/teacheroptions%>
+                                        </ion-select>
+                                    </ion-item>
+                                    <ion-item lines="full">
+                                        <ion-select label="{{ 'plugin.mod_satisfactionsurvey.teachermodalitychoose' | translate }}"
+                                            labelPlacement="stacked" interface="action-sheet"
+                                            [(ngModel)]="CONTENT_OTHERDATA.<% modekey %>"
+                                            (ngModelChange)="syncSurveyAnswers()">
+                                            <ion-select-option value="theory">{{ 'plugin.mod_satisfactionsurvey.teachermode_theory' | translate }}</ion-select-option>
+                                            <ion-select-option value="practice">{{ 'plugin.mod_satisfactionsurvey.teachermode_practice' | translate }}</ion-select-option>
+                                            <ion-select-option value="both">{{ 'plugin.mod_satisfactionsurvey.teachermode_both' | translate }}</ion-select-option>
+                                        </ion-select>
+                                    </ion-item>
+                                </div>
+                            <%/teacherrows%>
+                        <%/teachermultiple%>
+                    <%/isteacher%>
+                </ion-card-content>
+            </ion-card>
+        <%/questions%>
+
+        <div class="ss-mobile-submit">
+            <ion-button expand="block" size="large" color="primary"
+                core-site-plugins-call-ws-new-content name="mod_satisfactionsurvey_submit_response"
+                [params]="CONTENT_OTHERDATA.submitparams"
+                [preSets]="{getFromCache: 0, saveToCache: 0}"
+                component="mod_satisfactionsurvey" method="mobile_pending_view"
+                samePage="true" ptrEnabled="true">
+                <ion-icon name="send-outline" slot="start" aria-hidden="true"></ion-icon>
+                {{ 'plugin.mod_satisfactionsurvey.submitresponse' | translate }}
+            </ion-button>
+        </div>
+    <%/showform%>
+
+    <%#showcompleted%>
+        <ion-card class="ss-mobile-state ss-mobile-state-success">
+            <ion-card-content>
+                <ion-icon name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+                <h2>{{ 'plugin.mod_satisfactionsurvey.mobile_completed' | translate }}</h2>
+            </ion-card-content>
+        </ion-card>
+    <%/showcompleted%>
+    <%#shownotavailable%>
+        <ion-card class="ss-mobile-state">
+            <ion-card-content>
+                <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+                <h2>{{ 'plugin.mod_satisfactionsurvey.mobile_notavailable' | translate }}</h2>
+                <%#opendate%><p><strong><% openlabel %></strong> <% opendate %></p><%/opendate%>
+                <%#closedate%><p><strong><% closelabel %></strong> <% closedate %></p><%/closedate%>
+                <%^hasdates%><p><% nodateslabel %></p><%/hasdates%>
+            </ion-card-content>
+        </ion-card>
+    <%/shownotavailable%>
+    <%#shownoquestions%>
+        <ion-card class="ss-mobile-state">
+            <ion-card-content>
+                <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+                <h2>{{ 'plugin.mod_satisfactionsurvey.mobile_noquestions' | translate }}</h2>
+            </ion-card-content>
+        </ion-card>
+    <%/shownoquestions%>
+    <%#shownoaccess%>
+        <ion-card class="ss-mobile-state">
+            <ion-card-content>
+                <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+                <h2>{{ 'plugin.mod_satisfactionsurvey.mobile_noaccess' | translate }}</h2>
+            </ion-card-content>
+        </ion-card>
+    <%/shownoaccess%>
+</div>

@@ -1,0 +1,27 @@
+{{!
+    @template mod_satisfactionsurvey/user_dashboard
+    Site-owned survey activities: icon and linked name only.
+}}
+<div id="{{domid}}" class="ss-user-dashboard-surveys mb-4">
+    <ul class="ss-user-dashboard-list list-unstyled mb-0">
+    {{#surveys}}
+        <li class="ss-user-dashboard-survey">
+            <a href="{{respondurl}}" class="ss-user-dashboard-activity">
+                <span class="ss-user-dashboard-icon" aria-hidden="true">{{#pix}}icon, mod_satisfactionsurvey{{/pix}}</span>
+                <span class="ss-user-dashboard-name">{{name}}</span>
+            </a>
+        </li>
+    {{/surveys}}
+    </ul>
+</div>
+<style>
+.ss-user-dashboard-surveys .ss-user-dashboard-list {margin:0;padding:0;list-style:none;}
+.ss-user-dashboard-surveys .ss-user-dashboard-survey {margin:0;}
+.ss-user-dashboard-surveys .ss-user-dashboard-survey + .ss-user-dashboard-survey {margin-top:.5rem;}
+.ss-user-dashboard-surveys .ss-user-dashboard-activity {display:flex;align-items:center;gap:.75rem;min-height:56px;padding:.75rem 1rem;border:1px solid #dce3eb;border-radius:.5rem;line-height:1.5;}
+.ss-user-dashboard-surveys .ss-user-dashboard-activity:hover {background-color:rgba(0,0,0,.025);}
+.ss-user-dashboard-surveys .ss-user-dashboard-activity:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+.ss-user-dashboard-surveys .ss-user-dashboard-icon {display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;}
+.ss-user-dashboard-surveys .ss-user-dashboard-icon .icon {width:32px;height:32px;margin:0;}
+.ss-user-dashboard-surveys .ss-user-dashboard-name {min-width:0;overflow-wrap:anywhere;font-weight:600;}
+</style>

@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/pending_page
+
+    Pending surveys page: intro, progress bar and pending table.
+    Redesigned to match blocked_course_page's warmer, more institutional
+    look (accent top bar, gradient icon badge, softer card shell) instead
+    of the previous plain Bootstrap card-header treatment.
+
+    Example context (json):
+    {
+        "hasrows": true,
+        "rows": [{ "coursename": "CS", "surveyname": "S1", "respondurl": "#",
+                   "statuslabel": "Open", "statusclass": "success",
+                   "urgencyclass": "warning" }],
+        "progress": { "done": 3, "total": 8, "percent": 37, "label": "3 of 8 completed" }
+    }
+}}
+<div class="ss-pending-wrap">
+    <div class="ss-pending-card">
+        <div class="ss-pending-topbar"></div>
+        <div class="ss-pending-header">
+            <div class="ss-pending-icon">
+                <i class="fa fa-clipboard-question" aria-hidden="true"></i>
+            </div>
+            <div>
+                <h5 class="ss-pending-title">{{#str}}pendingtitle, mod_satisfactionsurvey{{/str}}</h5>
+                <p class="ss-pending-intro">{{#str}}pendingintro, mod_satisfactionsurvey{{/str}}</p>
+            </div>
+            <a class="ss-pending-return" href="{{returnurl}}">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>{{#str}}back{{/str}}
+            </a>
+        </div>
+
+        <div class="ss-pending-body">
+            {{#progress}}{{> mod_satisfactionsurvey/progress_bar }}{{/progress}}
+
+            {{#hasrows}}
+            <div class="table-responsive ss-pending-tablewrap">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ss-pending-col-course"><i class="fa fa-graduation-cap me-1" aria-hidden="true"></i>{{#str}}course{{/str}}</th>
+                            <th class="ss-pending-col-name">{{#str}}name{{/str}}</th>
+                            <th class="ss-pending-col-actions text-end">{{#str}}actions{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}{{> mod_satisfactionsurvey/pending_row }}{{/rows}}
+                    </tbody>
+                </table>
+            </div>
+            {{/hasrows}}
+
+            {{^hasrows}}
+            <div class="ss-pending-empty">
+                <div class="ss-pending-empty-icon">
+                    <i class="fa fa-circle-check" aria-hidden="true"></i>
+                </div>
+                <p class="ss-pending-empty-text">{{#str}}nopending, mod_satisfactionsurvey{{/str}}</p>
+            </div>
+            {{/hasrows}}
+        </div>
+    </div>
+</div>

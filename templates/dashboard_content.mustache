@@ -1,0 +1,53 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/dashboard_content
+
+    Thin wrapper that includes the three tab panels (Painel, Inqueritos,
+    Auditoria) as separate partial files, split out so each tab can be
+    edited in isolation instead of all three living in one long file: the
+    Painel partial, the Inqueritos partial, and the Auditoria partial.
+
+    This file is also rendered on its own for AJAX partial reloads (see
+    dashboard.php's ajax branch and the renderer's dashboard content
+    method), without re-emitting the sidebar and top bar every time a
+    filter is applied. The partials referenced below are resolved
+    server-side before the response is sent, so the AJAX swap-in on the
+    client still receives one single HTML blob exactly as before -
+    splitting the source files does not change the rendered output or how
+    the JS consumes it.
+
+    All three partials share the exact same template context as
+    dashboard_page (see the dashboard_page renderable class for the full
+    example context).
+
+    IMPORTANT: do not write literal double-curly-brace sequences inside
+    any comment block in this file or its partials, even as documentation
+    text - Moodle's Mustache engine closes a comment at the FIRST closing
+    sequence it finds, including one embedded inside descriptive text,
+    which truncates the comment early and leaks the remainder of the
+    docblock as literal, unparsed output on the page.
+}}
+{{#showpainel}}
+{{> mod_satisfactionsurvey/dashboard_tab_painel }}
+{{/showpainel}}
+{{#showinqueritos}}
+{{> mod_satisfactionsurvey/dashboard_tab_inqueritos }}
+{{/showinqueritos}}
+{{#showauditoria}}
+{{> mod_satisfactionsurvey/dashboard_tab_auditoria }}
+{{/showauditoria}}

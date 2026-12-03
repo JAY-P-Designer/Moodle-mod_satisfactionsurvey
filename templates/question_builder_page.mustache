@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/question_builder_page
+
+    Question palette and sortable list. Each matrix occupies one list item.
+
+    Example context (json):
+    {
+        "surveyname": "End of term", "surveyid": 3, "cmid": 12,
+        "backurl": "#", "exportjsonurl": "#", "exportcsvurl": "#",
+        "palette": [{ "qtype": "scale5", "name": "Scale 1-5", "icon": "fa-ranking-star" }],
+        "hasquestions": true,
+        "questions": [{ "id": 7, "index": 1, "name": "Overall satisfaction",
+                        "typename": "Scale 1-5", "typeicon": "fa-ranking-star",
+                        "required": true, "hasoptions": false, "optioncount": 0 }]
+    }
+}}
+<div class="mod-satisfactionsurvey-builder qb-page" data-region="question-builder"
+     data-surveyid="{{surveyid}}" data-cmid="{{cmid}}">
+
+    <div class="qb-page-header">
+        <div class="qb-page-icon">
+            <i class="fa fa-pen-to-square" aria-hidden="true"></i>
+        </div>
+        <div class="qb-page-title-wrap">
+            <h2 class="qb-page-title">{{surveyname}}</h2>
+            <p class="qb-page-subtitle">{{#str}}questiontypes, mod_satisfactionsurvey{{/str}}</p>
+        </div>
+        <div class="qb-page-actions">
+            <a class="ss-btn ss-btn-outline" href="{{backurl}}">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>{{#str}}back{{/str}}
+            </a>
+            <a class="ss-btn ss-btn-outline" href="{{exportjsonurl}}">
+                <i class="fa fa-file-code" aria-hidden="true"></i>{{#str}}exportquestionsjson, mod_satisfactionsurvey{{/str}}
+            </a>
+            <a class="ss-btn ss-btn-outline" href="{{exportcsvurl}}">
+                <i class="fa fa-file-csv" aria-hidden="true"></i>{{#str}}exportquestionscsv, mod_satisfactionsurvey{{/str}}
+            </a>
+            <button type="button" class="ss-btn ss-btn-accent" data-action="import-questions">
+                <i class="fa fa-file-import" aria-hidden="true"></i>{{#str}}importquestions, mod_satisfactionsurvey{{/str}}
+            </button>
+        </div>
+    </div>
+
+    <div class="qb-layout">
+        <div class="qb-palette-column">
+            {{> mod_satisfactionsurvey/question_palette }}
+        </div>
+        <div class="qb-questions-column" tabindex="0" role="region"
+             aria-label="{{#str}}questions, mod_satisfactionsurvey{{/str}}">
+            <div class="qb-list-card">
+                <div class="qb-list-card-header">
+                    <span class="qb-list-card-title">
+                        <i class="fa fa-list-check" aria-hidden="true"></i>
+                        {{#str}}questions, mod_satisfactionsurvey{{/str}}
+                        {{#hasquestions}}<span class="ss-pill ss-pill-primary">{{questioncount}}</span>{{/hasquestions}}
+                    </span>
+                    <span class="qb-list-card-hint">
+                        <i class="fa fa-arrows-up-down" aria-hidden="true"></i>
+                        {{#str}}dragtoreorder, mod_satisfactionsurvey{{/str}}
+                    </span>
+                </div>
+                {{#hasquestions}}
+                <div class="qb-bulk-toolbar" data-region="bulk-toolbar">
+                    <label class="qb-select-all">
+                        <input type="checkbox" data-action="select-all-questions">
+                        <span>{{#str}}selectallquestions, mod_satisfactionsurvey{{/str}}</span>
+                    </label>
+                    <span class="qb-selected-count" data-region="selected-count" aria-live="polite">
+                        {{#str}}questionsselected, mod_satisfactionsurvey, 0{{/str}}
+                    </span>
+                    <button type="button" class="ss-btn ss-btn-danger qb-delete-selected"
+                            data-action="delete-selected-questions" disabled>
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        {{#str}}deleteselectedquestions, mod_satisfactionsurvey{{/str}}
+                    </button>
+                </div>
+                {{/hasquestions}}
+                <ul class="qb-question-list" data-region="question-list" role="list">
+                    {{#questions}}{{> mod_satisfactionsurvey/question_item }}{{/questions}}
+                </ul>
+                {{^hasquestions}}
+                <div class="qb-empty" data-region="empty-notice">
+                    <i class="fa fa-clipboard-question" aria-hidden="true"></i>
+                    {{#str}}noquestionsyet, mod_satisfactionsurvey{{/str}}
+                </div>
+                {{/hasquestions}}
+            </div>
+        </div>
+    </div>
+</div>

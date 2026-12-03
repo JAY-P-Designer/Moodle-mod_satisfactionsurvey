@@ -1,0 +1,387 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/dashboard_tab_painel
+
+    Painel tab: KPI cards, course breakdown table, analytics charts and
+    comparison charts. Included by dashboard_content via a partial
+    reference, kept in its own file so this tab's markup can be edited or
+    reviewed in isolation from the Inqueritos and Auditoria tabs, which
+    used to all live in one very long file together.
+
+    Shares the exact same template context as dashboard_page (see the
+    dashboard_page renderable class for the full example context).
+}}
+            {{! ==================== TAB: PAINEL ==================== }}
+            <section class="ss-tab-panel active" data-panel="painel">
+
+                {{! The analytical overview exposes the same cascading
+                    filters as the management list. The active tab is kept in
+                    the form, so every KPI and chart updates in place. }}
+                <div class="ss-overview-filters" data-region="overview-filters">
+                    <div class="ss-overview-filters-heading">
+                        <span class="ss-overview-filters-icon">
+                            <i class="fa fa-sliders" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <div class="ss-overview-filters-title">{{#str}}overview_filters_title, mod_satisfactionsurvey{{/str}}</div>
+                            <div class="ss-overview-filters-subtitle">{{#str}}overview_filters_subtitle, mod_satisfactionsurvey{{/str}}</div>
+                        </div>
+                        {{#canexportoverview}}
+                        <div class="ss-overview-export-actions">
+                            <a class="ss-btn ss-btn-outline" href="{{overviewexcelurl}}">
+                                <i class="fa fa-file-excel text-success" aria-hidden="true"></i>
+                                {{#str}}export_filtered_excel, mod_satisfactionsurvey{{/str}}
+                            </a>
+                            <button type="button" class="ss-btn ss-btn-outline" data-action="print-dashboard">
+                                <i class="fa fa-file-pdf text-danger" aria-hidden="true"></i>
+                                {{#str}}print_dashboard_pdf, mod_satisfactionsurvey{{/str}}
+                            </button>
+                        </div>
+                        {{/canexportoverview}}
+                    </div>
+                    {{{filterhtml}}}
+                </div>
+
+                <div class="ss-analytics-panel" data-analytics-panel="summary" role="tabpanel">
+
+                {{#hasselectedsurvey}}
+                <section class="ss-selected-survey" aria-labelledby="ss-selected-survey-title">
+                    <div class="ss-selected-survey-main">
+                        <span class="ss-selected-survey-icon"><i class="fa fa-clipboard-check" aria-hidden="true"></i></span>
+                        <div>
+                            <span class="ss-selected-survey-eyebrow">{{#str}}selectedsurvey_title, mod_satisfactionsurvey{{/str}}</span>
+                            <h3 id="ss-selected-survey-title">{{selectedsurvey.name}}</h3>
+                            <p><i class="fa fa-graduation-cap" aria-hidden="true"></i>{{selectedsurvey.coursename}}</p>
+                        </div>
+                    </div>
+                    <div class="ss-selected-survey-stats">
+                        <span><strong>{{selectedsurvey.participation}}</strong>{{#str}}ind_participation, mod_satisfactionsurvey{{/str}}</span>
+                        <span><strong>{{selectedsurvey.responses}} / {{selectedsurvey.invited}}</strong>{{#str}}ind_responses, mod_satisfactionsurvey{{/str}}</span>
+                        <span><strong>{{selectedsurvey.questions}}</strong>{{#str}}questions, mod_satisfactionsurvey{{/str}}</span>
+                    </div>
+                    <div class="ss-selected-survey-actions">
+                        <a class="ss-btn ss-btn-primary" href="{{selectedsurvey.summaryurl}}">
+                            <i class="fa fa-chart-pie" aria-hidden="true"></i>{{#str}}selectedsurvey_openreport, mod_satisfactionsurvey{{/str}}
+                        </a>
+                        <a class="ss-btn ss-btn-outline" href="{{selectedsurvey.questionsurl}}">
+                            <i class="fa fa-list-check" aria-hidden="true"></i>{{#str}}report_tab_questions, mod_satisfactionsurvey{{/str}}
+                        </a>
+                        <a class="ss-btn ss-btn-outline" href="{{selectedsurvey.responsesurl}}">
+                            <i class="fa fa-comments" aria-hidden="true"></i>{{#str}}report_tab_responses, mod_satisfactionsurvey{{/str}}
+                        </a>
+                    </div>
+                </section>
+                {{/hasselectedsurvey}}
+
+                {{! One-line executive summary, computed from the exact
+                    same numbers as the KPI grid right below it - the
+                    kind of at-a-glance narrative a real reporting
+                    dashboard leads with. See dashboard.php. }}
+                <p class="ss-executive-summary">
+                    <i class="fa fa-circle-info" aria-hidden="true"></i>
+                    {{executivesummary}}
+                </p>
+
+                <div class="ss-kpi-grid" data-region="kpi-grid">
+                    {{#kpis}}{{> mod_satisfactionsurvey/stat_card }}{{/kpis}}
+                </div>
+
+                {{! Featured trend chart, promoted out of the lower
+                    "Análise avançada" grid - a trend-over-time view is
+                    exactly the kind of thing an advanced, professional
+                    dashboard leads with, not buries a few scrolls down.
+                    See dashboard.php for how this is spliced out of
+                    get_analytics_charts() rather than duplicated. }}
+                <div class="ss-overview-focus-grid">
+                <div class="ss-trend-card">
+                    {{#hastrendchart}}
+                    <div class="ss-trend-header">
+                        <span class="ss-trend-icon"><i class="fa fa-chart-area" aria-hidden="true"></i></span>
+                        <div>
+                            <div class="ss-trend-title">{{trendchart.title}}</div>
+                            <div class="ss-trend-subtitle">{{#str}}trend_subtitle, mod_satisfactionsurvey{{/str}}</div>
+                        </div>
+                    </div>
+                    <div class="ss-trend-body">
+                        <canvas id="{{trendchart.canvasid}}" data-charttype="{{trendchart.charttype}}"
+                                height="90" role="img" aria-label="{{trendchart.title}}"></canvas>
+                    </div>
+                    {{/hastrendchart}}
+                    {{^hastrendchart}}
+                    <div class="ss-trend-empty">
+                        <i class="fa fa-chart-area" aria-hidden="true"></i>
+                        {{#str}}trend_nodata, mod_satisfactionsurvey{{/str}}
+                    </div>
+                    {{/hastrendchart}}
+                </div>
+
+                {{! Attention card: up to 3 surveys most needing the
+                    admin's actual attention right now (blocking, closing
+                    soon, or low participation) - replaces the previous
+                    blended "overall satisfaction index", which made
+                    little sense on a dashboard whose whole premise is
+                    per-discipline evaluation, not one site-wide average.
+                    See dashboard.php's survey loop for how each item's
+                    score/reason is computed. }}
+                <div class="ss-attention-card">
+                    <div class="ss-attention-header">
+                        <span class="ss-attention-icon"><i class="fa fa-bell" aria-hidden="true"></i></span>
+                        <div>
+                            <div class="ss-attention-title">{{#str}}attention_title, mod_satisfactionsurvey{{/str}}</div>
+                            <div class="ss-attention-subtitle">{{#str}}attention_subtitle, mod_satisfactionsurvey{{/str}}</div>
+                        </div>
+                    </div>
+
+                    {{#hasattentionitems}}
+                    <ul class="ss-attention-list">
+                        {{#attentionitems}}
+                        <li class="ss-attention-item{{#urgent}} ss-attention-item-urgent{{/urgent}}">
+                            <span class="ss-attention-typeicon">
+                                <i class="fa {{reasonicon}}" aria-hidden="true"></i>
+                            </span>
+                            <div class="ss-attention-body">
+                                <a class="ss-attention-name" href="{{viewurl}}">{{name}}</a>
+                                <div class="ss-attention-meta">
+                                    <span class="ss-attention-course"><i class="fa fa-graduation-cap" aria-hidden="true"></i>{{coursename}}</span>
+                                </div>
+                                <span class="ss-attention-reason">{{reason}}</span>
+                            </div>
+                            <div class="ss-attention-side">
+                                <span class="ss-attention-pct">{{participation}}%</span>
+                                <a class="ss-attention-arrow" href="{{viewurl}}" aria-label="{{#str}}view{{/str}}">
+                                    <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </li>
+                        {{/attentionitems}}
+                    </ul>
+                    {{/hasattentionitems}}
+
+                    {{^hasattentionitems}}
+                    <div class="ss-attention-empty">
+                        <i class="fa fa-circle-check" aria-hidden="true"></i>
+                        {{#str}}attention_allclear, mod_satisfactionsurvey{{/str}}
+                    </div>
+                    {{/hasattentionitems}}
+                </div>
+                </div>
+
+                {{#canadminactions}}
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-3">
+                    {{#canconfigure}}
+                    <a href="{{pluginsettingsurl}}" class="ss-btn ss-btn-outline">
+                        <i class="fa fa-gear me-1" aria-hidden="true"></i>{{#str}}pluginsettings, mod_satisfactionsurvey{{/str}}
+                    </a>
+                    {{/canconfigure}}
+                    {{#canviewaudit}}
+                    <a href="{{auditlogurl}}" class="ss-btn ss-btn-outline">
+                        <i class="fa fa-clock-rotate-left me-1" aria-hidden="true"></i>{{#str}}audit_title, mod_satisfactionsurvey{{/str}}
+                    </a>
+                    {{/canviewaudit}}
+                    {{#canmanagenotifications}}
+                    <a href="{{notificationsettingsurl}}" class="ss-btn ss-btn-outline">
+                        <i class="fa fa-bell me-1" aria-hidden="true"></i>{{#str}}notificationsettings_title, mod_satisfactionsurvey{{/str}}
+                    </a>
+                    {{/canmanagenotifications}}
+                    {{#canmanagepermissions}}
+                    <a href="{{permissionsurl}}" class="ss-btn ss-btn-outline">
+                        <i class="fa fa-user-shield me-1" aria-hidden="true"></i>{{#str}}managepermissions, mod_satisfactionsurvey{{/str}}
+                    </a>
+                    {{/canmanagepermissions}}
+                </div>
+                {{/canadminactions}}
+                </div>
+
+                {{#hasanalytics}}
+                <div class="ss-analytics-panel" data-analytics-panel="analytics" role="tabpanel" hidden>
+                <div class="ss-card">
+                    <div class="ss-card-header ss-dashboard-section-header">
+                        <span class="ss-dashboard-section-icon"><i class="fa fa-chart-line" aria-hidden="true"></i></span>
+                        <div>
+                            <div>{{#str}}analytics_title, mod_satisfactionsurvey{{/str}}</div>
+                            <small>{{#str}}analytics_subtitle, mod_satisfactionsurvey{{/str}}</small>
+                        </div>
+                    </div>
+                    <div class="ss-card-body">
+                        <div class="ss-chart-grid" data-region="analytics-grid">
+                            {{#analyticscharts}}{{> mod_satisfactionsurvey/chart_card }}{{/analyticscharts}}
+                        </div>
+                    </div>
+                </div>
+                </div>
+                {{/hasanalytics}}
+
+                {{#hascomparison}}
+                <div class="ss-analytics-panel" data-analytics-panel="comparison" role="tabpanel" hidden>
+                <div class="ss-card ss-comparison-explorer" data-region="comparison-explorer">
+                    <div class="ss-card-header ss-dashboard-section-header">
+                        <span class="ss-dashboard-section-icon"><i class="fa fa-scale-balanced" aria-hidden="true"></i></span>
+                        <div>
+                            <div>{{#str}}ss_comparisons, mod_satisfactionsurvey{{/str}}</div>
+                            <small>{{#str}}comparisons_subtitle, mod_satisfactionsurvey{{/str}}</small>
+                        </div>
+                    </div>
+                    <div class="ss-card-body">
+                        <div class="ss-comparison-toolbar" aria-label="{{#str}}comparison_filters, mod_satisfactionsurvey{{/str}}">
+                            <label class="ss-comparison-control">
+                                <span>{{#str}}comparison_dimension_label, mod_satisfactionsurvey{{/str}}</span>
+                                <select class="form-select" data-filter="comparison-dimension">
+                                    {{#comparisondimensions}}
+                                    <option value="{{key}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+                                    {{/comparisondimensions}}
+                                </select>
+                            </label>
+                            <label class="ss-comparison-control">
+                                <span>{{#str}}comparison_metric_label, mod_satisfactionsurvey{{/str}}</span>
+                                <select class="form-select" data-filter="comparison-metric">
+                                    {{#comparisonmetrics}}
+                                    <option value="{{key}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+                                    {{/comparisonmetrics}}
+                                </select>
+                            </label>
+                            <label class="ss-comparison-control">
+                                <span>{{#str}}comparison_sort_label, mod_satisfactionsurvey{{/str}}</span>
+                                <select class="form-select" data-filter="comparison-sort">
+                                    <option value="desc">{{#str}}comparison_sort_desc, mod_satisfactionsurvey{{/str}}</option>
+                                    <option value="asc">{{#str}}comparison_sort_asc, mod_satisfactionsurvey{{/str}}</option>
+                                    <option value="name">{{#str}}comparison_sort_name, mod_satisfactionsurvey{{/str}}</option>
+                                </select>
+                            </label>
+                            <label class="ss-comparison-control">
+                                <span>{{#str}}comparison_limit_label, mod_satisfactionsurvey{{/str}}</span>
+                                <select class="form-select" data-filter="comparison-limit">
+                                    <option value="5">{{#str}}comparison_limit_5, mod_satisfactionsurvey{{/str}}</option>
+                                    <option value="10" selected>{{#str}}comparison_limit_10, mod_satisfactionsurvey{{/str}}</option>
+                                    <option value="20">{{#str}}comparison_limit_20, mod_satisfactionsurvey{{/str}}</option>
+                                    <option value="0">{{#str}}comparison_limit_all, mod_satisfactionsurvey{{/str}}</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="ss-comparison-summary" aria-live="polite">
+                            <div class="ss-comparison-summary-card ss-comparison-summary-best">
+                                <span>{{#str}}comparison_best, mod_satisfactionsurvey{{/str}}</span>
+                                <strong data-value="comparison-best">N/A</strong>
+                                <small data-label="comparison-best">N/A</small>
+                            </div>
+                            <div class="ss-comparison-summary-card ss-comparison-summary-low">
+                                <span>{{#str}}comparison_lowest, mod_satisfactionsurvey{{/str}}</span>
+                                <strong data-value="comparison-lowest">N/A</strong>
+                                <small data-label="comparison-lowest">N/A</small>
+                            </div>
+                            <div class="ss-comparison-summary-card ss-comparison-summary-gap">
+                                <span>{{#str}}comparison_difference, mod_satisfactionsurvey{{/str}}</span>
+                                <strong data-value="comparison-difference">N/A</strong>
+                                <small data-label="comparison-difference">{{#str}}comparison_difference_help, mod_satisfactionsurvey{{/str}}</small>
+                            </div>
+                        </div>
+
+                        <div data-region="comparison-results">
+                        <nav class="ss-comparison-view-tabs" role="tablist"
+                             aria-label="{{#str}}comparison_view_label, mod_satisfactionsurvey{{/str}}">
+                            <button type="button" class="ss-comparison-view-tab active" role="tab"
+                                    aria-selected="true" data-comparison-view="chart">
+                                <i class="fa fa-chart-bar" aria-hidden="true"></i>
+                                {{#str}}comparison_view_chart, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            <button type="button" class="ss-comparison-view-tab" role="tab"
+                                    aria-selected="false" data-comparison-view="table">
+                                <i class="fa fa-table-list" aria-hidden="true"></i>
+                                {{#str}}comparison_view_table, mod_satisfactionsurvey{{/str}}
+                            </button>
+                        </nav>
+
+                        <div class="ss-comparison-layout" data-comparison-panel="chart" role="tabpanel">
+                            <div class="ss-comparison-chart">
+                                <div class="ss-comparison-chart-heading">
+                                    <strong data-region="comparison-title"></strong>
+                                    <small data-region="comparison-caption"></small>
+                                </div>
+                                <div class="ss-comparison-canvas" data-region="comparison-canvas-wrap">
+                                    <canvas id="chart-comparison-explorer" data-charttype="horizontalBar" height="280"
+                                            role="img" aria-label="{{#str}}ss_comparisons, mod_satisfactionsurvey{{/str}}"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ss-comparison-layout" data-comparison-panel="table" role="tabpanel" hidden>
+                            <div class="ss-comparison-ranking table-responsive">
+                                <table class="ss-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">#</th>
+                                            <th>{{#str}}comparison_table_item, mod_satisfactionsurvey{{/str}}</th>
+                                            <th class="text-end" data-metric-column="satisfaction">{{#str}}comparison_metric_satisfaction_short, mod_satisfactionsurvey{{/str}}</th>
+                                            <th class="text-end" data-metric-column="participation">{{#str}}comparison_metric_participation_short, mod_satisfactionsurvey{{/str}}</th>
+                                            <th class="text-end" data-metric-column="responses">{{#str}}comparison_metric_responses, mod_satisfactionsurvey{{/str}}</th>
+                                            <th class="text-end" data-metric-column="surveys">{{#str}}comparison_metric_surveys, mod_satisfactionsurvey{{/str}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-region="comparison-ranking"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="ss-comparison-empty d-none" data-region="comparison-empty">
+                            <i class="fa fa-chart-column" aria-hidden="true"></i>
+                            {{#str}}comparison_nodata, mod_satisfactionsurvey{{/str}}
+                        </div>
+                        <script type="application/json" data-region="comparison-data">{{{comparisonjson}}}</script>
+                    </div>
+                </div>
+                </div>
+                {{/hascomparison}}
+
+                {{#hascoursebreakdown}}
+                <div class="ss-analytics-panel" data-analytics-panel="courses" role="tabpanel" hidden>
+                <div class="ss-card">
+                    <div class="ss-card-header ss-dashboard-section-header">
+                        <span class="ss-dashboard-section-icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></span>
+                        <div>
+                            <div>{{#str}}manage_coursebreakdown, mod_satisfactionsurvey{{/str}}</div>
+                            <small>{{#str}}coursebreakdown_subtitle, mod_satisfactionsurvey{{/str}}</small>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="ss-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>{{#str}}discipline, mod_satisfactionsurvey{{/str}}</th>
+                                    <th class="text-center">{{#str}}manage_surveycount, mod_satisfactionsurvey{{/str}}</th>
+                                    <th class="text-center">{{#str}}ind_participation, mod_satisfactionsurvey{{/str}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#coursebreakdown}}
+                                <tr>
+                                    <td>
+                                        <a class="ss-course-name" href="{{surveylisturl}}">{{coursename}}</a>
+                                        {{#courseshortname}}<small class="ss-course-shortname">{{courseshortname}}</small>{{/courseshortname}}
+                                    </td>
+                                    <td class="text-center"><span class="ss-badge ss-badge-accent">{{surveycount}}</span></td>
+                                    <td class="text-center">
+                                        <span class="ss-badge ss-badge-{{participationclass}}">{{avgparticipation}}%</span>
+                                    </td>
+                                </tr>
+                                {{/coursebreakdown}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+                {{/hascoursebreakdown}}
+            </section>

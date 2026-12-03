@@ -1,0 +1,95 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_satisfactionsurvey/pending_modal
+
+    Interactive automatic login popup listing pending surveys. Each survey is
+    a direct response link with its course, deadline and urgency treatment.
+    The overview also shows progress within the current survey window.
+
+    Example context (json):
+    {
+        "count": 2,
+        "pendinglabel": "Pending Surveys",
+        "done": 1,
+        "total": 3,
+        "progresspercentage": 33,
+        "popupbody": "Complete your pending surveys before the deadline.",
+        "surveys": [
+            { "name": "End of term", "coursename": "CS101",
+              "deadline": "22-07-2026 10:59", "urgencyclass": "danger",
+              "respondurl": "#" }
+        ]
+    }
+}}
+<div class="mod-satisfactionsurvey-modal">
+    <section class="ss-popup-overview" aria-label="{{pendinglabel}}">
+        <div class="ss-popup-overview-main">
+            <span class="ss-popup-overview-icon" aria-hidden="true">
+                <i class="fa fa-bell"></i>
+            </span>
+            <div class="ss-popup-overview-copy">
+                <div class="ss-popup-count">
+                    <strong>{{count}}</strong>
+                    <span>{{pendinglabel}}</span>
+                </div>
+                <p>{{popupbody}}</p>
+            </div>
+        </div>
+        <div class="ss-popup-progress-meta">
+            <span>{{#str}}popup_progress, mod_satisfactionsurvey{{/str}}</span>
+            <strong>{{done}}/{{total}} {{#str}}popup_completed, mod_satisfactionsurvey{{/str}}</strong>
+        </div>
+        <div class="ss-popup-progress" role="progressbar"
+             aria-label="{{#str}}popup_progress, mod_satisfactionsurvey{{/str}}"
+             aria-valuenow="{{done}}" aria-valuemin="0" aria-valuemax="{{total}}">
+            <span style="width: {{progresspercentage}}%"></span>
+        </div>
+    </section>
+
+    <div class="ss-popup-list-heading">
+        <span>{{#str}}popup_choose_survey, mod_satisfactionsurvey{{/str}}</span>
+        <span class="ss-popup-list-count">{{count}}</span>
+    </div>
+
+    <div class="ss-popup-survey-list">
+        {{#surveys}}
+        <a class="ss-popup-survey-card ss-popup-urgency-{{urgencyclass}}" href="{{respondurl}}">
+            <span class="ss-popup-survey-icon" aria-hidden="true">
+                    <i class="fa fa-clipboard-question" aria-hidden="true"></i>
+            </span>
+            <span class="ss-popup-survey-copy">
+                <strong>{{name}}</strong>
+                <span class="ss-popup-course">
+                        <i class="fa fa-graduation-cap me-1" aria-hidden="true"></i>{{coursename}}
+                </span>
+                {{#deadline}}
+                <span class="ss-popup-deadline">
+                    <i class="fa fa-clock" aria-hidden="true"></i>
+                    <span>{{#str}}popup_deadline, mod_satisfactionsurvey{{/str}}:</span>
+                    <strong>{{deadline}}</strong>
+                </span>
+                {{/deadline}}
+            </span>
+            <span class="ss-popup-survey-action">
+                <span>{{#str}}popup_open_survey, mod_satisfactionsurvey{{/str}}</span>
+                <i class="fa fa-arrow-right" aria-hidden="true"></i>
+            </span>
+        </a>
+        {{/surveys}}
+    </div>
+</div>

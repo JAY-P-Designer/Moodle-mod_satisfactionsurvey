@@ -1,0 +1,17 @@
+{{!
+    @template mod_satisfactionsurvey/survey_visibility
+    Native activity visibility and its next explicit action.
+}}
+{{#canmanagevisibility}}
+<button type="button" class="ss-btn ss-btn-sm ss-btn-outline" data-action="setvisibility"
+        data-url="{{visibilityurl}}" title="{{visibilityaction}}" aria-label="{{visibilityaction}}: {{name}}">
+    <i class="fa {{#isvisible}}fa-eye{{/isvisible}}{{^isvisible}}fa-eye-slash{{/isvisible}}" aria-hidden="true"></i>
+    {{visibilitylabel}}
+</button>
+{{/canmanagevisibility}}
+{{^canmanagevisibility}}
+<span class="ss-badge {{#isvisible}}ss-badge-success{{/isvisible}}{{^isvisible}}ss-badge-muted{{/isvisible}}">
+    <i class="fa {{#isvisible}}fa-eye{{/isvisible}}{{^isvisible}}fa-eye-slash{{/isvisible}}" aria-hidden="true"></i>
+    {{visibilitylabel}}
+</span>
+{{/canmanagevisibility}}

@@ -1,0 +1,10 @@
+{{!
+    @template mod_satisfactionsurvey/activity_dates
+    Public dates only. The administrative blocking date is never supplied.
+}}
+{{#hasdates}}
+<div class="activity-dates ss-survey-dates small">
+    {{#opendate}}<div><strong>{{openlabel}}</strong> {{opendate}}</div>{{/opendate}}
+    {{#closedate}}<div><strong>{{#str}}activitydate:due, mod_satisfactionsurvey{{/str}}</strong> {{closedate}}</div>{{/closedate}}
+</div>
+{{/hasdates}}

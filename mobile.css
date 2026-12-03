@@ -1,0 +1,455 @@
+.satisfactionsurvey-mobile {
+    --ss-mobile-primary: #002068;
+    --ss-mobile-accent: #0b5fa5;
+    --ss-mobile-danger: #dc2626;
+    --ss-mobile-text: #172033;
+    --ss-mobile-muted: #526173;
+    --ss-mobile-surface: #fff;
+    --ss-mobile-subtle: #f8fafc;
+    --ss-mobile-border: #d6dee8;
+    padding-bottom: 24px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-heading {
+    align-items: center;
+    background: var(--ss-mobile-surface);
+    border: 1px solid var(--ss-mobile-border);
+    border-top: 5px solid var(--ss-mobile-primary);
+    border-radius: 14px;
+    display: flex;
+    gap: 14px;
+    margin: 12px 12px 14px;
+    padding: 14px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-heading ion-icon {
+    color: var(--ss-mobile-primary);
+    flex: 0 0 auto;
+    font-size: 30px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-heading h2,
+.satisfactionsurvey-mobile .ss-mobile-heading p,
+.satisfactionsurvey-mobile .ss-mobile-state h2 {
+    margin: 0;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-heading h2 {
+    color: var(--ss-mobile-primary);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-heading p {
+    color: var(--ss-mobile-muted);
+    font-size: .82rem;
+    line-height: 1.45;
+    margin-top: 4px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-section {
+    color: var(--ss-mobile-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 24px 16px 8px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-question {
+    border: 1px solid var(--ss-mobile-border);
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(17, 24, 39, .06);
+    margin: 10px 12px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-question ion-card-header {
+    padding-bottom: 8px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-question ion-card-subtitle {
+    color: var(--ion-color-medium-shade, #52606d);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-question ion-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-number {
+    color: var(--ss-mobile-primary);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-help,
+.satisfactionsurvey-mobile .ss-mobile-scale-label {
+    color: var(--ion-color-medium-shade, #52606d);
+    font-size: .86rem;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-scale-label-end {
+    text-align: end;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-teacher-row {
+    border: 1px solid var(--ss-mobile-border);
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-row-title {
+    background: var(--ion-color-light, #f4f5f8);
+    color: var(--ion-color-medium-shade, #52606d);
+    font-size: .78rem;
+    font-weight: 700;
+    margin: 0;
+    padding: 7px 12px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-submit {
+    padding: 16px 12px 8px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-state {
+    border-radius: 14px;
+    margin: 22px 12px;
+    text-align: center;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-state ion-icon {
+    color: var(--ss-mobile-primary);
+    font-size: 48px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-state h2 {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-state-success ion-icon {
+    color: var(--ion-color-success, #198754);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert ion-card-content {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert {
+    background: var(--ss-mobile-surface);
+    border: 1px solid var(--ss-mobile-border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+    color: var(--ss-mobile-text);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert-blocking {
+    background: #fff8f7;
+    border-inline-start: 4px solid var(--ss-mobile-danger);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert-blocking ion-icon,
+.satisfactionsurvey-mobile .ss-mobile-alert-blocking strong {
+    color: var(--ss-mobile-danger);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert strong {
+    font-size: .9rem;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert p {
+    color: var(--ss-mobile-muted);
+    font-size: .8rem;
+    line-height: 1.45;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert ion-icon {
+    flex: 0 0 auto;
+    font-size: 28px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert-success ion-icon {
+    color: var(--ion-color-success-contrast, #fff);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-alert p,
+.satisfactionsurvey-mobile .ss-mobile-pending-card p {
+    margin: 4px 0 0;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-progress,
+.satisfactionsurvey-mobile .ss-mobile-pending-card,
+.satisfactionsurvey-mobile .ss-mobile-alert {
+    border-radius: 14px;
+    margin: 10px 12px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-progress-label {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-progress {
+    background: var(--ss-mobile-surface);
+    border: 1px solid var(--ss-mobile-border);
+    box-shadow: none;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-progress ion-card-content {
+    padding: 14px 16px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-progress-label strong,
+.satisfactionsurvey-mobile .ss-mobile-progress-label span {
+    color: var(--ss-mobile-text);
+    font-size: .82rem;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-progress ion-progress-bar {
+    --background: #dce7f3;
+    --progress-background: var(--ss-mobile-primary);
+    height: 7px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card {
+    background: var(--ss-mobile-surface);
+    border: 1px solid var(--ss-mobile-border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card-blocking {
+    border-inline-start: 4px solid var(--ss-mobile-danger);
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card ion-card-header {
+    padding: 14px 16px 6px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card ion-card-content {
+    padding: 6px 16px 16px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card ion-card-subtitle {
+    color: var(--ss-mobile-primary);
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card ion-card-title {
+    color: var(--ss-mobile-text);
+    font-size: .98rem;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card p {
+    align-items: center;
+    color: var(--ss-mobile-muted);
+    display: flex;
+    font-size: .82rem;
+    gap: 7px;
+    line-height: 1.35;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card p ion-icon {
+    color: var(--ss-mobile-primary);
+    flex: 0 0 auto;
+    font-size: 17px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card ion-badge {
+    font-size: .7rem;
+    margin: 10px 0 2px;
+    padding: 6px 9px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-pending-card core-site-plugins-new-content {
+    display: block;
+    margin-top: 12px;
+}
+
+.satisfactionsurvey-mobile .ss-mobile-respond {
+    --background: var(--ss-mobile-primary);
+    --background-activated: var(--ss-mobile-accent);
+    --background-focused: var(--ss-mobile-accent);
+    --border-radius: 10px;
+    --box-shadow: 0 5px 12px rgba(0, 32, 104, .18);
+    --color: #fff;
+    font-size: .85rem;
+    font-weight: 750;
+    min-height: 48px;
+    text-transform: none;
+}
+
+/* Native pending/blocking dialog. This stylesheet is loaded globally by the
+   App, therefore every selector is anchored to the custom alert class. */
+ion-alert.satisfactionsurvey-mobile-notice {
+    /* Keep these tokens identical to the Web popup tokens in styles.css. */
+    --ss-popup-primary: #002068;
+    --ss-popup-primary-dark: #001747;
+    --ss-popup-accent: #0b5fa5;
+    --ss-popup-text: #172033;
+    --ss-popup-muted: #526173;
+    --ss-popup-surface: #fff;
+    --ss-popup-subtle: #f8fafc;
+    --ss-popup-border: #d6dee8;
+    --ss-popup-danger: #dc2626;
+    --backdrop-opacity: .62;
+    --background: var(--ss-popup-surface);
+    --max-width: 560px;
+    --width: min(92vw, 560px);
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-wrapper {
+    background: var(--ss-popup-surface);
+    border: 1px solid var(--ss-popup-border);
+    border-radius: 18px;
+    border-top: 6px solid var(--ss-popup-primary);
+    box-shadow: 0 20px 50px rgba(0, 32, 104, .22);
+    overflow: hidden;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-head {
+    background: var(--ss-popup-surface);
+    border-bottom: 1px solid #edf1f6;
+    padding: 20px 24px 18px;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-title {
+    color: var(--ss-popup-primary);
+    font-size: 1.06rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-message {
+    color: var(--ss-popup-text);
+    background: var(--ss-popup-surface);
+    font-size: .9rem;
+    line-height: 1.48;
+    max-height: 48vh;
+    overflow-y: auto;
+    padding: 16px 24px 8px;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-message p {
+    margin: 0 0 10px;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-summary {
+    align-items: flex-start;
+    background: var(--ss-popup-subtle);
+    border: 1px solid var(--ss-popup-border);
+    border-inline-start: 4px solid var(--ss-popup-primary);
+    border-radius: 12px;
+    display: flex;
+    gap: 14px;
+    margin: 0 0 14px;
+    padding: 14px;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-summary > ion-icon {
+    color: var(--ss-popup-primary);
+    flex: 0 0 auto;
+    font-size: 32px;
+    margin-top: 2px;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-heading {
+    color: var(--ss-popup-primary);
+    display: block;
+    font-size: .96rem;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 5px;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-heading span {
+    color: var(--ss-popup-danger);
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-summary p {
+    color: var(--ss-popup-muted);
+    font-size: .86rem;
+    line-height: 1.45;
+    margin: 0;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-button-group {
+    background: var(--ss-popup-surface);
+    border-top: 1px solid var(--ss-popup-border);
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    padding: 16px 18px 18px;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-button {
+    align-items: center;
+    border-radius: 11px;
+    display: flex;
+    font-size: .82rem;
+    font-weight: 750;
+    justify-content: center;
+    letter-spacing: 0;
+    margin: 0;
+    min-height: 50px;
+    padding-inline: 10px;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .alert-button .alert-button-inner {
+    align-items: center;
+    display: flex;
+    justify-content: center !important;
+    margin: 0 auto;
+    min-width: 0;
+    text-align: center !important;
+    width: 100%;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-later {
+    background: var(--ss-popup-surface);
+    border: 2px solid var(--ss-popup-primary);
+    color: var(--ss-popup-primary) !important;
+    order: 1;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-respond {
+    background: linear-gradient(135deg, var(--ss-popup-primary), var(--ss-popup-primary-dark));
+    border: 2px solid var(--ss-popup-primary);
+    box-shadow: 0 6px 14px rgba(0, 32, 104, .22);
+    color: #fff !important;
+    order: 2;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-later .alert-button-inner {
+    color: var(--ss-popup-primary) !important;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-respond .alert-button-inner {
+    color: #fff !important;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-later:active {
+    background: #eef3fb;
+}
+
+ion-alert.satisfactionsurvey-mobile-notice .ss-notice-respond:active {
+    background: var(--ss-popup-accent);
+}
+
+@media (max-width: 360px) {
+    ion-alert.satisfactionsurvey-mobile-notice .alert-button-group {
+        grid-template-columns: 1fr;
+    }
+}

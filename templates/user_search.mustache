@@ -1,0 +1,20 @@
+{{! Shared accessible search. Native GET submission is available without JavaScript. }}
+<div data-region="ss-user-search" data-search-url="{{ajaxurl}}" data-purpose="{{purpose}}"
+     data-searching="{{#str}}usersearch_searching, mod_satisfactionsurvey{{/str}}"
+     data-searcherror="{{#str}}usersearch_error, mod_satisfactionsurvey{{/str}}">
+    <form method="get" action="{{searchurl}}" class="ss-simulation-search">
+        <label for="{{inputid}}">{{#str}}simulation_search, mod_satisfactionsurvey{{/str}}</label>
+        <div class="ss-simulation-search-controls">
+            <input id="{{inputid}}" class="form-control" type="search" name="q" maxlength="100"
+                   value="{{query}}" required autocomplete="off" aria-controls="{{inputid}}-results"
+                   aria-describedby="{{inputid}}-hint {{inputid}}-status">
+            <button type="submit" class="btn btn-primary">{{#str}}search, core{{/str}}</button>
+        </div>
+        <small id="{{inputid}}-hint" class="text-muted">{{#str}}simulation_search_hint, mod_satisfactionsurvey{{/str}}</small>
+    </form>
+    <p id="{{inputid}}-status" data-region="ss-search-status" class="ss-user-search-status"
+       role="status" aria-live="polite" aria-atomic="true">{{searchstatus}}</p>
+    <ul id="{{inputid}}-results" data-region="ss-search-results" class="ss-simulation-users">
+        {{#users}}<li><a href="{{url}}">{{name}}{{#idnumber}} <small>({{idnumber}})</small>{{/idnumber}}</a></li>{{/users}}
+    </ul>
+</div>

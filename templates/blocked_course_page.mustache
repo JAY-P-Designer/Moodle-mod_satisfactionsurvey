@@ -1,0 +1,75 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/blocked_course_page
+
+    Compact full-page access notice aligned with the pending-survey popup.
+    The pending survey is the central object and the course/site name is
+    presented as context, avoiding the oversized, repetitive former hero.
+}}
+<div class="ss-access-block-wrap">
+    <main class="ss-access-block-panel" aria-labelledby="ss-access-block-title">
+        <div class="ss-access-block-topbar"></div>
+
+        <header class="ss-access-block-header">
+            <span class="ss-access-block-alert" aria-hidden="true">
+                <i class="fa fa-triangle-exclamation"></i>
+            </span>
+            <div class="ss-access-block-heading">
+                <span class="ss-access-block-eyebrow">{{blockedeyebrow}}</span>
+                <h1 id="ss-access-block-title">{{blockedtitle}}</h1>
+                <p>{{blockedmessage}}</p>
+            </div>
+        </header>
+
+        <div class="ss-access-block-body">
+            <section class="ss-access-block-survey" aria-label="{{surveyname}}">
+                <span class="ss-access-block-survey-icon" aria-hidden="true">
+                    <i class="fa fa-clipboard-question"></i>
+                </span>
+                <span class="ss-access-block-survey-copy">
+                    <strong>{{surveyname}}</strong>
+                    <span>
+                        {{#sitewide}}<i class="fa fa-house me-1" aria-hidden="true"></i>{{/sitewide}}
+                        {{^sitewide}}<i class="fa fa-graduation-cap me-1" aria-hidden="true"></i>{{/sitewide}}
+                        {{coursename}}
+                    </span>
+                </span>
+                <span class="ss-access-block-pending-badge">
+                    <strong>{{pendingcount}}</strong>
+                    <span>{{pendinglabel}}</span>
+                </span>
+            </section>
+
+            <div class="ss-access-block-footnote">
+                <i class="fa fa-shield-heart" aria-hidden="true"></i>
+                <span>{{blockedfootnote}}</span>
+            </div>
+        </div>
+
+        <footer class="ss-access-block-footer">
+            <a class="ss-access-block-btn ss-access-block-btn-primary" href="{{pendingurl}}">
+                <i class="fa fa-list-check" aria-hidden="true"></i>
+                <span>{{blockedprimarybutton}}</span>
+            </a>
+            <a class="ss-access-block-btn ss-access-block-btn-secondary" href="{{homeurl}}">
+                <i class="fa {{secondaryicon}}" aria-hidden="true"></i>
+                <span>{{blockedsecondarybutton}}</span>
+            </a>
+        </footer>
+    </main>
+</div>

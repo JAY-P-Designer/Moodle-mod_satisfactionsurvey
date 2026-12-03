@@ -1,0 +1,78 @@
+{{! Administrative diagnostic. All actions are native forms; status data is escaped. }}
+<div class="ss-diagnostics">
+    <div class="ss-diagnostics-intro">
+        <div><p class="ss-diagnostics-lead">{{#str}}diag_intro, mod_satisfactionsurvey{{/str}}</p>
+            <p class="ss-diagnostics-updated">{{#str}}diag_updated, mod_satisfactionsurvey{{/str}} {{updatedat}}</p></div>
+        <div class="ss-diagnostics-actions">
+            {{#notificationsurl}}<a class="btn btn-outline-primary" href="{{.}}"><i class="fa fa-bell" aria-hidden="true"></i><span>{{#str}}navnotifications, mod_satisfactionsurvey{{/str}}</span></a>{{/notificationsurl}}
+            {{#dashboardurl}}<a class="btn btn-outline-secondary" href="{{.}}"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>{{#str}}simulation_backtodashboard, mod_satisfactionsurvey{{/str}}</span></a>{{/dashboardurl}}
+        </div>
+    </div>
+
+    <dl class="ss-diagnostics-metrics">
+        <div><dt>{{#str}}diag_metric_checks, mod_satisfactionsurvey{{/str}}</dt><dd>{{okcount}} <small>/ {{checkcount}}</small></dd><span class="ss-diagnostic-badge ss-diagnostic-{{checktone}}">{{#str}}diag_checkslabel, mod_satisfactionsurvey{{/str}}</span></div>
+        <div><dt>{{#str}}diag_metric_surveys, mod_satisfactionsurvey{{/str}}</dt><dd>{{surveycount}}</dd><span>{{#str}}diag_filtered, mod_satisfactionsurvey{{/str}}</span></div>
+        <div><dt>{{#str}}diag_metric_blocking, mod_satisfactionsurvey{{/str}}</dt><dd>{{blockingcount}}</dd><span>{{#str}}diag_ruleslabel, mod_satisfactionsurvey{{/str}}</span></div>
+        <div><dt>{{#str}}diag_metric_queue, mod_satisfactionsurvey{{/str}}</dt><dd>{{queued}}</dd><span>{{#str}}diag_queuelabel, mod_satisfactionsurvey{{/str}}</span></div>
+    </dl>
+
+    <section class="ss-diagnostics-card" aria-labelledby="ss-diagnostic-filter-heading">
+        <h2 id="ss-diagnostic-filter-heading">{{#str}}diag_filters, mod_satisfactionsurvey{{/str}}</h2>
+        <p class="ss-diagnostics-muted">{{#str}}diag_filtershelp, mod_satisfactionsurvey{{/str}}</p>
+        <form method="get" action="{{actionurl}}" class="ss-diagnostics-filters">
+            <div><label for="ss-diagnostic-course">{{#str}}courseid, mod_satisfactionsurvey{{/str}}</label><input type="number" min="0" name="courseid" id="ss-diagnostic-course" value="{{courseid}}" class="form-control" placeholder="{{#str}}diag_allcourses, mod_satisfactionsurvey{{/str}}"></div>
+            <div><label for="ss-diagnostic-user">{{#str}}userid, mod_satisfactionsurvey{{/str}}</label><input type="number" min="0" name="userid" id="ss-diagnostic-user" value="{{userid}}" class="form-control" placeholder="{{#str}}diag_optionaluser, mod_satisfactionsurvey{{/str}}"></div>
+            <div class="ss-diagnostics-actions"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i><span>{{#str}}rundiagnostic, mod_satisfactionsurvey{{/str}}</span></button><a class="btn btn-outline-secondary" href="{{actionurl}}">{{#str}}diag_clearfilters, mod_satisfactionsurvey{{/str}}</a></div>
+        </form>
+    </section>
+
+    <section class="ss-diagnostics-card" aria-labelledby="ss-diagnostic-notifications">
+        <div class="ss-diagnostics-section-head"><div><h2 id="ss-diagnostic-notifications">{{#str}}diagnose_pushheading, mod_satisfactionsurvey{{/str}}</h2><p class="ss-diagnostics-muted">{{#str}}diag_pushhelp, mod_satisfactionsurvey{{/str}}</p></div>
+            {{#mobilesettingsurl}}<a class="btn btn-outline-secondary" href="{{.}}">{{#str}}diag_mobilesettings, mod_satisfactionsurvey{{/str}}</a>{{/mobilesettingsurl}}</div>
+        <ul class="ss-diagnostic-checks">{{#checks}}<li><div><strong>{{title}}</strong><p>{{detail}}</p></div><span class="ss-diagnostic-badge ss-diagnostic-{{tone}}">{{state}}</span></li>{{/checks}}</ul>
+        <div class="ss-diagnostic-tasklist">{{#tasks}}<div><strong>{{name}}</strong><span>{{#str}}diag_lastrun, mod_satisfactionsurvey{{/str}} {{lastrun}}</span><span class="ss-diagnostic-badge ss-diagnostic-{{tone}}">{{state}}</span></div>{{/tasks}}</div>
+    </section>
+
+    <section class="ss-diagnostics-card" aria-labelledby="ss-diagnostic-surveys">
+        <h2 id="ss-diagnostic-surveys">{{#str}}diag_surveysheading, mod_satisfactionsurvey{{/str}}</h2>
+        <p class="ss-diagnostics-muted">{{#str}}diag_surveyshelp, mod_satisfactionsurvey{{/str}}</p>
+        {{#hassurveys}}
+        <div class="ss-diagnostics-table" role="region" tabindex="0" aria-label="{{#str}}diag_surveysheading, mod_satisfactionsurvey{{/str}}">
+            <table class="table"><thead><tr><th scope="col">{{#str}}surveyname, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}discipline, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}diag_dates, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}diag_conditions, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}status, mod_satisfactionsurvey{{/str}}</th><th scope="col">{{#str}}diag_blocking, mod_satisfactionsurvey{{/str}}</th></tr></thead>
+            <tbody>{{#surveys}}<tr>
+                <th scope="row">{{#viewurl}}<a href="{{.}}">{{name}}</a>{{/viewurl}}{{^viewurl}}{{name}}{{/viewurl}}<small>ID {{id}}</small></th>
+                <td>{{coursename}}<small>ID {{courseid}}</small></td>
+                <td><dl class="ss-diagnostic-dates"><div><dt>{{#str}}diag_opens, mod_satisfactionsurvey{{/str}}</dt><dd>{{opendate}}</dd></div><div><dt>{{#str}}diag_blocks, mod_satisfactionsurvey{{/str}}</dt><dd>{{blockdate}}</dd></div><div><dt>{{#str}}diag_closes, mod_satisfactionsurvey{{/str}}</dt><dd>{{closedate}}</dd></div></dl></td>
+                <td><div class="ss-diagnostic-conditions">{{#conditions}}<span class="ss-diagnostic-badge ss-diagnostic-{{tone}}">{{label}}</span>{{/conditions}}</div></td>
+                <td><span class="ss-diagnostic-badge ss-diagnostic-{{statustone}}">{{status}}</span></td>
+                <td><span class="ss-diagnostic-badge ss-diagnostic-{{blockingtone}}">{{blockinglabel}}</span><p class="ss-diagnostic-reason">{{reason}}</p><small>{{scope}}</small></td>
+            </tr>{{/surveys}}</tbody></table>
+        </div>
+        {{/hassurveys}}
+        {{^hassurveys}}<p class="ss-diagnostics-empty">{{#str}}diagnose_nosurveys, mod_satisfactionsurvey{{/str}}</p>{{/hassurveys}}
+    </section>
+
+    <section class="ss-diagnostics-card" aria-labelledby="ss-diagnostic-student">
+        <h2 id="ss-diagnostic-student">{{#str}}simulation_title, mod_satisfactionsurvey{{/str}}</h2>
+        {{#selected}}
+        <p class="ss-diagnostic-student-name"><strong>{{name}}</strong>{{#idnumber}} <span>({{idnumber}})</span>{{/idnumber}}</p>
+        <dl class="ss-diagnostics-metrics ss-diagnostics-studentmetrics"><div><dt>{{#str}}simulation_pending, mod_satisfactionsurvey{{/str}}</dt><dd>{{pending}}</dd></div><div><dt>{{#str}}simulation_completed, mod_satisfactionsurvey{{/str}}</dt><dd>{{done}} <small>/ {{total}}</small></dd></div><div><dt>{{#str}}simulation_blocked_courses, mod_satisfactionsurvey{{/str}}</dt><dd>{{blockedcourses}}</dd></div><div><dt>{{#str}}diag_devices, mod_satisfactionsurvey{{/str}}</dt><dd>{{enableddevices}} <small>/ {{devices}}</small></dd></div></dl>
+        <ul class="ss-diagnostic-checks">{{#checks}}<li><div><strong>{{title}}</strong><p>{{detail}}</p></div><span class="ss-diagnostic-badge ss-diagnostic-{{tone}}">{{state}}</span></li>{{/checks}}</ul>
+        <div class="ss-diagnostics-test">
+            <div><h3>{{#str}}diag_testheading, mod_satisfactionsurvey{{/str}}</h3><p>{{#str}}diag_testhelp, mod_satisfactionsurvey{{/str}}</p></div>
+            <form method="post" action="{{actionurl}}"><input type="hidden" name="courseid" value="{{courseid}}"><input type="hidden" name="userid" value="{{userid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><button type="submit" class="btn btn-primary" name="testpush" value="1">{{#str}}diag_testbutton, mod_satisfactionsurvey{{/str}}</button></form>
+        </div>
+        <h3>{{#str}}diagnose_recentmessages, mod_satisfactionsurvey{{/str}}</h3>
+        {{#hasmessages}}<div class="ss-diagnostics-table" role="region" tabindex="0" aria-label="{{#str}}diagnose_recentmessages, mod_satisfactionsurvey{{/str}}"><table class="table ss-diagnostic-messages"><thead><tr><th scope="col">ID</th><th scope="col">{{#str}}subject, core{{/str}}</th><th scope="col">{{#str}}date, core{{/str}}</th><th scope="col">{{#str}}status, mod_satisfactionsurvey{{/str}}</th></tr></thead><tbody>{{#messages}}<tr><td>{{id}}</td><td>{{subject}}<small>{{type}}</small></td><td>{{date}}</td><td><span class="ss-diagnostic-badge ss-diagnostic-neutral">{{#read}}{{#str}}diagnose_messageread, mod_satisfactionsurvey{{/str}}{{/read}}{{^read}}{{#str}}diagnose_messageunread, mod_satisfactionsurvey{{/str}}{{/read}}</span></td></tr>{{/messages}}</tbody></table></div>{{/hasmessages}}
+        {{^hasmessages}}<p class="ss-diagnostics-empty">{{#str}}diagnose_recentmessagesnone, mod_satisfactionsurvey{{/str}}</p>{{/hasmessages}}
+        {{/selected}}
+        {{^selected}}<p class="ss-diagnostics-empty">{{#str}}diag_selectstudent, mod_satisfactionsurvey{{/str}}</p>{{/selected}}
+    </section>
+
+    <details class="ss-diagnostics-card ss-diagnostics-technical">
+        <summary>{{#str}}diag_technical, mod_satisfactionsurvey{{/str}}</summary>
+        <p class="ss-diagnostics-muted">{{#str}}diag_technicalhelp, mod_satisfactionsurvey{{/str}}</p>
+        <ul class="ss-diagnostic-checks">{{#callbacks}}<li><div><strong>{{title}}</strong><p>{{detail}}</p></div><span class="ss-diagnostic-badge ss-diagnostic-{{tone}}">{{state}}</span></li>{{/callbacks}}{{#opcachecheck}}<li><div><strong>{{title}}</strong><p>{{detail}}</p></div><span class="ss-diagnostic-badge ss-diagnostic-{{tone}}">{{state}}</span></li>{{/opcachecheck}}</ul>
+        <dl class="ss-diagnostic-technical-values">{{#technical}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/technical}}</dl>
+    </details>
+</div>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<libraries>
+    <library>
+        <location>amd/src/local/chartjs/chart.js</location>
+        <name>Chart.js</name>
+        <description>Simple yet flexible JavaScript charting library, embedded
+            so the plugin has no external runtime dependencies.</description>
+        <version>4.4.9</version>
+        <license>MIT</license>
+        <licenseversion></licenseversion>
+        <repository>https://github.com/chartjs/Chart.js</repository>
+    </library>
+</libraries>

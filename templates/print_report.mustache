@@ -1,0 +1,110 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_satisfactionsurvey/print_report
+
+    Print-optimised report: a compact summary, selected teachers and a
+    vertical response table. The vertical layout keeps long questions and
+    answers readable on paper instead of compressing them into narrow cells.
+
+    Example context (json):
+    {
+        "surveyname": "End of term survey", "institutionname": "Example University",
+        "coursename": "Computer Science", "courseunit": "Algorithms I",
+        "generatedon": "21 Jul 2026, 10:00",
+        "indicators": [{ "label": "Participation", "value": "82%" }],
+        "hasrows": true,
+        "rows": [{ "number": 1, "submitted": "1 Sep 2026", "teacher": "Ana Silva - Theory",
+                    "answers": [{ "question": "Overall satisfaction", "value": "5" }] }]
+    }
+}}
+<div class="mod-satisfactionsurvey-print container-fluid">
+    <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
+        <div>
+            <h1 class="h3 mb-0">{{surveyname}}</h1>
+            <div class="text-muted small">
+                {{#str}}course{{/str}}: {{coursename}}
+                {{#courseunit}} · {{#str}}courseunit, mod_satisfactionsurvey{{/str}}: {{courseunit}}{{/courseunit}}
+            </div>
+        </div>
+        <div class="text-end small text-muted">
+            {{#institutionname}}<div class="fw-semibold">{{institutionname}}</div>{{/institutionname}}
+            <div>{{#str}}generatedon, mod_satisfactionsurvey, {{generatedon}}{{/str}}</div>
+        </div>
+    </div>
+
+    <h2 class="h5">{{#str}}indicators, mod_satisfactionsurvey{{/str}}</h2>
+    <div class="row row-cols-2 row-cols-md-3 g-2 mb-4">
+        {{#indicators}}
+        <div class="col">
+            <div class="border rounded p-2 text-center">
+                <span class="d-block fw-bold">{{value}}</span>
+                <span class="d-block small text-muted">{{label}}</span>
+            </div>
+        </div>
+        {{/indicators}}
+    </div>
+
+    {{#hasteachers}}
+    <h2 class="h5">{{#str}}sheet_teacher_summary, mod_satisfactionsurvey{{/str}}</h2>
+    <table class="table table-sm table-bordered mb-4">
+        <thead>
+            <tr>
+                <th>{{#str}}export_selected_teachers, mod_satisfactionsurvey{{/str}}</th>
+                <th>{{#str}}export_selected_modes, mod_satisfactionsurvey{{/str}}</th>
+                <th>{{#str}}ind_responses, mod_satisfactionsurvey{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#teachers}}
+            <tr><td>{{name}}</td><td>{{mode}}</td><td>{{count}}</td></tr>
+            {{/teachers}}
+        </tbody>
+    </table>
+    {{/hasteachers}}
+
+    <h2 class="h5">{{#str}}fullresponsetable, mod_satisfactionsurvey{{/str}}</h2>
+    {{#hasrows}}
+    <table class="table table-sm table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>{{#str}}submitted, mod_satisfactionsurvey{{/str}}</th>
+                <th>{{#str}}export_selected_teachers, mod_satisfactionsurvey{{/str}}</th>
+                <th>{{#str}}question{{/str}}</th>
+                <th>{{#str}}export_answerlabel, mod_satisfactionsurvey{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+                {{#answers}}
+                <tr>
+                    <td>{{number}}</td>
+                    <td>{{submitted}}</td>
+                    <td>{{teacher}}</td>
+                    <td>{{question}}</td>
+                    <td>{{value}}</td>
+                </tr>
+                {{/answers}}
+            {{/rows}}
+        </tbody>
+    </table>
+    {{/hasrows}}
+    {{^hasrows}}
+    <p class="text-muted">{{#str}}noresponsesyet, mod_satisfactionsurvey{{/str}}</p>
+    {{/hasrows}}
+</div>

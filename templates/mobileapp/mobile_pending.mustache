@@ -1,0 +1,84 @@
+{{!
+    Native Moodle App pending-survey area.
+    Alternate Mustache delimiters preserve Angular interpolation expressions.
+}}
+{{=<% %>=}}
+<div class="satisfactionsurvey-mobile ss-mobile-pending">
+    <%#justsubmitted%>
+        <ion-card class="ss-mobile-alert ss-mobile-alert-success" color="success">
+            <ion-card-content>
+                <ion-icon name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+                <div><strong>{{ CONTENT_OTHERDATA.responsesavedlabel }}</strong></div>
+            </ion-card-content>
+        </ion-card>
+    <%/justsubmitted%>
+
+    <ion-card class="ss-mobile-alert" *ngIf="CONTENT_OTHERDATA.haspending">
+        <ion-card-content>
+            <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
+            <div>
+                <strong>{{ CONTENT_OTHERDATA.noticetitle }}</strong>
+                <p>{{ CONTENT_OTHERDATA.noticebody }}</p>
+            </div>
+        </ion-card-content>
+    </ion-card>
+
+    <ion-card class="ss-mobile-alert ss-mobile-alert-blocking" *ngIf="CONTENT_OTHERDATA.hasblocking">
+        <ion-card-content>
+            <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+            <div>
+                <strong>{{ CONTENT_OTHERDATA.blockingtitle }}</strong>
+                <p>{{ CONTENT_OTHERDATA.blockingnotice }}</p>
+            </div>
+        </ion-card-content>
+    </ion-card>
+
+    <%#haspending%>
+        <ion-card class="ss-mobile-progress">
+            <ion-card-content>
+                <div class="ss-mobile-progress-label">
+                    <strong>{{ CONTENT_OTHERDATA.progresslabel }}</strong>
+                    <span><% done %>/<% total %> (<% progresspercentage %>%)</span>
+                </div>
+                <ion-progress-bar value="<% progressvalue %>"></ion-progress-bar>
+            </ion-card-content>
+        </ion-card>
+
+        <%#rows%>
+            <ion-card class="ss-mobile-pending-card
+                    <%#blocking%>ss-mobile-pending-card-blocking<%/blocking%>">
+                <ion-card-header>
+                    <ion-card-subtitle>
+                        <% destinationname %>
+                    </ion-card-subtitle>
+                    <ion-card-title><% surveyname %></ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    <%#unitname%><p><ion-icon name="book-outline" aria-hidden="true"></ion-icon> <% unitname %></p><%/unitname%>
+                    <%#teachername%><p><ion-icon name="person-outline" aria-hidden="true"></ion-icon> <% teachername %></p><%/teachername%>
+                    <%#deadline%><p><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon> <% deadline %></p><%/deadline%>
+                    <%#blocking%>
+                        <ion-badge color="danger">{{ CONTENT_OTHERDATA.blockinglabel }}</ion-badge>
+                    <%/blocking%>
+                    <ion-button expand="block" class="ss-mobile-respond"
+                        core-site-plugins-new-content title="<% surveyname %>"
+                        component="mod_satisfactionsurvey" method="mobile_course_view"
+                        [args]="{cmid: <% cmid %>, courseid: <% courseid %>}"
+                        ptrEnabled="true">
+                        <ion-icon name="create-outline" slot="start" aria-hidden="true"></ion-icon>
+                        {{ CONTENT_OTHERDATA.respondlabel }}
+                    </ion-button>
+                </ion-card-content>
+            </ion-card>
+        <%/rows%>
+    <%/haspending%>
+
+    <%^haspending%>
+        <ion-card class="ss-mobile-state ss-mobile-state-success">
+            <ion-card-content>
+                <ion-icon name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+                <h2>{{ CONTENT_OTHERDATA.nopendinglabel }}</h2>
+            </ion-card-content>
+        </ion-card>
+    <%/haspending%>
+</div>

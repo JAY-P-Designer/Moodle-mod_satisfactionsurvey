@@ -1,0 +1,44 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/question_palette
+
+    Palette of question types; each button triggers "add question" in the
+    AMD. Redesigned with a coloured icon badge per type instead of a
+    plain "+" icon, matching the rest of the builder's premium look.
+
+    Example context (json):
+    { "palette": [{ "qtype": "scale5", "name": "Scale 1-5", "icon": "fa-ranking-star" }] }
+}}
+<div class="qb-palette-card" data-region="question-palette">
+    <div class="qb-palette-header">
+        <i class="fa fa-shapes" aria-hidden="true"></i>
+        {{#str}}questiontypes, mod_satisfactionsurvey{{/str}}
+    </div>
+    <div class="qb-palette-list">
+        {{#palette}}
+        <button type="button" class="qb-palette-item" data-action="add-question" data-qtype="{{qtype}}">
+            <span class="qb-palette-icon"><i class="fa {{icon}}" aria-hidden="true"></i></span>
+            <span class="qb-palette-name">
+                {{name}}
+                {{#help}}<small class="d-block text-muted fw-normal">{{help}}</small>{{/help}}
+            </span>
+            <i class="fa fa-plus qb-palette-add" aria-hidden="true"></i>
+        </button>
+        {{/palette}}
+    </div>
+</div>

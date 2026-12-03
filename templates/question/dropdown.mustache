@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_satisfactionsurvey/question/dropdown
+
+    Dropdown preview/display.
+
+    Example context (json):
+    { "id": 7, "elementname": "q7", "name": "Campus", "required": true,
+      "options": [{ "value": "a", "label": "North" }] }
+}}
+<fieldset class="mod-satisfactionsurvey-question q-dropdown mb-3" data-questionid="{{id}}">
+    {{> mod_satisfactionsurvey/question/header }}
+    <select class="form-select w-auto" name="{{elementname}}" id="{{elementname}}">
+        <option value="">{{#str}}choosedots{{/str}}</option>
+        {{#options}}<option value="{{value}}">{{label}}</option>{{/options}}
+    </select>
+</fieldset>

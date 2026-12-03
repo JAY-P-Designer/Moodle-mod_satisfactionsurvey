@@ -1,0 +1,433 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    Template: mod_satisfactionsurvey/dashboard_tab_inqueritos
+
+    Inqueritos tab: cascading filter bar (Periodo, Categoria/Subcategoria,
+    Disciplina), live search, sortable and paginated survey management
+    table (table and card views), the bulk-action toolbar, and the
+    per-row actions dropdown. Included by dashboard_content via a partial
+    reference, kept in its own file so this tab, the one edited most
+    often, can be reviewed or modified without scrolling through the
+    Painel and Auditoria markup first.
+
+    Shares the exact same template context as dashboard_page (see the
+    dashboard_page renderable class for the full example context).
+}}
+            <section class="ss-tab-panel active" data-panel="inqueritos">
+
+                {{#readonlymode}}
+                <div class="alert alert-info d-flex align-items-center gap-2 mb-3" role="status">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                    <span>{{#str}}permissions_readonlynotice, mod_satisfactionsurvey{{/str}}</span>
+                </div>
+                {{/readonlymode}}
+
+                {{! Cascading filter bar lives here now - right above the
+                    survey table it actually scopes, where admins are
+                    browsing/managing surveys day to day. }}
+                <div class="ss-card ss-filters-card">
+                    <div class="ss-card-body">{{{filterhtml}}}</div>
+                </div>
+
+                <div class="ss-card" data-region="survey-table"
+                     data-rows="{{rowsjson}}" data-canmanage="{{#canmanage}}1{{/canmanage}}{{^canmanage}}0{{/canmanage}}">
+                    <div class="ss-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h5 class="mb-0">
+                            <i class="fa fa-list-check me-2" aria-hidden="true"></i>
+                            {{#str}}surveylist, mod_satisfactionsurvey{{/str}}
+                            {{#hassurveys}}
+                            <span class="ss-badge ss-badge-accent ms-2" data-region="visible-count">{{surveycount}}</span>
+                            {{/hassurveys}}
+                        </h5>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            {{#hassurveys}}
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="ss-btn ss-btn-outline active" data-view="table" aria-label="{{#str}}manage_tableview, mod_satisfactionsurvey{{/str}}" title="{{#str}}manage_tableview, mod_satisfactionsurvey{{/str}}">
+                                    <i class="fa fa-table-list" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="ss-btn ss-btn-outline" data-view="cards" aria-label="{{#str}}manage_cardview, mod_satisfactionsurvey{{/str}}" title="{{#str}}manage_cardview, mod_satisfactionsurvey{{/str}}">
+                                    <i class="fa fa-grip" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            {{/hassurveys}}
+                            {{#cancreate}}
+                            <a href="{{singlecreateurl}}" class="ss-btn ss-btn-accent">
+                                <i class="fa fa-plus me-1" aria-hidden="true"></i>{{#str}}single_createbutton, mod_satisfactionsurvey{{/str}}
+                            </a>
+                            <a href="{{bulkcreateurl}}" class="ss-btn ss-btn-outline">
+                                <i class="fa fa-layer-group me-1" aria-hidden="true"></i>{{#str}}bulk_createbutton, mod_satisfactionsurvey{{/str}}
+                            </a>
+                            {{/cancreate}}
+                        </div>
+                    </div>
+
+                    {{#hassurveys}}
+                    <div class="ss-card-body border-bottom py-2">
+                        <div class="ss-survey-search input-group input-group-sm">
+                            <span class="input-group-text bg-white"><i class="fa fa-search" aria-hidden="true"></i></span>
+                            <input type="search" class="form-control" data-role="live-search"
+                                   placeholder="{{#str}}manage_searchplaceholder, mod_satisfactionsurvey{{/str}}">
+                        </div>
+                    </div>
+
+                    {{#canbulkactions}}
+                    {{! ── BULK TOOLBAR COMPLETO ── }}
+                    <div class="ss-card-body border-bottom bg-light py-2 d-none" data-region="bulk-toolbar">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="small fw-semibold text-nowrap">
+                                <span data-region="selected-count">0</span> {{#str}}bulk_selected, mod_satisfactionsurvey{{/str}}
+                            </span>
+
+                            {{! Date shift }}
+                            {{#canmanagedates}}
+                            <div class="vr d-none d-sm-block"></div>
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm"
+                                    data-action="bulk-dates">
+                                <i class="fa fa-calendar me-1" aria-hidden="true"></i>{{#str}}bulk_dates_button, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            <span class="small text-muted d-none d-sm-inline">{{#str}}bulk_shiftshelp, mod_satisfactionsurvey{{/str}}</span>
+                            <form method="post" action="{{bulkactionurl}}" class="d-flex gap-1" data-form="bulk-shift">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                <input type="hidden" name="action" value="bulkshift">
+                                <input type="hidden" name="surveyids" data-field="surveyids" value="">
+                                <button type="submit" name="deltadays" value="-7" class="ss-btn ss-btn-outline ss-btn-sm" title="{{#str}}bulk_shiftminus7, mod_satisfactionsurvey{{/str}}">
+                                    <i class="fa fa-angles-left" aria-hidden="true"></i>7d
+                                </button>
+                                <button type="submit" name="deltadays" value="-1" class="ss-btn ss-btn-outline ss-btn-sm" title="{{#str}}bulk_shiftminus1, mod_satisfactionsurvey{{/str}}">
+                                    <i class="fa fa-angle-left" aria-hidden="true"></i>1d
+                                </button>
+                                <button type="submit" name="deltadays" value="1" class="ss-btn ss-btn-outline ss-btn-sm" title="{{#str}}bulk_shiftplus1, mod_satisfactionsurvey{{/str}}">
+                                    1d<i class="fa fa-angle-right" aria-hidden="true"></i>
+                                </button>
+                                <button type="submit" name="deltadays" value="7" class="ss-btn ss-btn-outline ss-btn-sm" title="{{#str}}bulk_shiftplus7, mod_satisfactionsurvey{{/str}}">
+                                    7d<i class="fa fa-angles-right" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                            {{/canmanagedates}}
+
+                            {{#canmanageavailability}}
+                            <div class="vr"></div>
+
+                            {{! Activate / Deactivate }}
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm"
+                                    data-bulk-action="bulkhide" title="{{#str}}manage_hide, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-eye-slash me-1" aria-hidden="true"></i>{{#str}}manage_hide, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm text-primary"
+                                    data-bulk-action="bulkshow" title="{{#str}}manage_show, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-eye me-1" aria-hidden="true"></i>{{#str}}manage_show, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm text-success"
+                                    data-bulk-action="bulkactivate" title="{{#str}}manage_activate, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-play me-1" aria-hidden="true"></i>{{#str}}manage_activate, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm text-warning"
+                                    data-bulk-action="bulkdeactivate" title="{{#str}}manage_deactivate, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-pause me-1" aria-hidden="true"></i>{{#str}}manage_deactivate, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            {{/canmanageavailability}}
+
+                            {{#canquickedit}}
+                            <div class="vr"></div>
+
+                            {{! Mandatory / Optional }}
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm text-success"
+                                    data-bulk-action="bulkmandatory" title="{{#str}}manage_makemandatory_hint, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-asterisk me-1" aria-hidden="true"></i>{{#str}}manage_makemandatory, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm text-secondary"
+                                    data-bulk-action="bulkoptional" title="{{#str}}manage_notmandatory_hint, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-minus-circle me-1" aria-hidden="true"></i>{{#str}}manage_makeoptional, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            {{/canquickedit}}
+
+                            {{#canmanageblocking}}
+                            <div class="vr"></div>
+
+                            {{! Block / Unblock }}
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm text-danger"
+                                    data-bulk-action="bulkblock" title="{{#str}}manage_blocknow, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-lock me-1" aria-hidden="true"></i>{{#str}}manage_blocknow, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm text-info"
+                                    data-bulk-action="bulkunblock" title="{{#str}}manage_unblocknow, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-lock-open me-1" aria-hidden="true"></i>{{#str}}manage_unblocknow, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            {{/canmanageblocking}}
+
+                            {{#cansendreminders}}
+                            <div class="vr"></div>
+
+                            {{! Reminder }}
+                            <button type="button" class="ss-btn ss-btn-outline ss-btn-sm"
+                                    data-bulk-action="bulkresendreminder" title="{{#str}}manage_resendreminder, mod_satisfactionsurvey{{/str}}">
+                                <i class="fa fa-paper-plane me-1" aria-hidden="true"></i>{{#str}}manage_resendreminder, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            {{/cansendreminders}}
+
+                            {{#canexportselection}}
+                            <div class="vr"></div>
+
+                            {{! Export }}
+                            <div class="dropdown">
+                                <button class="ss-btn ss-btn-outline ss-btn-sm dropdown-toggle" type="button"
+                                        data-toggle="dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa fa-file-export me-1" aria-hidden="true"></i>{{#str}}export, mod_satisfactionsurvey{{/str}}
+                                </button>
+                                <ul class="dropdown-menu shadow-sm">
+                                    <li>
+                                        <button class="dropdown-item" data-bulk-action="bulkexport" data-format="excel">
+                                            <i class="fa fa-file-excel me-2 text-success" aria-hidden="true"></i>Excel
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item" data-bulk-action="bulkexport" data-format="csv">
+                                            <i class="fa fa-file-csv me-2 text-secondary" aria-hidden="true"></i>CSV
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item" data-bulk-action="bulkexport" data-format="pdf">
+                                            <i class="fa fa-file-pdf me-2 text-danger" aria-hidden="true"></i>PDF
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                            {{/canexportselection}}
+
+                            {{#candelete}}
+                            <div class="vr"></div>
+
+                            {{! Delete }}
+                            <button type="button" class="ss-btn ss-btn-sm text-danger border-danger"
+                                    data-bulk-action="bulkdelete" style="background:transparent">
+                                <i class="fa fa-trash me-1" aria-hidden="true"></i>{{#str}}delete{{/str}}
+                            </button>
+                            {{/candelete}}
+                        </div>
+                    </div>
+                    {{/canbulkactions}}
+
+                    <div class="table-responsive" data-region="table-view">
+                        <table class="ss-table mb-0" data-region="survey-datatable">
+                            <thead>
+                                <tr>
+                                    {{#canbulkactions}}<th style="width: 2rem;"><input type="checkbox" class="form-check-input" data-role="select-all" aria-label="{{#str}}selectall{{/str}}"></th>{{/canbulkactions}}
+                                    <th data-sort="name" role="button" tabindex="0" scope="col" aria-sort="none" class="user-select-none">{{#str}}surveyname, mod_satisfactionsurvey{{/str}} <span class="ss-sort-indicator" data-role="sort-indicator" aria-hidden="true"></span></th>
+                                    <th data-sort="coursename" role="button" tabindex="0" scope="col" aria-sort="none" class="user-select-none">{{#str}}discipline, mod_satisfactionsurvey{{/str}} <span class="ss-sort-indicator" data-role="sort-indicator" aria-hidden="true"></span></th>
+                                    <th>{{#str}}courseunit, mod_satisfactionsurvey{{/str}}</th>
+                                    <th>{{#str}}teacherid, mod_satisfactionsurvey{{/str}}</th>
+                                    <th data-sort="statuslabel" role="button" tabindex="0" scope="col" aria-sort="none" class="text-center user-select-none">{{#str}}status, mod_satisfactionsurvey{{/str}} <span class="ss-sort-indicator" data-role="sort-indicator" aria-hidden="true"></span></th>
+                                    <th data-sort="visibilitylabel" role="button" tabindex="0" scope="col" aria-sort="none" class="text-center user-select-none">{{#str}}manage_visibility, mod_satisfactionsurvey{{/str}} <span class="ss-sort-indicator" data-role="sort-indicator" aria-hidden="true"></span></th>
+                                    <th data-sort="responses" role="button" tabindex="0" scope="col" aria-sort="none" class="text-center user-select-none">{{#str}}ind_responses, mod_satisfactionsurvey{{/str}} <span class="ss-sort-indicator" data-role="sort-indicator" aria-hidden="true"></span></th>
+                                    <th data-sort="participation" role="button" tabindex="0" scope="col" aria-sort="none" class="text-center user-select-none">{{#str}}ind_participation, mod_satisfactionsurvey{{/str}} <span class="ss-sort-indicator" data-role="sort-indicator" aria-hidden="true"></span></th>
+                                    {{#showpreviewcolumn}}
+                                    <th class="text-center ss-preview-column" scope="col"
+                                        title="{{#str}}manage_previewasstudent, mod_satisfactionsurvey{{/str}}">
+                                        {{#str}}manage_previewcolumn, mod_satisfactionsurvey{{/str}}
+                                    </th>
+                                    {{/showpreviewcolumn}}
+                                    <th class="text-center">{{#str}}actions, mod_satisfactionsurvey{{/str}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#surveyrows}}
+                                <tr data-row="{{surveyid}}" data-name="{{name}}" data-course="{{coursename}}" data-teacher="{{teachername}}">
+                                    {{#canbulkactions}}
+                                    <td>
+                                        {{#canselect}}
+                                        <input type="checkbox" class="form-check-input" data-role="survey-checkbox"
+                                               value="{{surveyid}}" aria-label="{{name}}">
+                                        {{/canselect}}
+                                        {{^canselect}}
+                                        <input type="checkbox" class="form-check-input" disabled aria-label="{{name}}">
+                                        {{/canselect}}
+                                    </td>
+                                    {{/canbulkactions}}
+                                    <td>
+                                        {{#hasprimaryurl}}
+                                        <a href="{{primaryurl}}" class="fw-semibold text-decoration-none">{{name}}</a>
+                                        {{/hasprimaryurl}}
+                                        {{^hasprimaryurl}}
+                                        <span class="fw-semibold">{{name}}</span>
+                                        {{/hasprimaryurl}}
+                                        {{#blockscopeall}}
+                                        <span class="ss-badge ss-badge-danger ms-1" title="{{#str}}blockscope_adminwarning, mod_satisfactionsurvey{{/str}}">
+                                            <i class="fa fa-globe" aria-hidden="true"></i>
+                                            {{blockscopelabel}}
+                                        </span>
+                                        {{/blockscopeall}}
+                                        {{^isavailable}}
+                                        <span class="ss-badge ss-badge-muted ms-1" title="{{#str}}manage_deactivated_hint, mod_satisfactionsurvey{{/str}}">
+                                            <i class="fa fa-pause" aria-hidden="true"></i>
+                                        </span>
+                                        {{/isavailable}}
+                                        {{^ismandatory}}
+                                        <span class="ss-badge ss-badge-muted ms-1" title="{{#str}}manage_notmandatory_hint, mod_satisfactionsurvey{{/str}}">
+                                            <i class="fa fa-minus-circle" aria-hidden="true"></i> {{#str}}manage_notmandatory, mod_satisfactionsurvey{{/str}}
+                                        </span>
+                                        {{/ismandatory}}
+                                    </td>
+                                    <td class="small">
+                                        <a class="ss-course-link" href="{{courseurl}}"
+                                           title="{{#str}}opencourse, mod_satisfactionsurvey{{/str}}">
+                                            <span>{{coursename}}</span>
+                                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </td>
+                                    <td class="text-muted small">{{courseunit}}</td>
+                                    <td class="text-muted small">{{teachername}}</td>
+                                    <td class="text-center">
+                                        <span class="ss-badge ss-badge-{{statusclass}}">{{statuslabel}}</span>
+                                    </td>
+                                    <td class="text-center" data-region="survey-visibility">{{> mod_satisfactionsurvey/survey_visibility}}</td>
+                                    <td class="text-center">
+                                        <span class="fw-semibold">{{responses}}</span>
+                                        <span class="text-muted small">/ {{invited}}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="ss-badge ss-badge-{{participationclass}}">{{participation}}%</span>
+                                    </td>
+                                    {{#showpreviewcolumn}}
+                                    <td class="text-center ss-preview-column">
+                                        {{#canpreview}}
+                                        <a class="ss-preview-row-action" href="{{previewurl}}"
+                                           title="{{#str}}manage_previewasstudent, mod_satisfactionsurvey{{/str}}"
+                                           aria-label="{{#str}}manage_previewasstudent, mod_satisfactionsurvey{{/str}}">
+                                            <i class="fa fa-glasses" aria-hidden="true"></i>
+                                        </a>
+                                        {{/canpreview}}
+                                    </td>
+                                    {{/showpreviewcolumn}}
+                                    <td class="text-center">
+                                        {{#hasrowactions}}
+                                        <div class="dropdown">
+                                            <button class="ss-btn ss-btn-outline dropdown-toggle" type="button"
+                                                    data-toggle="dropdown" data-bs-toggle="dropdown" data-boundary="viewport" data-bs-boundary="viewport"
+                                                    aria-expanded="false" aria-label="{{#str}}actions, mod_satisfactionsurvey{{/str}}">
+                                                <i class="fa fa-ellipsis" aria-hidden="true"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-right dropdown-menu-end shadow-sm ss-actions-menu">
+                                                {{#canviewactivity}}
+                                                <li><a class="dropdown-item" href="{{viewurl}}"><i class="fa fa-eye me-2 text-primary" aria-hidden="true"></i>{{#str}}view{{/str}}</a></li>
+                                                {{/canviewactivity}}
+                                                {{#canviewquestions}}
+                                                <li><a class="dropdown-item" href="#" data-action="previewquestions" data-surveyid="{{surveyid}}"><i class="fa fa-list-ul me-2 text-info" aria-hidden="true"></i>{{#str}}manage_previewquestions, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/canviewquestions}}
+                                                {{#caneditquestions}}
+                                                <li><a class="dropdown-item" href="{{editurl}}"><i class="fa fa-pen-to-square me-2 text-secondary" aria-hidden="true"></i>{{#str}}editquestions, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/caneditquestions}}
+                                                {{#canviewreports}}
+                                                <li><a class="dropdown-item" href="{{reportsurl}}"><i class="fa fa-chart-bar me-2 text-info" aria-hidden="true"></i>{{#str}}reports, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/canviewreports}}
+
+                                                {{#canexport}}
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><h6 class="dropdown-header">{{#str}}export, mod_satisfactionsurvey{{/str}}</h6></li>
+                                                <li><a class="dropdown-item" href="{{exportexcelurl}}"><i class="fa fa-file-excel me-2 text-success" aria-hidden="true"></i>Excel</a></li>
+                                                <li><a class="dropdown-item" href="{{exportcsvurl}}"><i class="fa fa-file-csv me-2 text-secondary" aria-hidden="true"></i>CSV</a></li>
+                                                <li><a class="dropdown-item" href="{{exportpdfurl}}"><i class="fa fa-file-pdf me-2 text-danger" aria-hidden="true"></i>PDF</a></li>
+                                                {{/canexport}}
+
+                                                {{#hasmanageactions}}
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><h6 class="dropdown-header">{{#str}}ss_managegroup, mod_satisfactionsurvey{{/str}}</h6></li>
+                                                {{#canquickedit}}
+                                                <li><a class="dropdown-item" href="#" data-action="quickedit" data-surveyid="{{surveyid}}"><i class="fa fa-sliders me-2 text-primary" aria-hidden="true"></i>{{#str}}manage_quickedit, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/canquickedit}}
+                                                {{#canadvancedsettings}}
+                                                <li><a class="dropdown-item" href="{{settingsurl}}"><i class="fa fa-gear me-2 text-dark" aria-hidden="true"></i>{{#str}}ss_advancedsettings, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/canadvancedsettings}}
+                                                {{#canduplicate}}
+                                                <li><a class="dropdown-item" href="#" data-action="duplicate" data-surveyid="{{surveyid}}"><i class="fa fa-copy me-2 text-info" aria-hidden="true"></i>{{#str}}duplicate_action, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/canduplicate}}
+                                                {{#cansendreminders}}
+                                                <li><a class="dropdown-item" href="#" data-action="resendreminder" data-url="{{resendreminderurl}}"><i class="fa fa-paper-plane me-2 text-primary" aria-hidden="true"></i>{{#str}}manage_resendreminder, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/cansendreminders}}
+                                                {{/hasmanageactions}}
+                                                {{#haslifecycleactions}}
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><h6 class="dropdown-header">{{#str}}ss_lifecyclegroup, mod_satisfactionsurvey{{/str}}</h6></li>
+                                                {{#canmanageavailability}}
+                                                {{#canmanagevisibility}}
+                                                <li><button type="button" class="dropdown-item" data-action="setvisibility" data-url="{{visibilityurl}}">
+                                                    <i class="fa {{#isvisible}}fa-eye-slash{{/isvisible}}{{^isvisible}}fa-eye{{/isvisible}} me-2" aria-hidden="true"></i>{{visibilityaction}}
+                                                </button></li>
+                                                {{/canmanagevisibility}}
+                                                <li><a class="dropdown-item" href="#" data-action="toggleavailability" data-url="{{toggleavailabilityurl}}">
+                                                    {{#isavailable}}<i class="fa fa-pause me-2 text-warning" aria-hidden="true"></i>{{#str}}manage_deactivate, mod_satisfactionsurvey{{/str}}{{/isavailable}}
+                                                    {{^isavailable}}<i class="fa fa-play me-2 text-success" aria-hidden="true"></i>{{#str}}manage_activate, mod_satisfactionsurvey{{/str}}{{/isavailable}}
+                                                </a></li>
+                                                {{/canmanageavailability}}
+                                                {{! Single unified toggle, matching the exact same pattern as
+                                                    Ativar/Desativar above: one item, one action, icon and label flip
+                                                    based on the current isblockingnow state - not two separately
+                                                    visible actions. }}
+                                                {{#canmanageblocking}}
+                                                <li><a class="dropdown-item" href="#" data-action="toggleblocking" data-url="{{toggleblockingurl}}">
+                                                    {{#isblockingnow}}<i class="fa fa-lock-open me-2 text-success" aria-hidden="true"></i>{{#str}}manage_unblocknow, mod_satisfactionsurvey{{/str}}{{/isblockingnow}}
+                                                    {{^isblockingnow}}<i class="fa fa-lock me-2 text-warning" aria-hidden="true"></i>{{#str}}manage_blocknow, mod_satisfactionsurvey{{/str}}{{/isblockingnow}}
+                                                </a></li>
+                                                {{/canmanageblocking}}
+                                                {{#candelete}}
+                                                <li><a class="dropdown-item text-danger" href="#" data-action="delete" data-url="{{deleteurl}}"><i class="fa fa-trash me-2" aria-hidden="true"></i>{{#str}}delete{{/str}}</a></li>
+                                                {{/candelete}}
+                                                {{/haslifecycleactions}}
+                                                {{#canviewaudit}}
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item" href="{{auditurl}}"><i class="fa fa-clock-rotate-left me-2 text-secondary" aria-hidden="true"></i>{{#str}}audit_viewforsurvey, mod_satisfactionsurvey{{/str}}</a></li>
+                                                {{/canviewaudit}}
+                                            </ul>
+                                        </div>
+                                        {{/hasrowactions}}
+                                    </td>
+                                </tr>
+                                {{/surveyrows}}
+                            </tbody>
+                        </table>
+                        <div class="text-center text-muted small py-4 d-none" data-region="no-match">
+                            <i class="fa fa-filter-circle-xmark me-1" aria-hidden="true"></i>{{#str}}manage_nosearchmatch, mod_satisfactionsurvey{{/str}}
+                        </div>
+                    </div>
+
+                    <div class="ss-card-body d-none" data-region="cards-view">
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3" data-region="cards-container"></div>
+                    </div>
+                    {{/hassurveys}}
+
+                    {{^hassurveys}}
+                    <div class="ss-card-body text-center py-5">
+                        <i class="fa fa-inbox fa-3x text-muted mb-3" aria-hidden="true"></i>
+                        <p class="text-muted mb-3">{{#str}}nosurveysfound, mod_satisfactionsurvey{{/str}}</p>
+                        <p class="text-muted small">{{#str}}nosurveyshelp, mod_satisfactionsurvey{{/str}}</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="ss-btn ss-btn-outline" data-tab-jump="painel">
+                                <i class="fa fa-filter me-1" aria-hidden="true"></i>{{#str}}ss_adjustfilters, mod_satisfactionsurvey{{/str}}
+                            </button>
+                            {{#cancreate}}
+                            <a href="{{singlecreateurl}}" class="ss-btn ss-btn-accent">
+                                <i class="fa fa-plus me-1" aria-hidden="true"></i>{{#str}}single_createbutton, mod_satisfactionsurvey{{/str}}
+                            </a>
+                            <a href="{{bulkcreateurl}}" class="ss-btn ss-btn-outline">
+                                <i class="fa fa-layer-group me-1" aria-hidden="true"></i>{{#str}}bulk_createbutton, mod_satisfactionsurvey{{/str}}
+                            </a>
+                            {{/cancreate}}
+                        </div>
+                    </div>
+                    {{/hassurveys}}
+                </div>
+            </section>

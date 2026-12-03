@@ -1,0 +1,271 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_satisfactionsurvey/reports_page
+
+    Reports page: summary analytics, question catalogue, response browser and
+    export toolbar.
+
+    Example context (json):
+    {
+        "surveyname": "End of term", "canexport": true, "candashboard": true,
+        "hasreportactions": true, "issummary": true,
+        "isquestions": false, "isresponses": false,
+        "dashboardurl": "#",
+        "exportexcel": "#", "exportcsv": "#", "exportpdf": "#", "exportprint": "#",
+        "indicators": [{ "label": "Participation", "value": "82%",
+            "icon": "fa-users", "tone": "primary", "istext": false, "empty": false }],
+        "haschart": true,
+        "hasranking": true,
+        "ranking": [{ "position": 1, "name": "Overall", "mean": "4.20", "count": 31 }],
+        "charts": [{ "canvasid": "c1", "title": "Averages", "charttype": "bar" }]
+    }
+}}
+<div class="mod-satisfactionsurvey-reports" data-region="reports">
+    <div class="reports-hero d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+        <div>
+            <h2 class="h3 mb-1">
+                <i class="fa fa-chart-column me-2 text-primary" aria-hidden="true"></i>{{#str}}report_dashboard_title, mod_satisfactionsurvey{{/str}}
+            </h2>
+            <div class="small text-muted">
+                {{#str}}report_responses_summary, mod_satisfactionsurvey{{/str}}: <strong>{{responsecount}}</strong>
+                <span class="mx-1" aria-hidden="true">·</span>
+                {{#str}}questions, mod_satisfactionsurvey{{/str}}: <strong>{{questioncount}}</strong>
+            </div>
+        </div>
+        {{#hasreportactions}}
+        <div class="d-flex flex-wrap align-items-center justify-content-end gap-2">
+            {{#candashboard}}
+            <a class="btn btn-sm btn-outline-primary" href="{{dashboardurl}}">
+                <i class="fa fa-arrow-left me-1" aria-hidden="true"></i>{{#str}}report_backtosurveys, mod_satisfactionsurvey{{/str}}
+            </a>
+            {{/candashboard}}
+            {{#canexport}}
+            <div class="btn-group btn-group-sm" role="group" aria-label="{{#str}}export, mod_satisfactionsurvey{{/str}}">
+                <a class="btn btn-outline-success" href="{{exportexcel}}" data-action="export-excel">
+                    <i class="fa fa-file-excel me-1" aria-hidden="true"></i>Excel</a>
+                <a class="btn btn-outline-secondary" href="{{exportcsv}}" data-action="export-csv">
+                    <i class="fa fa-file-csv me-1" aria-hidden="true"></i>CSV</a>
+                <a class="btn btn-outline-danger" href="{{exportpdf}}" data-action="export-pdf">
+                    <i class="fa fa-file-pdf me-1" aria-hidden="true"></i>PDF</a>
+                <a class="btn btn-outline-dark" href="{{exportprint}}" data-action="export-print" target="_blank">
+                    <i class="fa fa-print me-1" aria-hidden="true"></i>{{#str}}print, mod_satisfactionsurvey{{/str}}</a>
+            </div>
+            {{/canexport}}
+        </div>
+        {{/hasreportactions}}
+    </div>
+
+    <nav class="nav nav-pills report-view-tabs mb-4" aria-label="{{#str}}report_navigation, mod_satisfactionsurvey{{/str}}">
+        <a class="nav-link{{#issummary}} active{{/issummary}}" href="{{summaryurl}}"{{#issummary}} aria-current="page"{{/issummary}}>
+            <i class="fa fa-chart-pie" aria-hidden="true"></i>
+            <span>{{#str}}report_tab_summary, mod_satisfactionsurvey{{/str}}</span>
+        </a>
+        <a class="nav-link{{#isquestions}} active{{/isquestions}}" href="{{questionsurl}}"{{#isquestions}} aria-current="page"{{/isquestions}}>
+            <i class="fa fa-list-check" aria-hidden="true"></i>
+            <span>{{#str}}report_tab_questions, mod_satisfactionsurvey{{/str}}</span>
+            <span class="badge rounded-pill">{{questioncount}}</span>
+        </a>
+        <a class="nav-link{{#isresponses}} active{{/isresponses}}" href="{{responsesurl}}"{{#isresponses}} aria-current="page"{{/isresponses}}>
+            <i class="fa fa-comments" aria-hidden="true"></i>
+            <span>{{#str}}report_tab_responses, mod_satisfactionsurvey{{/str}}</span>
+            <span class="badge rounded-pill">{{responsecount}}</span>
+        </a>
+    </nav>
+
+    {{#issummary}}
+    {{^hasresponses}}
+    <div class="alert alert-info d-flex align-items-start gap-2 mb-4" role="status">
+        <i class="fa fa-circle-info mt-1" aria-hidden="true"></i>
+        <div><strong>{{#str}}report_noresponses_title, mod_satisfactionsurvey{{/str}}</strong><br>
+            <span>{{#str}}report_noresponses, mod_satisfactionsurvey{{/str}}</span></div>
+    </div>
+    {{/hasresponses}}
+    {{#hasresponses}}
+    {{^hasanalysis}}
+    <div class="alert alert-secondary d-flex align-items-start gap-2 mb-4" role="status">
+        <i class="fa fa-chart-simple mt-1" aria-hidden="true"></i>
+        <span>{{#str}}report_noanalysis, mod_satisfactionsurvey{{/str}}</span>
+    </div>
+    {{/hasanalysis}}
+    {{/hasresponses}}
+
+    {{#hasindicators}}
+    <div class="report-kpi-grid mb-4" data-region="indicators">
+        {{#indicators}}
+        <article class="report-kpi report-kpi-{{tone}}{{#istext}} report-kpi-textual{{/istext}}{{#empty}} is-empty{{/empty}}">
+            <span class="report-kpi-icon" aria-hidden="true">
+                <i class="fa {{icon}}"></i>
+            </span>
+            <div class="report-kpi-content">
+                <span class="report-kpi-label">{{label}}</span>
+                <strong class="report-kpi-value" data-region="indicator-value"{{#description}} title="{{description}}"{{/description}}>{{value}}</strong>
+            </div>
+        </article>
+        {{/indicators}}
+    </div>
+    {{/hasindicators}}
+
+    {{#hasranking}}
+    <div class="card mb-4" data-region="ranking">
+        <div class="card-header fw-semibold">
+            <i class="fa fa-ranking-star me-1" aria-hidden="true"></i>{{#str}}ranking, mod_satisfactionsurvey{{/str}}
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 4rem;">#</th>
+                        <th>{{#str}}questionname, mod_satisfactionsurvey{{/str}}</th>
+                        <th class="text-end">{{#str}}ind_mean, mod_satisfactionsurvey{{/str}}</th>
+                        <th class="text-end">{{#str}}ind_responses, mod_satisfactionsurvey{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#ranking}}
+                    <tr>
+                        <td class="text-center"><span class="badge bg-secondary">{{position}}</span></td>
+                        <td>{{name}}</td>
+                        <td class="text-end fw-semibold">{{mean}}</td>
+                        <td class="text-end text-muted">{{count}}</td>
+                    </tr>
+                    {{/ranking}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {{/hasranking}}
+
+    {{#haschart}}
+    <div class="row row-cols-1 row-cols-lg-2 g-3" data-region="chart-grid">
+        {{#charts}}{{> mod_satisfactionsurvey/chart_card }}{{/charts}}
+    </div>
+    {{/haschart}}
+    {{/issummary}}
+
+    {{#isquestions}}
+    <section aria-labelledby="report-questions-heading">
+        <div class="report-section-heading mb-3">
+            <div class="report-section-icon"><i class="fa fa-list-check" aria-hidden="true"></i></div>
+            <div>
+                <h3 id="report-questions-heading" class="h5 mb-1">{{#str}}report_questions_title, mod_satisfactionsurvey{{/str}}</h3>
+                <p class="text-muted small mb-0">{{#str}}report_questions_intro, mod_satisfactionsurvey{{/str}}</p>
+            </div>
+        </div>
+
+        {{^hasquestions}}
+        <div class="alert alert-info" role="status">
+            <i class="fa fa-circle-info me-2" aria-hidden="true"></i>{{#str}}report_noquestions, mod_satisfactionsurvey{{/str}}
+        </div>
+        {{/hasquestions}}
+
+        {{#hasquestions}}
+        <div class="report-question-list">
+            {{#questions}}
+            <article class="report-question-card">
+                <div class="report-question-number" aria-hidden="true">{{number}}</div>
+                <div class="report-question-content">
+                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                        <div>
+                            {{#sectionname}}<div class="report-question-section"><i class="fa fa-layer-group" aria-hidden="true"></i>{{sectionname}}</div>{{/sectionname}}
+                            <h4 class="report-question-title">{{name}}</h4>
+                        </div>
+                        <div class="d-flex flex-wrap gap-1">
+                            <span class="badge text-bg-light border">{{typename}}</span>
+                            {{#required}}<span class="badge text-bg-danger">{{#str}}report_required, mod_satisfactionsurvey{{/str}}</span>{{/required}}
+                            {{^required}}<span class="badge text-bg-secondary">{{#str}}report_optional, mod_satisfactionsurvey{{/str}}</span>{{/required}}
+                        </div>
+                    </div>
+                    {{#description}}<div class="report-question-description">{{{description}}}</div>{{/description}}
+                    {{#hasoptions}}
+                    <div class="report-question-options">
+                        <span class="report-options-label">{{#str}}report_options, mod_satisfactionsurvey{{/str}}</span>
+                        {{#options}}<span class="report-option-chip">{{label}}</span>{{/options}}
+                    </div>
+                    {{/hasoptions}}
+                </div>
+            </article>
+            {{/questions}}
+        </div>
+        {{/hasquestions}}
+    </section>
+    {{/isquestions}}
+
+    {{#isresponses}}
+    <section aria-labelledby="report-responses-heading">
+        <div class="report-section-heading mb-3">
+            <div class="report-section-icon report-section-icon-success"><i class="fa fa-comments" aria-hidden="true"></i></div>
+            <div>
+                <h3 id="report-responses-heading" class="h5 mb-1">{{#str}}report_responses_title, mod_satisfactionsurvey{{/str}}</h3>
+                <p class="text-muted small mb-0">{{#str}}report_responses_intro, mod_satisfactionsurvey{{/str}}</p>
+            </div>
+        </div>
+
+        {{#anonymous}}
+        <div class="alert alert-info d-flex align-items-start gap-2 report-privacy-note" role="note">
+            <i class="fa fa-shield mt-1" aria-hidden="true"></i>
+            <span>{{#str}}report_anonymous_notice, mod_satisfactionsurvey{{/str}}</span>
+        </div>
+        {{/anonymous}}
+
+        {{^hasresponses}}
+        <div class="report-empty-state" role="status">
+            <span class="report-empty-icon"><i class="fa fa-inbox" aria-hidden="true"></i></span>
+            <strong>{{#str}}report_noresponses_title, mod_satisfactionsurvey{{/str}}</strong>
+            <span>{{#str}}report_noresponses_browser, mod_satisfactionsurvey{{/str}}</span>
+        </div>
+        {{/hasresponses}}
+
+        {{#hasbrowserresponses}}
+        <div class="report-response-list">
+            {{#responses}}
+            <details class="report-response-card" name="satisfactionsurvey-responses"{{#first}} open{{/first}}>
+                <summary class="report-response-summary">
+                    <span class="report-response-chevron"><i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+                    <span class="report-response-avatar"><i class="fa {{#anonymous}}fa-user-secret{{/anonymous}}{{#identified}}fa-user{{/identified}}" aria-hidden="true"></i></span>
+                    <span class="report-response-identity">
+                        <strong>{{respondent}}</strong>
+                        <small>{{submitted}}</small>
+                    </span>
+                    <span class="report-response-count">{{answeredsummary}}</span>
+                    {{#anonymous}}<span class="badge text-bg-info">{{#str}}report_anonymous, mod_satisfactionsurvey{{/str}}</span>{{/anonymous}}
+                    {{#identified}}<span class="badge text-bg-primary">{{#str}}report_identified, mod_satisfactionsurvey{{/str}}</span>{{/identified}}
+                </summary>
+                <div class="report-response-answers">
+                    {{#answers}}
+                    <div class="report-answer-row{{#isempty}} is-empty{{/isempty}}">
+                        <div class="report-answer-question">
+                            <span class="report-answer-number">{{number}}</span>
+                            <div>
+                                {{#sectionname}}<small>{{sectionname}}</small>{{/sectionname}}
+                                <strong>{{question}}</strong>
+                            </div>
+                        </div>
+                        <div class="report-answer-value">
+                            <i class="fa fa-message" aria-hidden="true"></i><span>{{answer}}</span>
+                        </div>
+                    </div>
+                    {{/answers}}
+                </div>
+            </details>
+            {{/responses}}
+        </div>
+        <div class="report-pagination">{{{pagination}}}</div>
+        {{/hasbrowserresponses}}
+    </section>
+    {{/isresponses}}
+</div>
