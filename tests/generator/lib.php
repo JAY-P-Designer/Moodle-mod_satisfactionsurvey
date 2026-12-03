@@ -164,6 +164,8 @@ class mod_satisfactionsurvey_generator extends testing_module_generator {
 
     /**
      * Return one valid raw answer for a generated question.
+     *
+     * @param question $item Item.
      */
     private function default_answer(question $item): mixed {
         if ($item->options) {
@@ -183,6 +185,8 @@ class mod_satisfactionsurvey_generator extends testing_module_generator {
 
     /**
      * Return one dynamic course-teacher answer when the course has a teacher.
+     *
+     * @param question $item Item.
      */
     private function default_teacher_answer(question $item): array {
         course_teacher_service::reset_cache();

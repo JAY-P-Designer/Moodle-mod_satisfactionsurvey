@@ -93,4 +93,60 @@ class behat_mod_satisfactionsurvey extends behat_base {
             [get_string('popuptitle', 'mod_satisfactionsurvey')]
         );
     }
+
+    /**
+     * Assert that the "access temporarily blocked" notice is not shown.
+     *
+     * @Then /^I should not see the satisfaction survey blocked notice$/
+     * @throws ExpectationException When the notice is present.
+     */
+    public function i_should_not_see_the_blocked_notice(): void {
+        $this->execute(
+            'behat_general::assert_page_not_contains_text',
+            [get_string('blockedtitle', 'mod_satisfactionsurvey')]
+        );
+    }
+
+    /**
+     * Assert the browser is on a given site-relative URL path.
+     *
+     * @Then /^I should be on site page "(?P<path_string>[^"]*)"$/
+     * @param string $path Site-relative path, for example /my/courses.php.
+     * @throws ExpectationException When the current path differs.
+     */
+    public function i_should_be_on_site_page(string $path): void {
+        $current = new moodle_url($this->getSession()->getCurrentUrl());
+        $expected = new moodle_url($path);
+        if ($current->get_path(false) !== $expected->get_path(false)) {
+            throw new ExpectationException(
+                'Expected to be on ' . $expected->get_path(false)
+                    . ' but the current page is ' . $current->get_path(false),
+                $this->getSession()
+            );
+        }
+    }
+
+    /**
+     * Assert how many visible buttons or links carry a given label.
+     *
+     * @Then /^I should see "(?P<text_string>[^"]*)" exactly "(?P<count_number>\d+)" times?$/
+     * @param string $text Button or link label.
+     * @param int $count Expected number of visible elements.
+     * @throws ExpectationException When the number differs.
+     */
+    public function i_should_see_exactly_times(string $text, int $count): void {
+        $literal = behat_context_helper::escape($text);
+        $xpath = "//*[self::button or self::a or self::input[@type='submit' or @type='button']]"
+            . "[normalize-space(.)={$literal} or @value={$literal}]";
+        $visible = array_filter(
+            $this->getSession()->getPage()->findAll('xpath', $xpath),
+            static fn($node) => $node->isVisible()
+        );
+        if (count($visible) !== $count) {
+            throw new ExpectationException(
+                "Expected {$count} visible \"{$text}\" controls, found " . count($visible),
+                $this->getSession()
+            );
+        }
+    }
 }

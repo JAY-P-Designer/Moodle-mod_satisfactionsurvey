@@ -34,6 +34,9 @@ final class user_dashboard_service {
 
     /**
      * Avoid repeating block cards in the automatic Dashboard area.
+     *
+     * @param int $userid Userid.
+     * @param array $rows Rows.
      */
     public static function note_displayed(int $userid, array $rows): void {
         foreach ($rows as $row) {
@@ -43,6 +46,9 @@ final class user_dashboard_service {
 
     /**
      * Return open, unanswered surveys; an explicit selection ignores the automatic-display flag.
+     *
+     * @param int $userid Userid.
+     * @param ?array $surveyids Surveyids.
      */
     public function get_surveys(int $userid, ?array $surveyids = null): array {
         global $DB;

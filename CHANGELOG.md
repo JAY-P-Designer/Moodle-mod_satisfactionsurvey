@@ -4,7 +4,7 @@ Todas as alterações notáveis deste plugin são documentadas neste ficheiro.
 O formato segue as convenções de [Keep a Changelog](https://keepachangelog.com/)
 adaptadas ao versionamento de plugins Moodle (`YYYYMMDDXX`).
 
-## [1.0.9] - 2026-12-03 (build 2026120300)
+## [1.0.9] - 2026-12-03 (build 2026120301)
 
 - A página «Situação do estudante» lista os inquéritos que não estão
   pendentes para a conta e o motivo de cada um: não obrigatório, disponibilidade
@@ -29,6 +29,9 @@ adaptadas ao versionamento de plugins Moodle (`YYYYMMDDXX`).
   - Os ficheiros da introdução são servidos com o contexto correcto na app.
   - O perfil «Qualidade» (papel de sistema) consegue pré-visualizar as
     perguntas de inquéritos de disciplinas onde não está inscrito.
+  - O bloqueio em páginas sem login de disciplina usa agora o hook
+    `before_http_headers` do Moodle em vez da função antiga em lib.php, que
+    gerava avisos de programador.
 - Testes PHPUnit actualizados: 201 testes passam em PostgreSQL.
 
 ## [1.0.8] - 2026-12-01 (build 2026120100)

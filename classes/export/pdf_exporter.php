@@ -106,6 +106,9 @@ class pdf_exporter implements exporter_interface {
 
     /**
      * Compact table of the teachers actually selected by respondents.
+     *
+     * @param pdf $document Document.
+     * @param export_context $context Context.
      */
     private function write_teacher_summary(pdf $document, export_context $context): void {
         $counts = [];
@@ -300,6 +303,8 @@ class pdf_exporter implements exporter_interface {
 
     /**
      * Escape a text value before placing it in a TCPDF HTML fragment.
+     *
+     * @param string $value Value.
      */
     private function escape(string $value): string {
         return htmlspecialchars(strip_tags($value), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

@@ -42,6 +42,4 @@ Feature: Survey reports and exports
     Given I log in as "teacher1"
     And I am on the "Report survey" "satisfactionsurvey activity" page
     And I follow "Reports"
-    When I click on "CSV" "link"
-    Then the following should be downloaded:
-      | file          | Report survey.csv |
+    Then following "CSV" should download between "1" and "5000000" bytes

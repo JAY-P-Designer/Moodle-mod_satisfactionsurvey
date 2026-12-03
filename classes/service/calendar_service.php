@@ -28,6 +28,8 @@ namespace mod_satisfactionsurvey\service;
 final class calendar_service {
     /**
      * Upsert one opening and one deadline event, removing obsolete duplicates.
+     *
+     * @param int $surveyid Surveyid.
      */
     public function sync(int $surveyid): void {
         global $CFG, $DB;
@@ -110,6 +112,8 @@ final class calendar_service {
 
     /**
      * Remove calendar entries before deleting the activity, including direct dashboard deletions.
+     *
+     * @param int $surveyid Surveyid.
      */
     public function delete(int $surveyid): void {
         global $CFG, $DB;

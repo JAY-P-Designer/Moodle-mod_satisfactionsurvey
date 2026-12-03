@@ -1417,6 +1417,9 @@ class statistics_service {
 
     /**
      * Recover historical scores in memory, without updating submitted answers.
+     *
+     * @param int $surveyid Surveyid.
+     * @param array $questions Questions.
      */
     private function load_scored_answers(int $surveyid, array $questions): array {
         $grouped = $this->load_answers($surveyid);
@@ -1446,6 +1449,8 @@ class statistics_service {
 
     /**
      * Known maxima for satisfaction/teacher comparisons; arbitrary numeric/text fields are excluded.
+     *
+     * @param \mod_satisfactionsurvey\entity\question $question Question.
      */
     private function rating_maximum(\mod_satisfactionsurvey\entity\question $question): ?float {
         if (in_array($question->qtype, [question_type::SCALE5, question_type::STARS], true)) {

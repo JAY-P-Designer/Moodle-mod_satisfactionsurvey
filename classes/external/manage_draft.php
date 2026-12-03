@@ -50,6 +50,9 @@ class manage_draft extends external_api {
     /**
      * Execute.
      *
+     * @param int $cmid Cmid.
+     * @param string $action Action.
+     * @param string $data Data.
      * @return array{data: string, timemodified: int}
      */
     public static function execute(int $cmid, string $action, string $data = '{}'): array {

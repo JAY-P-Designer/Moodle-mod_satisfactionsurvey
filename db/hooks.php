@@ -32,6 +32,12 @@ $callbacks = [
         'priority' => 500,
     ],
     [
+        'hook' => \core\hook\output\before_http_headers::class,
+        'callback' => \mod_satisfactionsurvey\hook_callbacks::class
+            . '::before_http_headers',
+        'priority' => 500,
+    ],
+    [
         'hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => \mod_satisfactionsurvey\hook_callbacks::class
             . '::before_footer_html_generation',

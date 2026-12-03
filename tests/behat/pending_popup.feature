@@ -22,14 +22,14 @@ Feature: Automatic pending surveys popup
   @javascript
   Scenario: The popup appears after login when a survey is pending
     Given I log in as "student1"
-    When I am on "Dashboard" page
+    When I visit "/my/"
     Then I should see the pending surveys popup
     And I should see "Mandatory survey"
 
   @javascript
   Scenario: Choosing "Answer later" dismisses the popup for this session
     Given I log in as "student1"
-    And I am on "Dashboard" page
+    And I visit "/my/"
     And I should see the pending surveys popup
     When I click on "Answer later" "button"
     And I reload the page

@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_satisfactionsurvey';
-$plugin->version   = 2026120300;        // YYYYMMDDXX; 1.0.9 review readiness and exclusion diagnostics.
+$plugin->version   = 2026120301;        // YYYYMMDDXX; 1.0.9 review readiness and exclusion diagnostics.
 $plugin->requires  = 2024100700;        // Moodle 4.5 (Build: 2024100700).
 $plugin->supported = [405, 502];        // Moodle 4.5.x to 5.2.x.
 $plugin->maturity  = MATURITY_STABLE;

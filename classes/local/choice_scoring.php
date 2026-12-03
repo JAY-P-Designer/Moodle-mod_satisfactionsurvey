@@ -65,6 +65,7 @@ final class choice_scoring {
      * A null map means no safe numeric interpretation for this question.
      * Existing numeric Likert weights remain authoritative, including reverse scoring.
      *
+     * @param question $question Question.
      * @return array<string, float|null>|null
      */
     public static function option_map(question $question): ?array {

@@ -36,6 +36,8 @@ final class navbar_visibility_service {
 
     /**
      * Save an explicit state, so repeated submissions cannot reverse it.
+     *
+     * @param bool $enabled Enabled.
      */
     public static function set_enabled(bool $enabled): void {
         require_capability('mod/satisfactionsurvey:configure', \context_system::instance());

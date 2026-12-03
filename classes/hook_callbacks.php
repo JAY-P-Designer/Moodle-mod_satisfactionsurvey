@@ -125,7 +125,35 @@ class hook_callbacks {
     }
 
     /**
+     * Enforce institution-wide blocks even on pages without a course login.
+     *
+     * Most Moodle pages call require_login() and are covered by the
+     * after_require_login callback in lib.php. A few public-capable entry
+     * points (notably Site home, depending on the site's force-login
+     * setting) can render for an already authenticated user without doing
+     * so. Running the same cached check before HTTP headers closes that gap.
+     *
+     * @param \core\hook\output\before_http_headers $hook The hook.
+     */
+    public static function before_http_headers(
+        \core\hook\output\before_http_headers $hook
+    ): void {
+        if (
+            during_initial_install() || CLI_SCRIPT
+                || defined('AJAX_SCRIPT') && AJAX_SCRIPT === true
+        ) {
+            return;
+        }
+        if (!isloggedin() || isguestuser()) {
+            return;
+        }
+        \mod_satisfactionsurvey\service\blocking_service::intercept(null, null, false);
+    }
+
+    /**
      * Render selected Site home surveys on the current user's own dashboard.
+     *
+     * @param before_footer_html_generation $hook Hook.
      */
     private static function maybe_show_dashboard_surveys(before_footer_html_generation $hook): void {
         global $PAGE, $USER;

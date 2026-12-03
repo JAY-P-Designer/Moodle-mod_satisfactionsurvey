@@ -46,6 +46,8 @@ class bulk_dates_form extends \core_form\dynamic_form {
 
     /**
      * Read only the operations explicitly chosen; never treat a hidden selector as a change.
+     *
+     * @param array $data Data.
      */
     private static function dates(array $data): array {
         $dates = [];

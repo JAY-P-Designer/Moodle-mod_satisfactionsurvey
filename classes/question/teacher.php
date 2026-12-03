@@ -299,6 +299,8 @@ class teacher extends abstract_question_type {
 
     /**
      * Whether no complete or partial teacher row was supplied.
+     *
+     * @param mixed $value Value.
      */
     public function is_empty_value(mixed $value): bool {
         return self::raw_entries($value) === [];
@@ -306,6 +308,9 @@ class teacher extends abstract_question_type {
 
     /**
      * Teacher answers are identifiers, never numeric ratings.
+     *
+     * @param mixed $value Value.
+     * @param question $question Question.
      */
     public function numeric_value(mixed $value, question $question): ?float {
         return null;
@@ -313,6 +318,9 @@ class teacher extends abstract_question_type {
 
     /**
      * Store the canonical teacher/modality list as JSON.
+     *
+     * @param mixed $value Value.
+     * @param question $question Question.
      */
     public function normalise(mixed $value, question $question): string {
         return json_encode(self::decode_value(
@@ -372,6 +380,8 @@ class teacher extends abstract_question_type {
 
     /**
      * Human-readable modality label.
+     *
+     * @param string $mode Mode.
      */
     public static function modality_label(string $mode): string {
         if ($mode === self::MODE_UNSPECIFIED) {

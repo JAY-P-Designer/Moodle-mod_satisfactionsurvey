@@ -45,6 +45,8 @@ final class audience_service {
 
     /**
      * Whether the activity is explicitly visible to students in Moodle.
+     *
+     * @param survey $survey Survey.
      */
     public function is_visible(survey $survey): bool {
         if (!array_key_exists($survey->id, $this->visibility)) {

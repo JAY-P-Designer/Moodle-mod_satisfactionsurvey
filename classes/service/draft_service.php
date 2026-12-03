@@ -154,6 +154,9 @@ class draft_service {
 
     /**
      * Ensure server drafts are enabled and the respondent remains eligible.
+     *
+     * @param survey $survey Survey.
+     * @param int $userid Userid.
      */
     private function assert_available(survey $survey, int $userid): void {
         if ($survey->draftmode !== survey::DRAFT_SERVER) {

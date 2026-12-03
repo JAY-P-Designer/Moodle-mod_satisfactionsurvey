@@ -1,3 +1,8 @@
+/* Styles for the Moodle App (Ionic) views of mod_satisfactionsurvey.
+ * ion-* elements are Ionic web components; !important is needed to override
+ * the app's own component styles. */
+/* stylelint-disable selector-type-no-unknown, declaration-no-important, csstree/validator */
+
 .satisfactionsurvey-mobile {
     --ss-mobile-primary: #002068;
     --ss-mobile-accent: #0b5fa5;

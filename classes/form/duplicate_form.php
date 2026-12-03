@@ -150,6 +150,9 @@ class duplicate_form extends \core_form\dynamic_form {
 
     /**
      * At least one course or course category must be selected.
+     *
+     * @param mixed $data Data.
+     * @param mixed $files Files.
      */
     public function validation($data, $files): array {
         $errors = parent::validation($data, $files);

@@ -187,28 +187,6 @@ function mod_satisfactionsurvey_after_require_login(
 }
 
 /**
- * Enforce institution-wide blocks even on pages without a course login.
- *
- * Most Moodle pages call require_login() and are covered by the callback
- * above. A few public-capable entry points (notably Site home, depending on
- * the site's force-login setting) can render for an already authenticated
- * user without doing so. Running the same cached check before HTTP headers
- * closes that gap while retaining Moodle's normal plugin callback contract.
- */
-function mod_satisfactionsurvey_before_http_headers(): void {
-    if (
-        during_initial_install() || CLI_SCRIPT
-            || defined('AJAX_SCRIPT') && AJAX_SCRIPT === true
-    ) {
-        return;
-    }
-    if (!isloggedin() || isguestuser() || !class_exists(blocking_service::class)) {
-        return;
-    }
-    blocking_service::intercept(null, null, false);
-}
-
-/**
  * Extend the activity settings navigation with builder and report links.
  *
  * @param settings_navigation $settings The settings navigation.
@@ -327,6 +305,10 @@ function satisfactionsurvey_get_coursemodule_info(stdClass $coursemodule): cache
 
 /**
  * Refresh calendar entries after restore or a core calendar refresh task.
+ *
+ * @param mixed $courseid Courseid.
+ * @param mixed $instance Instance.
+ * @param mixed $cm Cm.
  */
 function satisfactionsurvey_refresh_events($courseid = 0, $instance = null, $cm = null): bool {
     global $DB;
@@ -348,6 +330,8 @@ function satisfactionsurvey_refresh_events($courseid = 0, $instance = null, $cm 
 
 /**
  * Calendar entries are visible only to the activity's audience and its managers.
+ *
+ * @param \calendar_event $event Event.
  */
 function mod_satisfactionsurvey_core_calendar_is_event_visible(\calendar_event $event): bool {
     global $USER;

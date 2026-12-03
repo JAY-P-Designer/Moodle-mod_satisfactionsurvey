@@ -390,6 +390,9 @@ class survey_bulk_service {
 
     /**
      * Backward-compatible opening-only validation.
+     *
+     * @param array $surveyids Surveyids.
+     * @param int $opendate Opendate.
      */
     public function validate_opening_date(array $surveyids, int $opendate): void {
         if ($opendate <= 0) {
@@ -400,6 +403,9 @@ class survey_bulk_service {
 
     /**
      * Backward-compatible opening-only action for existing callers.
+     *
+     * @param array $surveyids Surveyids.
+     * @param int $opendate Opendate.
      */
     public function set_opening_date(array $surveyids, int $opendate): int {
         if ($opendate <= 0) {
@@ -415,6 +421,9 @@ class survey_bulk_service {
 
     /**
      * Validate the final window of every selected survey, without writing.
+     *
+     * @param array $surveyids Surveyids.
+     * @param array $dates Dates.
      */
     public function validate_dates(array $surveyids, array $dates): void {
         $this->prepare_dates($surveyids, $dates);
@@ -426,6 +435,7 @@ class survey_bulk_service {
      *
      * @param int[] $surveyids Explicit selection.
      * @param array<string, int> $dates opendate, blockdate and/or closedate.
+     * @param array $dates Dates.
      * @return int Number of changed surveys.
      */
     public function set_dates(array $surveyids, array $dates): int {
@@ -434,6 +444,11 @@ class survey_bulk_service {
 
     /**
      * Recheck all permissions and final dates before the first write.
+     *
+     * @param array $surveyids Surveyids.
+     * @param array $dates Dates.
+     * @param string $action Action.
+     * @param string $conflictkey Conflictkey.
      */
     private function apply_dates(
         array $surveyids,
@@ -491,6 +506,10 @@ class survey_bulk_service {
 
     /**
      * Validate field allowlist, values, selection, permissions and combined date windows.
+     *
+     * @param array $surveyids Surveyids.
+     * @param array $dates Dates.
+     * @param string $conflictkey Conflictkey.
      */
     private function prepare_dates(
         array $surveyids,
@@ -784,6 +803,8 @@ class survey_bulk_service {
      * the automatic daily reminder task.
      *
      * @param int $surveyid Survey id.
+     * @param ?string $customsubject Customsubject.
+     * @param ?string $custombody Custombody.
      * @return int Number of pending students whose popup was rearmed.
      */
     public function resend_reminder(

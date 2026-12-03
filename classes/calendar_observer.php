@@ -28,6 +28,8 @@ namespace mod_satisfactionsurvey;
 final class calendar_observer {
     /**
      * Handle creation, including bulk creation and duplication through add_moduleinfo.
+     *
+     * @param \core\event\course_module_created $event Event.
      */
     public static function module_created(\core\event\course_module_created $event): void {
         self::refresh($event);
@@ -35,6 +37,8 @@ final class calendar_observer {
 
     /**
      * Handle normal activity settings and visibility changes.
+     *
+     * @param \core\event\course_module_updated $event Event.
      */
     public static function module_updated(\core\event\course_module_updated $event): void {
         self::refresh($event);
@@ -42,6 +46,8 @@ final class calendar_observer {
 
     /**
      * Ignore events belonging to other activity modules.
+     *
+     * @param \core\event\base $event Event.
      */
     private static function refresh(\core\event\base $event): void {
         if (($event->other['modulename'] ?? '') === 'satisfactionsurvey') {

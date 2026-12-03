@@ -157,6 +157,9 @@ class question_builder {
 
     /**
      * Return the complete matrix identified by its first statement, checking ownership.
+     *
+     * @param int $questionid Questionid.
+     * @param int $surveyid Surveyid.
      */
     public function get_matrix(int $questionid, int $surveyid): array {
         foreach (likert_matrix::groups($this->questions->get_by_survey($surveyid)) as $group) {
@@ -169,6 +172,10 @@ class question_builder {
 
     /**
      * Return form errors before editing a matrix that already has answers.
+     *
+     * @param array $rows Rows.
+     * @param array $statements Statements.
+     * @param array $options Options.
      */
     public function matrix_edit_errors(array $rows, array $statements, array $options): array {
         global $DB;
@@ -196,6 +203,13 @@ class question_builder {
 
     /**
      * Save one matrix atomically; retain existing statement IDs and position.
+     *
+     * @param int $surveyid Surveyid.
+     * @param int $questionid Questionid.
+     * @param array $statements Statements.
+     * @param array $options Options.
+     * @param ?string $title Title.
+     * @param int $required Required.
      */
     public function save_matrix(
         int $surveyid,
@@ -254,6 +268,9 @@ class question_builder {
 
     /**
      * Duplicate all statements as a new, separately identified matrix.
+     *
+     * @param int $questionid Questionid.
+     * @param int $surveyid Surveyid.
      */
     public function duplicate_matrix(int $questionid, int $surveyid): question {
         global $DB;
@@ -281,6 +298,9 @@ class question_builder {
 
     /**
      * Delete the complete matrix in one transaction after UI confirmation.
+     *
+     * @param int $questionid Questionid.
+     * @param int $surveyid Surveyid.
      */
     public function delete_matrix(int $questionid, int $surveyid): void {
         global $DB;
@@ -668,6 +688,8 @@ class question_builder {
 
     /**
      * Convert Moodle Feedback text or HTML to a compact question label.
+     *
+     * @param string $value Value.
      */
     private static function feedback_plain_text(string $value): string {
         $value = html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -676,6 +698,8 @@ class question_builder {
 
     /**
      * Parse Feedback's mode>>>>>option|option presentation syntax.
+     *
+     * @param string $presentation Presentation.
      */
     private static function feedback_choices(string $presentation): array {
         $mode = 'r';
@@ -694,6 +718,8 @@ class question_builder {
 
     /**
      * Whether a two-choice Feedback item is the standard Yes/No question.
+     *
+     * @param array $labels Labels.
      */
     private static function feedback_is_yes_no(array $labels): bool {
         if (count($labels) !== 2) {
@@ -711,6 +737,8 @@ class question_builder {
 
     /**
      * Recognise ordered satisfaction/rating scales without converting demographics.
+     *
+     * @param array $labels Labels.
      */
     private static function feedback_is_likert_scale(array $labels): bool {
         if (count($labels) < 3 || count($labels) > 11) {
@@ -739,6 +767,9 @@ class question_builder {
 
     /**
      * Save a validated portable question array.
+     *
+     * @param int $surveyid Surveyid.
+     * @param array $items Items.
      */
     private function import_items(int $surveyid, array $items): int {
         foreach ($items as $item) {
@@ -786,6 +817,8 @@ class question_builder {
 
     /**
      * Prefix cells that spreadsheet programs would otherwise execute as formulas.
+     *
+     * @param mixed $value Value.
      */
     private static function csv_safe_cell(mixed $value): string {
         $value = (string) $value;
@@ -794,6 +827,8 @@ class question_builder {
 
     /**
      * Reverse the formula-safety prefix when importing our own CSV.
+     *
+     * @param mixed $value Value.
      */
     private static function csv_restore_cell(mixed $value): string {
         $value = (string) $value;
@@ -802,6 +837,8 @@ class question_builder {
 
     /**
      * Split a multiline option cell while preserving meaningful zero values.
+     *
+     * @param string $value Value.
      */
     private static function csv_lines(string $value): array {
         if ($value === '') {

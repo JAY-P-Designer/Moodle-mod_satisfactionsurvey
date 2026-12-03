@@ -40,6 +40,8 @@ final class likert_matrix {
 
     /**
      * Compare display text without changing the stored wording.
+     *
+     * @param string $text Text.
      */
     private static function normalize(string $text): string {
         return mb_strtolower(trim(preg_replace('/\s+/u', ' ', $text)));
@@ -47,6 +49,8 @@ final class likert_matrix {
 
     /**
      * Ordered scale signature. Values are not normalized.
+     *
+     * @param question $question Question.
      */
     private static function scale(question $question): array {
         $menu = question_type_registry::get('likert')->get_options_menu($question);
@@ -55,6 +59,9 @@ final class likert_matrix {
 
     /**
      * Collect the consecutive matrix at an array position (zero-based input).
+     *
+     * @param array $questions Questions.
+     * @param int $start Start.
      */
     public static function collect(array $questions, int $start): array {
         $first = $questions[$start];
@@ -82,6 +89,8 @@ final class likert_matrix {
 
     /**
      * Each returned array represents one visible editor item. Accepts ID-keyed input.
+     *
+     * @param array $questions Questions.
      */
     public static function groups(array $questions): array {
         $questions = array_values($questions);
@@ -96,6 +105,8 @@ final class likert_matrix {
 
     /**
      * Whether a visible item is a matrix, including a tagged single row.
+     *
+     * @param array $group Group.
      */
     public static function is_matrix(array $group): bool {
         return $group[0]->qtype === 'likert'

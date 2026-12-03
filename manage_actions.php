@@ -84,6 +84,10 @@ $returnurl = new moodle_url(
 
 /**
  * Emit result as JSON (AJAX) or redirect with notification.
+ *
+ * @param string $messagekey Messagekey.
+ * @param mixed $messagea Messagea.
+ * @param bool $success Success.
  */
 function satisfactionsurvey_emit_result(string $messagekey, $messagea, bool $success): void {
     global $isajax, $returnurl;
@@ -100,6 +104,8 @@ function satisfactionsurvey_emit_result(string $messagekey, $messagea, bool $suc
 
 /**
  * Parse a PARAM_SEQUENCE of survey ids into a clean int array.
+ *
+ * @param string $param Param.
  */
 function parse_ids(string $param): array {
     return array_values(array_filter(array_map('intval', explode(',', $param))));

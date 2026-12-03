@@ -75,6 +75,10 @@ class excel_exporter implements exporter_interface {
      * @param MoodleExcelWorkbook $workbook The workbook.
      * @param export_context $context Assembled export data.
      * @param \moodle_excel_format $headerformat Header cell format.
+     * @param string $sheetprefix Sheetprefix.
+     * @param ?string $bannertext Bannertext.
+     * @param mixed $sheet Sheet.
+     * @param int $startrow Startrow.
      */
     private function write_responses_sheet(
         MoodleExcelWorkbook $workbook,
@@ -154,6 +158,7 @@ class excel_exporter implements exporter_interface {
      * @param MoodleExcelWorkbook $workbook The workbook.
      * @param export_context $context Assembled export data.
      * @param \moodle_excel_format $headerformat Header cell format.
+     * @param string $sheetprefix Sheetprefix.
      */
     private function write_summary_sheet(
         MoodleExcelWorkbook $workbook,
@@ -267,6 +272,8 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Strip display markup from text written to spreadsheet cells.
+     *
+     * @param string $text Text.
      */
     private static function plain(string $text): string {
         return html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -274,6 +281,8 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Return the unique teacher names selected by respondents.
+     *
+     * @param export_context $context Context.
      */
     private function selected_teacher_names(export_context $context): string {
         $names = [];
@@ -290,6 +299,9 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Stable suffix plus numeric survey prefix prevent truncated-name collisions.
+     *
+     * @param string $prefix Prefix.
+     * @param string $suffix Suffix.
      */
     private static function sheet_name(string $prefix, string $suffix): string {
         $prefix = str_replace(['[', ']', ':', '*', '?', '/', chr(92), "'"], '-', self::plain($prefix));
@@ -299,6 +311,10 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Write a short data dictionary and workbook index for report analysts.
+     *
+     * @param MoodleExcelWorkbook $workbook Workbook.
+     * @param array $contexts Contexts.
+     * @param mixed $headerformat Headerformat.
      */
     private function write_guide_sheet(
         MoodleExcelWorkbook $workbook,
@@ -343,6 +359,10 @@ class excel_exporter implements exporter_interface {
 
     /**
      * One normalized row per answer, suitable for pivot tables and charts.
+     *
+     * @param MoodleExcelWorkbook $workbook Workbook.
+     * @param array $contexts Contexts.
+     * @param mixed $headerformat Headerformat.
      */
     private function write_analysis_responses_sheet(
         MoodleExcelWorkbook $workbook,
@@ -407,6 +427,10 @@ class excel_exporter implements exporter_interface {
 
     /**
      * One normalized row per question across every included survey.
+     *
+     * @param MoodleExcelWorkbook $workbook Workbook.
+     * @param array $contexts Contexts.
+     * @param mixed $headerformat Headerformat.
      */
     private function write_analysis_questions_sheet(
         MoodleExcelWorkbook $workbook,
@@ -450,6 +474,10 @@ class excel_exporter implements exporter_interface {
 
     /**
      * One numeric-friendly survey summary row for comparisons.
+     *
+     * @param MoodleExcelWorkbook $workbook Workbook.
+     * @param array $contexts Contexts.
+     * @param mixed $headerformat Headerformat.
      */
     private function write_analysis_summary_sheet(
         MoodleExcelWorkbook $workbook,
@@ -506,6 +534,9 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Recover an option value/code from the human-readable exported answer.
+     *
+     * @param mixed $question Question.
+     * @param string $answer Answer.
      */
     private function answer_code($question, string $answer): string|float {
         if ($answer === '') {
@@ -524,6 +555,11 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Preserve numbers as numbers and all other content as safe text.
+     *
+     * @param mixed $sheet Sheet.
+     * @param int $row Row.
+     * @param int $col Col.
+     * @param mixed $value Value.
      */
     private function write_typed($sheet, int $row, int $col, mixed $value): void {
         if (is_int($value) || is_float($value)) {
@@ -535,6 +571,13 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Question dictionary includes every statement, shared scale and optional text.
+     *
+     * @param MoodleExcelWorkbook $workbook Workbook.
+     * @param export_context $context Context.
+     * @param mixed $headerformat Headerformat.
+     * @param string $prefix Prefix.
+     * @param mixed $sheet Sheet.
+     * @param int $startrow Startrow.
      */
     private function write_questions_sheet(
         MoodleExcelWorkbook $workbook,
@@ -576,6 +619,10 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Workbook index makes every exported survey identifiable, even without responses.
+     *
+     * @param MoodleExcelWorkbook $workbook Workbook.
+     * @param array $contexts Contexts.
+     * @param mixed $format Format.
      */
     private function write_index_sheet(MoodleExcelWorkbook $workbook, array $contexts, $format): void {
         $sheet = $workbook->add_worksheet(get_string('sheet_surveys', 'mod_satisfactionsurvey'));
@@ -597,6 +644,11 @@ class excel_exporter implements exporter_interface {
 
     /**
      * One course-labelled sheet contains the response rows for one survey.
+     *
+     * @param MoodleExcelWorkbook $workbook Workbook.
+     * @param export_context $context Context.
+     * @param mixed $headerformat Headerformat.
+     * @param int $index Index.
      */
     private function write_survey_sheet(
         MoodleExcelWorkbook $workbook,
@@ -872,6 +924,8 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Aggregate dashboard values without exposing respondent identities.
+     *
+     * @param array $contexts Contexts.
      */
     private function dashboard_metrics(array $contexts): array {
         $courses = [];
@@ -904,6 +958,9 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Premium, restrained workbook cover styling.
+     *
+     * @param Worksheet $sheet Sheet.
+     * @param array $contexts Contexts.
      */
     private function style_dashboard(Worksheet $sheet, array $contexts): void {
         $sheet->setShowGridlines(false);
@@ -935,6 +992,9 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Render seven compact KPI cards.
+     *
+     * @param Worksheet $sheet Sheet.
+     * @param array $metrics Metrics.
      */
     private function write_dashboard_metrics(Worksheet $sheet, array $metrics): void {
         $cards = [
@@ -973,6 +1033,11 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Write one compact chart-source table and return its coordinates.
+     *
+     * @param Worksheet $sheet Sheet.
+     * @param int $row Row.
+     * @param array $headers Headers.
+     * @param array $rows Rows.
      */
     private function write_chart_table(Worksheet $sheet, int &$row, array $headers, array $rows): array {
         $headerrow = $row;
@@ -995,6 +1060,15 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Add a source-linked native chart to the dashboard.
+     *
+     * @param Worksheet $dashboard Dashboard.
+     * @param Worksheet $datasheet Datasheet.
+     * @param array $table Table.
+     * @param string $type Type.
+     * @param string $title Title.
+     * @param string $topleft Topleft.
+     * @param string $bottomright Bottomright.
+     * @param int $number Number.
      */
     private function add_dashboard_chart(
         Worksheet $dashboard,
@@ -1064,6 +1138,8 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Excel column letters from a one-based index.
+     *
+     * @param int $index Index.
      */
     private static function column_name(int $index): string {
         $name = '';
@@ -1077,6 +1153,8 @@ class excel_exporter implements exporter_interface {
 
     /**
      * Keep chart axes readable without changing the source data sheets.
+     *
+     * @param string $label Label.
      */
     private static function chart_label(string $label): string {
         $label = self::plain($label);

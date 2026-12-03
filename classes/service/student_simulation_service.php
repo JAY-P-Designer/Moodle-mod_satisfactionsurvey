@@ -99,6 +99,9 @@ final class student_simulation_service {
 
     /**
      * Shared search widget and AJAX payload, with independently checked permissions.
+     *
+     * @param string $term Term.
+     * @param bool $forpermissions Forpermissions.
      */
     public function search_context(string $term, bool $forpermissions = false): array {
         $term = \core_text::substr(trim($term), 0, 100);

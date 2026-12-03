@@ -30,6 +30,9 @@ use mod_satisfactionsurvey\repository\survey_repository;
 final class visibility_service {
     /**
      * Apply one explicit visibility state to selected activities and report partial failures.
+     *
+     * @param array $surveyids Surveyids.
+     * @param bool $visible Visible.
      */
     public function set_many(array $surveyids, bool $visible): array {
         $ids = array_values(array_unique(array_filter(
@@ -53,6 +56,9 @@ final class visibility_service {
 
     /**
      * Set an explicit state so repeated clicks cannot accidentally reverse it.
+     *
+     * @param int $surveyid Surveyid.
+     * @param bool $visible Visible.
      */
     public function set_visibility(int $surveyid, bool $visible): void {
         global $CFG;

@@ -44,6 +44,22 @@ class dashboard_page implements renderable, templatable {
      * @param string $bulkcreateurl URL of the bulk-creation page.
      * @param string $singlecreateurl URL of the single-course creation page.
      * @param array $comparisondata Interactive comparison dimensions/metrics.
+     * @param string $bulkactionurl Bulkactionurl.
+     * @param array $coursebreakdown Coursebreakdown.
+     * @param array $analyticscharts Analyticscharts.
+     * @param string $auditlogurl Auditlogurl.
+     * @param string $permissionsurl Permissionsurl.
+     * @param bool $canviewaudit Canviewaudit.
+     * @param array $attentionitems Attentionitems.
+     * @param string $executivesummary Executivesummary.
+     * @param ?array $trendchart Trendchart.
+     * @param string $notificationsettingsurl Notificationsettingsurl.
+     * @param bool $issiteadmin Issiteadmin.
+     * @param string $activetab Activetab.
+     * @param bool $canexportoverview Canexportoverview.
+     * @param string $overviewexcelurl Overviewexcelurl.
+     * @param array $selectedsurveydata Selectedsurveydata.
+     * @param array $actionpermissions Actionpermissions.
      */
     public function __construct(
         /** @var array[] KPI cards. */

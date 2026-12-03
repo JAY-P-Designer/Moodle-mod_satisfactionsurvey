@@ -28,6 +28,10 @@ namespace mod_satisfactionsurvey\output;
 final class submission_notice {
     /**
      * Render structured content while Moodle retains its native alert and dismiss behaviour.
+     *
+     * @param string $title Title.
+     * @param string $message Message.
+     * @param bool $preview Preview.
      */
     public static function render(string $title, string $message, bool $preview = false): string {
         $icon = \html_writer::tag('i', '', [

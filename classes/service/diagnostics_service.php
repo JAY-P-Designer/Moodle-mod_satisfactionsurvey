@@ -30,6 +30,10 @@ use mod_satisfactionsurvey\entity\survey;
 final class diagnostics_service {
     /**
      * Describe a check without relying on colour or icons alone.
+     *
+     * @param string $title Title.
+     * @param string $detail Detail.
+     * @param string $tone Tone.
      */
     private static function check(string $title, string $detail, string $tone): array {
         return ['title' => get_string($title, 'mod_satisfactionsurvey'), 'detail' => $detail,
@@ -38,6 +42,9 @@ final class diagnostics_service {
 
     /**
      * Inspect configuration and current rules without sending messages or changing user state.
+     *
+     * @param int $courseid Courseid.
+     * @param int $userid Userid.
      */
     public function report(int $courseid = 0, int $userid = 0): array {
         global $DB, $CFG, $USER, $SCRIPT;

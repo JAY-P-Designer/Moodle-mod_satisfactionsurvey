@@ -21,7 +21,16 @@
     navigation frame and background; this template only renders the local
     tab navigation, page actions and dashboard content.
 
-    Example context (json): see dashboard_page.php docblock.
+    The full context is built by mod_satisfactionsurvey\output\dashboard_page.
+
+    Example context (json):
+    {
+        "showpainel": true,
+        "showinqueritos": false,
+        "canviewaudit": false,
+        "canconfigure": false,
+        "sesskey": "abc123"
+    }
 }}
 <div class="mod-satisfactionsurvey-dashboard" data-region="dashboard">
     <div class="ss-dashboard-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 border-bottom">

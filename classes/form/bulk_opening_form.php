@@ -33,6 +33,8 @@ require_once($GLOBALS['CFG']->dirroot . '/mod/satisfactionsurvey/locallib.php');
 class bulk_opening_form extends \core_form\dynamic_form {
     /**
      * Convert the validated sequence into the exact, unique selection.
+     *
+     * @param string $sequence Sequence.
      */
     private static function ids(string $sequence): array {
         return $sequence === '' ? [] : array_values(array_unique(array_map('intval', explode(',', $sequence))));
@@ -70,6 +72,9 @@ class bulk_opening_form extends \core_form\dynamic_form {
 
     /**
      * Show all-or-nothing date conflicts inside the form, before any write.
+     *
+     * @param mixed $data Data.
+     * @param mixed $files Files.
      */
     public function validation($data, $files): array {
         $errors = parent::validation($data, $files);

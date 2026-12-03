@@ -970,6 +970,7 @@ JS;
     /**
      * Export options.
      *
+     * @param question $question Question.
      * @return array<int, array{value: string, label: string}>
      */
     private static function export_options(question $question): array {
