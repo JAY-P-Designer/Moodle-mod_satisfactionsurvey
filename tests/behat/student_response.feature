@@ -30,7 +30,7 @@ Feature: Respond to a Satisfaction Survey
     And I am on the "Course survey" "satisfactionsurvey activity" page
     When I click on "Agree" "radio" in the "The pace was good" "fieldset"
     And I press "Submit response"
-    Then I should see "Response recorded"
+    Then I should see "Thank you for"
 
   @javascript
   Scenario: A single-response survey cannot be answered twice

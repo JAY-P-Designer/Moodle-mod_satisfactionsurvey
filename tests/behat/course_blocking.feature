@@ -45,8 +45,7 @@ Feature: Course blocking by pending mandatory surveys
     And I log in as "student1"
     And I am on the "Course page" "page activity" page
     And I should see the satisfaction survey blocked notice
-    When I click on "Ver Inquéritos Pendentes" "link"
-    And I click on "Responder" "link" in the "Blocking survey" "table_row"
+    When I am on the "Blocking survey" "satisfactionsurvey activity" page
     And I click on "Agree" "radio" in the "Quick check" "fieldset"
     And I press "Submit response"
     And I am on the "Course page" "page activity" page
