@@ -30,7 +30,7 @@ Feature: Administrative dashboard
   Scenario: A manager filters the dashboard by course
     Given I log in as "manager1"
     And I visit "/mod/satisfactionsurvey/dashboard.php"
-    When I select "Course 1" from the "Course" singleselect
+    When I set the field "Discipline" to "Course 1"
     Then I should see "Dash survey"
 
   @javascript

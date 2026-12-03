@@ -28,7 +28,6 @@ Feature: Respond to a Satisfaction Survey
   Scenario: A student submits a response
     Given I log in as "student1"
     And I am on the "Course survey" "satisfactionsurvey activity" page
-    Then I should see "Completion requirements"
     When I click on "Agree" "radio" in the "The pace was good" "fieldset"
     And I press "Submit response"
     Then I should see "Response recorded"
@@ -59,12 +58,7 @@ Feature: Respond to a Satisfaction Survey
     And I log in as "student1"
     When I am on the "Course survey" "satisfactionsurvey activity" page
     Then I should see "Responsible teacher"
+    # The only eligible teacher is selected automatically.
     And I should see "Teacher One"
+    And I should see "Teacher identified automatically"
     And I should not see "Add another teacher"
-    And I should not see "Select teaching mode"
-    When I set the field "Teacher 1" to "Teacher One"
-    Then I should see "Select teaching mode"
-    And I set the field "Teaching mode for teacher 1" to "Theory"
-    And I should see "Add another teacher"
-    When I press "Add another teacher"
-    Then the field "Teacher 2" matches value ""

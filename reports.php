@@ -49,6 +49,9 @@ if (!in_array($view, $views, true)) {
 require_login(null, false);
 $context = context_module::instance($cm->id);
 require_capability('mod/satisfactionsurvey:viewreports', $context);
+// Set the activity on the page before format_string() and the activity header
+// use it; require_login(null) above deliberately leaves it unset.
+$PAGE->set_cm($cm, $course);
 $returnpath = $returnurl !== '' ? (string) parse_url($returnurl, PHP_URL_PATH) : '';
 $fromdashboard = str_ends_with($returnpath, '/mod/satisfactionsurvey/dashboard.php')
     && has_capability('mod/satisfactionsurvey:viewdashboard', context_system::instance());

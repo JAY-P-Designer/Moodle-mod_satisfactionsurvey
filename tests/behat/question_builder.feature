@@ -26,13 +26,12 @@ Feature: Build survey questions dynamically
     Then I should not see "Completion requirements"
 
   @javascript
-  Scenario: Add a scale question from the palette
+  Scenario: Add a short text question from the palette
     When I follow "Question builder"
     And I click on "Short text" "button" in the "[data-region='question-palette']" "css_element"
     Then I should see "Save changes" exactly "1" time
     And I should see "Cancel" exactly "1" time
-    And I set the following fields to these values:
-      | Question | Overall satisfaction |
+    And I set the field with xpath "//div[contains(@class, 'modal') and contains(@class, 'show')]//input[@name='name']" to "Overall satisfaction"
     And I click on "Save changes" "button"
     Then I should see "Overall satisfaction"
 
@@ -54,5 +53,5 @@ Feature: Build survey questions dynamically
       | name   | Any final remarks? |
     When I follow "Question builder"
     And I click on "Delete" "button" in the "Any final remarks?" "list_item"
-    And I click on "Delete" "button" in the "Confirm" "dialogue"
+    And I click on "Delete" "button" in the "Delete" "dialogue"
     Then I should not see "Any final remarks?"

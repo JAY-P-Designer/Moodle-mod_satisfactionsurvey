@@ -42,6 +42,8 @@ adaptadas ao versionamento de plugins Moodle (`YYYYMMDDXX`).
     jQuery) parava a verificação periódica após a primeira vez.
   - A página volta a recarregar quando o inquérito fecha durante a contagem
     decrescente (mesmo erro de `finally`).
+  - As páginas de bloqueio e de relatórios definem o contexto da página antes
+    de formatar textos (avisos de programador e filtros no contexto errado).
   - Os dados dos gráficos do painel e os mapas da criação em massa passam a
     ser enviados num elemento JSON da página em vez de argumentos de
     JavaScript, evitando avisos de programador em sites grandes.

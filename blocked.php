@@ -35,6 +35,8 @@ $courseid = required_param('courseid', PARAM_INT);
 require_login(null, false);
 $course = get_course($courseid);
 $context = context_course::instance($course->id);
+// Set before any format_string() call so filters use the course context.
+$PAGE->set_context($context);
 
 $pending = new pending_service();
 if (!$pending->is_course_blocked((int) $USER->id, $course->id)) {
@@ -82,7 +84,6 @@ $messagevariables = (object) [
 ];
 
 $PAGE->set_url('/mod/satisfactionsurvey/blocked.php', ['courseid' => $course->id]);
-$PAGE->set_context($context);
 $PAGE->set_title(\mod_satisfactionsurvey\service\message_settings_service::get(
     'blockedtitle',
     $messagevariables
